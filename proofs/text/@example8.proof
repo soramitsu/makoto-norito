@@ -1,0 +1,13 @@
+-- @goal text::@example8#d.example.1 sha256:ab871f36c1721500ad3a09eded28404290daee11d6ff413cc64fce8fe7edf096
+have values : ∀ i : Int, 0 ≤ i → i < 65535 →
+    0 ≤ Makoto.Seq.get (List.replicate 65535 (0 : Int)) i ∧ Makoto.Seq.get (List.replicate 65535 (0 : Int)) i ≤ 255 := by
+  intro i lo hi
+  rw [Makoto.Seq.get_replicate _ _ lo hi]
+  omega
+simp only [MakotoPkg.m_text.sf_empty_value, Makoto.Seq.len_replicate]
+generalize List.replicate 65535 (0 : Int) = xs at *
+simp only [Makoto.Seq.len_nil, Makoto.Seq.len_cons] <;> grind [Makoto.Seq.get_cons_zero]
+
+-- @goal text::@example8#d.example.2 sha256:fd4724c626e1168f6bf29dd69955f85b9f8296b69c0229b7a915e20aa9897c4f
+intro h
+exact (by decide : ¬ (0 : Int) < 0) h.1.1.1.1.1.1

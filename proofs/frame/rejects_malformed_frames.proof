@@ -1,0 +1,529 @@
+-- @goal frame::rejects_malformed_frames#s7.assert.1 sha256:d46cd37e52f34dac2a766407e481b29817897cc6e1048ac61e89ea2e953cffbd
+intros
+expose_names
+subst_vars
+cases x0_filled with
+| none =>
+  dsimp only at h13
+  have bad := h13.2
+  rw [h12] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h13
+  rw [h13.1.1.1.1.1.1.2]
+  decide +kernel
+
+-- @goal frame::rejects_malformed_frames#s10.assert.1 sha256:7396158c3aa58d599f8556c5162fabf0d5a2219fba5a256909bc135e3d06f513
+intros
+expose_names
+subst_vars
+dsimp only at h13
+cases x0_valid with
+| none => exact False.elim (h20 h13.1.1.1.1.1.2)
+| some frame =>
+  cases frame
+  dsimp only at h20
+  have layout := h20.1.2.trans h13.1.1.1.1.2
+  have start := h20.2
+  rw [layout] at start
+  rw [start, layout]
+  rfl
+
+-- @goal frame::rejects_malformed_frames#s13.assert.1 sha256:34a172b899e91e22bc5d4056bb35ed252fd12e6a168dac5e01f68c1de68cc6cd
+intros
+expose_names
+subst_vars
+cases x0_other with
+| none => rfl
+| some f =>
+  dsimp only at h26
+  have rejected := h26.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  dsimp only at h13
+  have original := h13.1.1.1.1.1.2
+  have layout := h13.1.1.1.1.2
+  have a := (getMeta original).1.2 0 (by decide)
+  have b := (getMeta rejected).1.2 0 (by decide)
+  rw [a] at b
+  change (5 : Int) = 6 at b
+  omega
+
+-- @goal frame::rejects_malformed_frames#s16.assert.1 sha256:76e93ec7e839f411f320ed7eb9a5a2e2998398eacaec1d92072862681b4005ed
+intros
+expose_names
+subst_vars
+cases x0_cut with
+| none => rfl
+| some f =>
+  dsimp only at h32
+  have rejected := h32.1.1.2
+  exfalso
+  dsimp only at h13
+  have original := h13.1.1.1.1.1.2
+  have layout := h13.1.1.1.1.2
+  unfold MakotoPkg.m_frame.sf_valid at original
+  have a := original.2 original.1
+  rw [layout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at a
+  unfold MakotoPkg.m_frame.sf_valid at rejected
+  have b := rejected.2 rejected.1
+  rw [layout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at b
+  have x := a.1.1.2
+  have y := b.1.1.2
+  omega
+
+-- @goal frame::rejects_malformed_frames#s19.assert.1 sha256:5a1cd8171a8b996274f5adc7ad47d690404268a1a134c56117bd067bb168ee35
+intros
+expose_names
+subst_vars
+cases x0_extra with
+| none => rfl
+| some f =>
+  dsimp only at h38
+  have rejected := h38.1.1.2
+  exfalso
+  dsimp only at h13
+  have original := h13.1.1.1.1.1.2
+  have layout := h13.1.1.1.1.2
+  unfold MakotoPkg.m_frame.sf_valid at original
+  have a := original.2 original.1
+  rw [layout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at a
+  unfold MakotoPkg.m_frame.sf_valid at rejected
+  have b := rejected.2 rejected.1
+  rw [layout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at b
+  have x := a.1.1.2
+  have y := b.1.1.2
+  omega
+
+-- @goal frame::rejects_malformed_frames#s22.assert.1 sha256:e4ecb8dbd79e1adb7085a30820bd239caf1421a90eb124aef3cc5d3039d0f8af
+intros
+expose_names
+subst_vars
+cases x0_out_of_bounds with
+| none => rfl
+| some f =>
+  dsimp only at h44
+  have rejected := h44.1.1.2
+  exfalso
+  unfold MakotoPkg.m_frame.sf_valid at rejected
+  apply rejected.1
+  left
+  right
+  rw [h12]
+  decide +kernel
+
+-- @goal frame::rejects_malformed_frames#s23.bounds.1 sha256:a1f792db7b346ff36538e26104c7a2491710b5366d4b4f37a21a04acbf5c5d29
+intros
+expose_names
+rw [h14,h12,h8.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s27.assert.1 sha256:052d566bcb980d2ee73fa2582b93c863a6107dffccb1b960e80fb2fc2b7cff1a
+intros
+expose_names
+subst_vars
+cases x0_magic with
+| none => rfl
+| some f =>
+  dsimp only at h55
+  have rejected := h55.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.1.1.2.1.1.1.1.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+
+-- @goal frame::rejects_malformed_frames#s28.bounds.1 sha256:744e089edce470b2000e6f79cdb5da705d49599ddd5ee1c6fb2186f85ac3d9d1
+intros
+expose_names
+rw [h53.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s30.bounds.1 sha256:237fc06f4203cfafb30c5dd98edcb55ba7bf1026348a1ab9c51024864e4a23f1
+intros
+expose_names
+rw [h64.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s34.assert.1 sha256:e7e2de32dcba0e57d6edd287feade9c1ebf6b335c6842ec153fa22606a039301
+intros
+expose_names
+subst_vars
+cases x0_major with
+| none => rfl
+| some f =>
+  dsimp only at h71
+  have rejected := h71.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.1.1.2.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+
+-- @goal frame::rejects_malformed_frames#s35.bounds.1 sha256:054634ec399a9dae287dfe7997b78f7b0e958db4a121ade619f67af0abdbef60
+intros
+expose_names
+rw [h69.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s37.bounds.1 sha256:8d35050d56881e67842e7b32126696c738dcd67e2f5937520f3d7a902718d585
+intros
+expose_names
+rw [h80.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s41.assert.1 sha256:760f9b8c53a00d2b0ed00a1fec55a6b676a9847578b8db6d763726ce3ca986b6
+intros
+expose_names
+subst_vars
+cases x0_minor with
+| none => rfl
+| some f =>
+  dsimp only at h87
+  have rejected := h87.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+
+-- @goal frame::rejects_malformed_frames#s42.bounds.1 sha256:deb2ea3630e19e3193997653304e61dc82b765aaa19f60d5113cc82566940279
+intros
+expose_names
+rw [h85.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s46.assert.1 sha256:3cf76931adb3fcd5eda2f3e643ee13afe581e0a688c5223090eab282523c172e
+intros
+expose_names
+subst_vars
+cases x0_dense_flags with
+| none => rfl
+| some f =>
+  dsimp only at h98
+  have rejected := h98.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  dsimp only at h13
+  have original := h13.1.1.1.1.1.2
+  have layout := h13.1.1.1.1.2
+  unfold MakotoPkg.m_frame.sf_declared at layout
+  split at layout <;> grind
+
+-- @goal frame::rejects_malformed_frames#s47.bounds.1 sha256:216d741470c605ce18e52f71a4510c565eb68c424b23a8f625bdada7c8fa99a5
+intros
+expose_names
+rw [h96.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s49.bounds.1 sha256:ee2981903ea1e3a2c31e8447b40cb17545022475770b84d59e422c9a7ff6ce3b
+intros
+expose_names
+rw [h107.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s53.assert.1 sha256:81dfc8c1801ff077e52468da33e755491c94f4f8f3c3f5ed93188028c2fd3d7f
+intros
+expose_names
+subst_vars
+cases x0_unknown_flags with
+| none => rfl
+| some f =>
+  dsimp only at h114
+  have rejected := h114.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+
+-- @goal frame::rejects_malformed_frames#s54.bounds.1 sha256:895206d21929295c5622101909d5a6a1abe12f9fc3f32e2281185a17aff9d3bf
+intros
+expose_names
+rw [h112.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s56.bounds.1 sha256:f410f42b088fde4e48ab091c95adb08377ef0ee8617be55407679415803786d3
+intros
+expose_names
+rw [h123.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s60.assert.1 sha256:dd862742cb43f4d1ad8ad5a095dd35927a634ee17e7ed2e22e1fd464bb859961
+intros
+expose_names
+subst_vars
+cases x0_compressed with
+| none => rfl
+| some f =>
+  dsimp only at h130
+  have rejected := h130.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have wrong := (getMeta rejected).1.1.1.2
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+
+-- @goal frame::rejects_malformed_frames#s61.bounds.1 sha256:23d3725ee5369b4c495dfbf0d6431d2120dd94b48d11aad5de35fcfed47400a1
+intros
+expose_names
+rw [h128.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s63.bounds.1 sha256:ec80d1a513da90c3482e85539400238167eff996d48676451bab0d124ff4d93f
+intros
+expose_names
+rw [h139.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s67.assert.1 sha256:08bbae98d6dcec009df3c950006f5bb2c8636b7a9900493d4743cbea7c94e8f9
+intros
+expose_names
+subst_vars
+cases x0_length with
+| none => rfl
+| some f =>
+  dsimp only at h146
+  have rejected := h146.1.1.2
+  exfalso
+  have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+    unfold MakotoPkg.m_frame.sf_valid at v
+    exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+  have huge {d sc : List Int} {n : Int}
+      (ok : Makoto.Seq.len d = n ∧ ∀ j : Int, 0 ≤ j → j < n → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+      (size : 40 ≤ n) (last : Makoto.Seq.get d 30 = 255) : ¬ MakotoPkg.m_frame.sf_metadata d sc := by
+    intro hdr
+    have bound := hdr.2
+    have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 := by
+      rw [ok.1]
+      exact ok.2
+    rewrite [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by have := ok.1; omega⟩, dif_neg (by decide)] at bound
+    dsimp only at bound
+    rewrite [show (23 : Int) + (8 - 1) = 30 by decide, last] at bound
+    have high (x : Int) : 67108864 < Makoto.bor 64 false x 18374686479671623680 := by
+      change 67108864 < (((BitVec.ofInt 64 x ||| BitVec.ofInt 64 18374686479671623680).toNat) : Int)
+      rw [BitVec.toNat_or]
+      have bit : Nat.testBit ((BitVec.ofInt 64 x).toNat ||| (BitVec.ofInt 64 18374686479671623680).toNat) 63 = true := by
+        rw [Nat.testBit_or, show Nat.testBit (BitVec.ofInt 64 18374686479671623680).toNat 63 = true by decide]
+        simp
+      have := Nat.ge_two_pow_of_testBit bit
+      omega
+    exact (Int.not_le_of_gt (high (MakotoPkg.m_frame.sf_word d 23 7))) bound
+  exact huge h144 (by decide) (Makoto.Seq.get_update_hit _ _ (by decide) (by simp only [Makoto.Seq.len_update, h12]; decide)) (getMeta rejected)
+
+-- @goal frame::rejects_malformed_frames#s68.bounds.1 sha256:f2c1b9b6143a4dd345b1128d74f405ad74416db9367d61a98009d78ed3982201
+intros
+expose_names
+rw [h144.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s70.bounds.1 sha256:035d6d919ce793ad301e3d0374d8eea36cc81eae0c7795b0d7c5010e2362865d
+intros
+expose_names
+rw [h155.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s74.assert.1 sha256:07d8dc783ded3a9afc30398e0facb2e65f18be416586fe77fe8fdaad98b26841
+intros
+expose_names
+subst_vars
+cases x0_padding with
+| none => rfl
+| some f =>
+  dsimp only at h162
+  have rejected := h162.1.1.2
+  exfalso
+  unfold MakotoPkg.m_frame.sf_valid at rejected
+  have pad := (rejected.2 rejected.1).1.2
+  unfold MakotoPkg.m_frame.sf_declared at pad
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at pad
+  have bad := pad.2 47 (by decide +kernel)
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at bad
+
+-- @goal frame::rejects_malformed_frames#s75.bounds.1 sha256:74fb192e3839d19bc3a163b410c64c46c145b87c26db9855b1558e8c2beae067
+intros
+expose_names
+rw [h160.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s77.bounds.1 sha256:2d531fdc8c5c1cd5e7ea2bc8a38221342b460b21bb30b57ff63547608ef43e45
+intros
+expose_names
+rw [h171.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s81.assert.1 sha256:bc6a2bb2a6efe2669408ec04bbc5e7a79c22e7f78c73e9bcd8c08d00e8cab1c0
+intros
+expose_names
+subst_vars
+cases x0_corrupt with
+| none => rfl
+| some f =>
+  dsimp only at h178
+  have rejected := h178.1.1.2
+  exfalso
+  have wrongCRC (d : List Int)
+      (ok : Makoto.Seq.len d = 50 ∧ ∀ j : Int, 0 ≤ j → j < 50 → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+      (accepted : MakotoPkg.m_frame.sf_valid d 49 (List.replicate 16 5) 16)
+      (minor : Makoto.Seq.get d 5 = 0) (flags : Makoto.Seq.get d 39 = 2) (payload : Makoto.Seq.get d 48 = 13)
+      (b0 : Makoto.Seq.get d 31 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (0 * 8) % 256)) (b1 : Makoto.Seq.get d 32 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (1 * 8) % 256)) (b2 : Makoto.Seq.get d 33 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (2 * 8) % 256)) (b3 : Makoto.Seq.get d 34 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (3 * 8) % 256)) (b4 : Makoto.Seq.get d 35 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (4 * 8) % 256)) (b5 : Makoto.Seq.get d 36 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (5 * 8) % 256)) (b6 : Makoto.Seq.get d 37 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (6 * 8) % 256)) (b7 : Makoto.Seq.get d 38 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (7 * 8) % 256)) : False := by
+    have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 :=
+      fun j lo hi => ok.2 j lo (by rw [← ok.1]; exact hi)
+    have declaredLayout : MakotoPkg.m_frame.sf_declared d = MakotoPkg.m_payload.T_Layout.v_Compact := by
+      unfold MakotoPkg.m_frame.sf_declared
+      simp [minor,flags]
+    have wire := accepted.2 accepted.1
+    have wrong := wire.2
+    rw [declaredLayout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at wrong
+    have crc : MakotoPkg.m_frame.sf_checksum d 48 49 = MakotoPkg.m_frame.sf_step 0 13 := by
+      rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide),
+          MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_pos (by decide)]
+      change MakotoPkg.m_frame.sf_step 0 (Makoto.Seq.get d 48) = _
+      rw [payload]
+    rw [crc] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1) = 38 by decide, b7] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1) = 37 by decide, b6] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1) = 36 by decide, b5] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1) = 35 by decide, b4] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1) = 34 by decide, b3] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1) = 33 by decide, b2] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1 - 1) = 32 by decide, b1] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1) = 31 by decide, b0] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_pos (by decide)] at wrong
+    revert wrong
+    decide +kernel
+  have sourceCRC : MakotoPkg.m_frame.sf_checksum ([12] : List Int) 0 1 = MakotoPkg.m_frame.sf_step 0 12 := by
+    have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len ([12] : List Int) → 0 ≤ Makoto.Seq.get ([12] : List Int) j ∧ Makoto.Seq.get ([12] : List Int) j ≤ 255 := h6.2
+    rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by decide +kernel⟩, dif_neg (by decide),
+        MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by decide +kernel⟩, dif_pos (by decide)]
+    rfl
+  dsimp only at h13
+  have bytes := h13.2
+  rw [sourceCRC] at bytes
+  have c0 : Makoto.Seq.get x1_buffer 31 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (0 * 8) % 256 := bytes 0 (by decide)
+  have c1 : Makoto.Seq.get x1_buffer 32 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (1 * 8) % 256 := bytes 1 (by decide)
+  have c2 : Makoto.Seq.get x1_buffer 33 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (2 * 8) % 256 := bytes 2 (by decide)
+  have c3 : Makoto.Seq.get x1_buffer 34 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (3 * 8) % 256 := bytes 3 (by decide)
+  have c4 : Makoto.Seq.get x1_buffer 35 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (4 * 8) % 256 := bytes 4 (by decide)
+  have c5 : Makoto.Seq.get x1_buffer 36 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (5 * 8) % 256 := bytes 5 (by decide)
+  have c6 : Makoto.Seq.get x1_buffer 37 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (6 * 8) % 256 := bytes 6 (by decide)
+  have c7 : Makoto.Seq.get x1_buffer 38 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (7 * 8) % 256 := bytes 7 (by decide)
+  refine wrongCRC _ h176 rejected ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  all_goals simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, c0,c1,c2,c3,c4,c5,c6,c7]
+
+-- @goal frame::rejects_malformed_frames#s82.bounds.1 sha256:cbd1401dd19047669e21020f811c3e2149bd9c1da1141e3af184b30c8858b3c0
+intros
+expose_names
+rw [h176.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s84.bounds.1 sha256:d3e6340152d5d983f595f7386532bed39215e2c488ce15aff1a722c63ebe23c0
+intros
+expose_names
+rw [h187.1]
+decide
+
+-- @goal frame::rejects_malformed_frames#s90.assert.1 sha256:64ffaa3cbab6944f239a95d1a276034f08e3ab4ba0b6b013ec916b916f4d249c
+intros
+expose_names
+subst_vars
+cases x0_checksum with
+| none => rfl
+| some f =>
+  dsimp only at h198
+  have rejected := h198.1.1.2
+  exfalso
+  have wrongCRC (d : List Int)
+      (ok : Makoto.Seq.len d = 50 ∧ ∀ j : Int, 0 ≤ j → j < 50 → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+      (accepted : MakotoPkg.m_frame.sf_valid d 49 (List.replicate 16 5) 16)
+      (minor : Makoto.Seq.get d 5 = 0) (flags : Makoto.Seq.get d 39 = 2) (payload : Makoto.Seq.get d 48 = 12)
+      (b0 : Makoto.Seq.get d 31 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (0 * 8) % 256)) (b1 : Makoto.Seq.get d 32 = Makoto.bxor 8 false (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (1 * 8) % 256) 1) (b2 : Makoto.Seq.get d 33 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (2 * 8) % 256)) (b3 : Makoto.Seq.get d 34 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (3 * 8) % 256)) (b4 : Makoto.Seq.get d 35 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (4 * 8) % 256)) (b5 : Makoto.Seq.get d 36 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (5 * 8) % 256)) (b6 : Makoto.Seq.get d 37 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (6 * 8) % 256)) (b7 : Makoto.Seq.get d 38 = (MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (7 * 8) % 256)) : False := by
+    have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 :=
+      fun j lo hi => ok.2 j lo (by rw [← ok.1]; exact hi)
+    have declaredLayout : MakotoPkg.m_frame.sf_declared d = MakotoPkg.m_payload.T_Layout.v_Compact := by
+      unfold MakotoPkg.m_frame.sf_declared
+      simp [minor,flags]
+    have wire := accepted.2 accepted.1
+    have wrong := wire.2
+    rw [declaredLayout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 by decide +kernel] at wrong
+    have crc : MakotoPkg.m_frame.sf_checksum d 48 49 = MakotoPkg.m_frame.sf_step 0 12 := by
+      rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide),
+          MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_pos (by decide)]
+      change MakotoPkg.m_frame.sf_step 0 (Makoto.Seq.get d 48) = _
+      rw [payload]
+    rw [crc] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1) = 38 by decide, b7] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1) = 37 by decide, b6] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1) = 36 by decide, b5] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1) = 35 by decide, b4] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1) = 34 by decide, b3] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1) = 33 by decide, b2] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1 - 1) = 32 by decide, b1] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_neg (by decide)] at wrong
+    dsimp only at wrong
+    rw [show (31 : Int) + (8 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1) = 31 by decide, b0] at wrong
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by rw [ok.1]; decide⟩, dif_pos (by decide)] at wrong
+    revert wrong
+    decide +kernel
+  have sourceCRC : MakotoPkg.m_frame.sf_checksum ([12] : List Int) 0 1 = MakotoPkg.m_frame.sf_step 0 12 := by
+    have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len ([12] : List Int) → 0 ≤ Makoto.Seq.get ([12] : List Int) j ∧ Makoto.Seq.get ([12] : List Int) j ≤ 255 := h6.2
+    rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by decide +kernel⟩, dif_neg (by decide),
+        MakotoPkg.m_frame.sf_checksum, dif_pos ⟨wf, by decide +kernel⟩, dif_pos (by decide)]
+    rfl
+  dsimp only at h13
+  have bytes := h13.2
+  rw [sourceCRC] at bytes
+  have c0 : Makoto.Seq.get x1_buffer 31 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (0 * 8) % 256 := bytes 0 (by decide)
+  have c1 : Makoto.Seq.get x1_buffer 32 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (1 * 8) % 256 := bytes 1 (by decide)
+  have c2 : Makoto.Seq.get x1_buffer 33 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (2 * 8) % 256 := bytes 2 (by decide)
+  have c3 : Makoto.Seq.get x1_buffer 34 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (3 * 8) % 256 := bytes 3 (by decide)
+  have c4 : Makoto.Seq.get x1_buffer 35 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (4 * 8) % 256 := bytes 4 (by decide)
+  have c5 : Makoto.Seq.get x1_buffer 36 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (5 * 8) % 256 := bytes 5 (by decide)
+  have c6 : Makoto.Seq.get x1_buffer 37 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (6 * 8) % 256 := bytes 6 (by decide)
+  have c7 : Makoto.Seq.get x1_buffer 38 = MakotoPkg.m_frame.sf_step 0 12 / Makoto.pow2 (7 * 8) % 256 := bytes 7 (by decide)
+  refine wrongCRC _ h196 rejected ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  all_goals simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, c0,c1,c2,c3,c4,c5,c6,c7]

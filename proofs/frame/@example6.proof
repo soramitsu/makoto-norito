@@ -1,0 +1,6 @@
+-- @goal frame::@example6#d.example.1 sha256:8fb486749036f100c57f1362552ce5a04f8242a5770468dba558b7bc42ba29e6
+simp only [Makoto.Seq.forall_cells]
+decide +kernel
+
+-- @goal frame::@example6#d.example.2 sha256:8d43b51bc5db56626f9f1d99967530b39128e27594ded8558ddaf3b7c498e1a7
+simp

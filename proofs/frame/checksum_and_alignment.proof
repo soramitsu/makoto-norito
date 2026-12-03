@@ -1,0 +1,194 @@
+-- @goal frame::checksum_and_alignment#s1.precondition.1 sha256:bae167e366820b213e0c599964d912cf7d3c91dfb17dbc3fec6b9947395055f2
+intros
+expose_names
+rw [h2.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s3.assert.1 sha256:434e2c750536ea50f6a3c387a81d28ff646be4b834fb1bae30a82a1ba58ad5bd
+intros
+expose_names
+subst_vars
+iterate 9
+  rewrite [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h2.2, by decide +kernel⟩, dif_neg (by decide)]
+rewrite [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h2.2, by decide +kernel⟩, dif_pos (by decide)]
+decide +kernel
+
+-- @goal frame::checksum_and_alignment#s4.precondition.1 sha256:9b98c61bd72c428f5981d17ad399a9f4ced901bfd01293f43a6107940c5d3b83
+intros
+expose_names
+rw [h2.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s6.assert.1 sha256:7bd85dc9415a4b966b665cd7589719b699d36cd5dcd54ab978f55183267d7860
+intros
+expose_names
+subst_vars
+rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h2.2, by decide +kernel⟩, dif_pos (by decide)]
+
+-- @goal frame::checksum_and_alignment#s12.assert.1 sha256:33516402d2fcca50fd3cd62d5a1bbb0b15326f73b4593a5182c40247782bb0e6
+intros
+expose_names
+subst_vars
+cases x0_fixed with
+| none =>
+  dsimp only at h23
+  have bad := h23.2
+  rw [h22] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h23
+  rw [h23.1.1.1.1.1.1.2]
+  decide +kernel
+
+-- @goal frame::checksum_and_alignment#s15.assert.1 sha256:8c7b3c4d69871438428e42d94a78b81ca2c3034d1277de92d08013911596b139
+intros
+expose_names
+subst_vars
+dsimp only at h23
+cases x0_start with
+| none => exact False.elim (h30 h23.1.1.1.1.1.2)
+| some frame =>
+  cases frame
+  dsimp only at h30
+  have layout := h30.1.2.trans h23.1.1.1.1.2
+  have start := h30.2
+  rw [layout] at start
+  rw [start, layout]
+  rfl
+
+-- @goal frame::checksum_and_alignment#s16.spec_wf.1 sha256:9cf8eacb13ed58435285a373e5314ab9afdb9b381a7a77a1c91ddada04055ec8
+intros
+expose_names
+rw [h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s16.spec_wf.2 sha256:9f3809236ccee2de0a48c88fa966bcfa632314b08b844fdd409a728df8b602c0
+intros
+expose_names
+rw [h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s16.spec_wf.3 sha256:b9a9389460d2d397d2feb12ea9dfef26f14d7654d69798852af84183a1ae9224
+intros
+expose_names
+rw [h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s16.spec_wf.4 sha256:78fc1e99dd16ba3188d6a5411fcb7dc4f88305fb92882a30c588c8a7e55b211d
+intros
+expose_names
+rw [h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s16.assert.1 sha256:38ece0be143cfbb064569cf21c442da0d64abbbab80fd5229c21bdaf44b52b59
+intros
+expose_names
+subst_vars
+dsimp only at h23
+have layout := h23.1.1.1.1.2
+have good := h23.1.1.1.1.1.2
+unfold MakotoPkg.m_frame.sf_valid at good
+have wire := good.2 good.1
+have start : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 16 = 48 := by decide +kernel
+rw [layout, start] at wire
+have body := h23.1.1.2
+rw [start] at body
+exact ⟨⟨⟨wire.1.2.2 40 (by decide), wire.1.2.2 47 (by decide)⟩, body 0 (by decide)⟩, body 8 (by decide)⟩
+
+-- @goal frame::checksum_and_alignment#s17.spec_wf.1 sha256:b67b6ab03660601561393e0fecb4daab0a575da8789a42b2efb50cca6e43bd3a
+intros
+expose_names
+rw [h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s17.assert.1 sha256:34e27bd2d056b0d81f8f1a26bf39388c57ca3ac8504afbf9931e0c0879d0f899
+intros
+expose_names
+subst_vars
+dsimp only at h23
+exact h23.1.1.1.2.2 57 (by decide) (by decide)
+
+-- @goal frame::checksum_and_alignment#s20.assert.1 sha256:7846e6fd68b779e36943b8b32dd51681c3ae8b68b4a82082cbe15dc1c4f30af9
+intros
+expose_names
+subst_vars
+dsimp only at h23
+have layout := h23.1.1.1.1.2
+have good := h23.1.1.1.1.1.2
+unfold MakotoPkg.m_frame.sf_valid at good
+have wire := good.2 good.1
+have start : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 16 = 48 := by decide +kernel
+rw [layout, start] at wire
+cases x0_wrong_alignment with
+| none => rfl
+| some f =>
+  dsimp only at h38
+  have bad := h38.1.1.2
+  unfold MakotoPkg.m_frame.sf_valid at bad
+  have other := (bad.2 bad.1).1.1.2
+  rw [layout, show MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 1 = 40 by decide +kernel] at other
+  have size := wire.1.1.2
+  omega
+
+-- @goal frame::checksum_and_alignment#s24.assert.1 sha256:4519c2532e026e46d5e4ecea168414b7149b4f9ec69fa1929db357346faeeb69
+intros
+expose_names
+subst_vars
+cases x0_dense with
+| none =>
+  dsimp only at h47
+  have bad := h47.2
+  rw [h46, h22] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h47
+  rw [h47.1.1.1.1.1.1.2]
+  decide +kernel
+
+-- @goal frame::checksum_and_alignment#s25.spec_wf.1 sha256:5e4762eaa163a5192a5c373e110d769efeec31372837323e28d1b5fed7dd3568
+intros
+expose_names
+rw [h48,h46,h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s25.spec_wf.2 sha256:239b00872992bc671c1a05213239f53edb61676c933a7e22465c55d1a730a967
+intros
+expose_names
+rw [h48,h46,h24,h22,h18.1]
+decide
+
+-- @goal frame::checksum_and_alignment#s25.assert.1 sha256:ad93aee57cd6393855a373fb0cc4d1f596da2b327616a1b5948635bb899c0563
+intros
+expose_names
+subst_vars
+have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+  unfold MakotoPkg.m_frame.sf_valid at v
+  exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+dsimp only at h47
+have layout := h47.1.1.1.1.2
+have flags := (getMeta h47.1.1.1.1.1.2).1.1.2
+unfold MakotoPkg.m_frame.sf_declared at layout
+split at layout <;> grind
+
+-- @goal frame::checksum_and_alignment#s28.assert.1 sha256:62a928934414786439fa68852fa9e8b937d7988b21e08b309b5bf5e250a35488
+intros
+expose_names
+subst_vars
+dsimp only at h47
+cases x0_opened with
+| none => exact False.elim (h55 h47.1.1.1.1.1.2)
+| some frame =>
+  cases frame
+  dsimp only at h55
+  have layout := h55.1.2.trans h47.1.1.1.1.2
+  have start := h55.2
+  rw [layout] at start
+  dsimp only
+  rw [start, layout]
+  exact ⟨rfl, rfl⟩

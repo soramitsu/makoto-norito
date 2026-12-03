@@ -1,0 +1,11 @@
+-- @goal payload::le_value#d.spec_wf.1 sha256:ae7c0c6e439cb82da93f0cedda2d19050091c0ae9ce7de769f5a4a935aad989c
+intros
+omega
+
+-- @goal payload::le_value#d.spec_wf.2 sha256:e908d690dfeaab3fdbc4842f46710fc834afb451ddcb6a73b4d6c9c7d91cedd7
+intros
+omega
+
+-- @goal payload::le_value#d.termination.1 sha256:6b5abe5da066c9f839ced0ecddace688a1c9efb29653463e2a2b1db2419eda67
+intros
+omega

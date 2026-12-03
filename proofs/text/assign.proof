@@ -1,0 +1,92 @@
+-- @goal text::assign#d.spec_wf.1 sha256:236a9b60d1a3221e6c3a526dfe7e8a94c37fb0a9dafbed296b487fa65ca95c09
+intros
+omega
+
+-- @goal text::assign#d.spec_wf.2 sha256:1ed4e74537fe2e9b2a534d5e8b53c3dcb66b229e871bf4aecb6e4ed8ea3a50c3
+intros
+omega
+
+-- @goal text::assign#d.spec_wf.3 sha256:29be0c7e8f017837b0d11f8a2c14205edebf7b08cd0b1d3f91a3336daa5a4b4f
+intros
+omega
+
+-- @goal text::assign#d.spec_wf.4 sha256:75584e2463f76daeed7d64146fa7ff18f0790f5fe3d73a54173c133499216d62
+intros
+omega
+
+-- @goal text::assign#d.spec_wf.5 sha256:5b7c5fff1da4665d3520aac1d6f71852d578768fae7abd00b919f0440b57e709
+intros
+omega
+
+-- @goal text::assign#d.spec_wf.6 sha256:e57f99637505fd0199901f23a36b1003a9f5562258c77bdcf1385c773f385b05
+intros
+omega
+
+-- @goal text::assign#s10.postcondition.1 sha256:cc3320eedd135fd200bbe97dbdfb082717428f49158e822f7326b490d2225c15
+intros
+subst_vars
+grind
+
+-- @goal text::assign#s10.postcondition.2 sha256:775dc01bf1624a97f769e7c77fbb68dfd4ffee3ade2483fa0f3208ebe16d7e1e
+intros
+subst_vars
+grind
+
+-- @goal text::assign#s10.postcondition.3 sha256:14958d88a4497486b2e468b36732441991b4dfcdecbe2318c267deaf99d58cb1
+intro x0_value x0_input t0_0 t1_0 t2_0 t3_0 t4_0 cr6 t5_0 t6_0 t3_1 t3_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
+have fits : t2_0 = false := by
+  rw [h7, h3, h5, h1.1.1]
+  exact decide_eq_false (by omega)
+have width := h10 fits
+have status : cr6 = false := by
+  have final := h23 fits
+  rw [h21 fits, h20 fits, h19 fits] at final
+  rw [h24] at final
+  exact (by decide : ∀ b : Bool, true = (!b) → b = false) cr6 final
+intro two
+have valid := h16 fits (by omega)
+rw [status] at valid
+exact valid
+
+-- @goal text::assign#s10.postcondition.4 sha256:e00e315c3c0b289362cd5e3b8e9c100afa3911227538fe7ec0c41624044419fe
+intros
+subst_vars
+grind
+
+-- @goal text::assign#s12.precondition.1 sha256:179039359f6b3f666042bc7fa97b8f50c7e769dee8f61076683c60002a8bc7b2
+intros
+omega
+
+-- @goal text::assign#s15.postcondition.1 sha256:df6d036b5275983b51ff34e27ed53b665489f5a224e962cc2716a186e9013ec2
+intros
+subst_vars
+grind
+
+-- @goal text::assign#s15.postcondition.2 sha256:6ff5c6b5004995d7bed2a4361182f4e1b8e832b98afba5712ec7211b094cbad3
+intros
+subst_vars
+grind
+
+-- @goal text::assign#s15.postcondition.3 sha256:93c62444f55bc058fb5c8a1308ea46243a07833def745c07818d76e1639b3bc6
+intro x0_value x0_input t0_0 t1_0 t2_0 t3_0 t4_0 cr6 t5_0 t6_0 t3_1 t3_2 t7_0 cw12_0 x1_value t8_0 x2_value h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+have fits : t2_0 = false := by
+  rw [h7, h3, h5, h1.1.1]
+  exact decide_eq_false (by omega)
+have width := h10 fits
+have status : cr6 = true := by
+  have final := h23 fits
+  rw [h21 fits, h20 fits, h19 fits] at final
+  rw [h24] at final
+  exact (by decide : ∀ b : Bool, false = (!b) → b = true) cr6 final
+intro two
+have valid := h16 fits (by omega)
+rw [status] at valid
+exact valid
+
+-- @goal text::assign#s15.postcondition.4 sha256:f790bca627861d5f3b808e270ff529cdc1ae9a12b2e4ba1b2997a8ba1d806d9c
+intro x0_value x0_input t0_0 t1_0 t2_0 t3_0 t4_0 cr6 t5_0 t6_0 t3_1 t3_2 t7_0 cw12_0 x1_value t8_0 x2_value h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+have full : Makoto.Seq.subrange x0_input 0 (Makoto.Seq.len x0_input) = x0_input := by
+  simp [Makoto.Seq.subrange, Makoto.Seq.len]
+subst_vars
+simp only [Int.zero_add, full] at *
+grind

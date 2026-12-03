@@ -1,0 +1,164 @@
+-- @goal payload::append_digit#d.spec_wf.1 sha256:4dc4afd71765a236d72d4c99973d02f8bca1ddb3e245f76479dcbbb6574c9d1b
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.2 sha256:2609de3920cfddcba26ffe621371779140a1b0027e7b6719ae3b3a97f622333e
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.3 sha256:6471cf6cd3abe1d8c9c8d7ccfbc41cc330da83ea63cd516dc34a311a98936307
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.4 sha256:8c28418a52e992ba2effe37d08b2b7c64033aa6a29728c5b867e6cadffe78207
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.5 sha256:fd1b61e3228277a92b4a0ad1eb235a7fa7906b31a23695c0cc0368aec1be04cd
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.6 sha256:b3ba9e39e25289f847b10c2056b8213041fd3c50923cf7208208b92b18d054f7
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.7 sha256:ec5019de9145545a90049d033dd26bf408524c51f95ddc2664a6e39a10ff1ae2
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.8 sha256:5332dc5ef676715749f82518fbd5db67aa42c5735501af0322b7f22362f23e8f
+intros
+omega
+
+-- @goal payload::append_digit#d.spec_wf.9 sha256:273f52389583c0c687ce6e0290b977a478998ccdb18bcee885461b2959827fb3
+intros
+omega
+
+-- @goal payload::append_digit#s1.spec_wf.1 sha256:8646eb3c1036a29ceb7c98120560ce5b788075a4b300cf8183adc180c43d9855
+intros
+omega
+
+-- @goal payload::append_digit#s1.assert.1 sha256:df041ce1c9b9f5931be663a51777567e06dc0388e90b7688a4942d004c02c99a
+intros
+rw [MakotoPkg.m_payload.sf_capacity]
+split <;> first | omega | split <;> omega
+
+-- @goal payload::append_digit#s2.spec_wf.1 sha256:83c94fcde2f697576e1454397ec85a1dcf05fc671b89df97907da8bc50cd1855
+intros
+omega
+
+-- @goal payload::append_digit#s2.spec_wf.2 sha256:67f5179182b7eacd54312108abe42d2276610569124e6dcaaea41a5503a14906
+intros
+omega
+
+-- @goal payload::append_digit#s2.assert.1 sha256:6560c061013bab45f729e935c06cb0f8fc918350fa76ac7ade5b7e4bf55cfca4
+intros
+rw [MakotoPkg.m_payload.sf_capacity]
+split <;> first | omega | split <;> omega
+
+-- @goal payload::append_digit#s3.spec_wf.1 sha256:13df10e1c5a4e4af7eed71f3b3db687b1146f0964df5fb873eb0447b973d1c6c
+intros
+omega
+
+-- @goal payload::append_digit#s3.assert.1 sha256:d3b5d1c84e97d5bf65747167f9e0863a79a4dc1fb205410d436330673e70a6c6
+intros _ _ _ _ _ _ _ _ _ radix
+intros
+rcases radix with rfl | rfl <;> omega
+
+-- @goal payload::append_digit#s4.spec_wf.1 sha256:9494f9f766385d53d4dba1c8de37b057f9aba774f3ede3fa16023ace5b95659b
+intros
+omega
+
+-- @goal payload::append_digit#s4.spec_wf.2 sha256:caea1542bd027fd4338119741b31ed7fd4e86d132a884a82b303bb61dc0d8bfd
+intros
+omega
+
+-- @goal payload::append_digit#s4.spec_wf.3 sha256:f9820d438e00cc20c7f1b3c9c276c0900bde66eec423cf0dd191f417cf9f8779
+intros
+omega
+
+-- @goal payload::append_digit#s4.spec_wf.4 sha256:1c1cc8cfe2818efc00a85b0ccc2e7e700fb8168ec7d98d1b438a5547fb2b27f6
+intros
+omega
+
+-- @goal payload::append_digit#s4.spec_wf.5 sha256:9252032308ce3da5a52dc81c7696995ed0407de285f2bd54697726a8466c7519
+intros
+omega
+
+-- @goal payload::append_digit#s4.assert.1 sha256:2612c1e5e1d078b72da1c4d138652edcd85e7f1c2494ddf7ae052877485e32c2
+intros
+rw [Int.ediv_ediv_of_nonneg (by omega)]
+grind
+
+-- @goal payload::append_digit#s5.spec_wf.1 sha256:6634113aa3f8609130269ad0e535e82814a00cc158c74bd6ac346550d11651c2
+intros
+omega
+
+-- @goal payload::append_digit#s5.spec_wf.2 sha256:df3f53a71f639c6d16f1c7231159480945eb12d970c3980e7f1d33988a7da0ea
+intros
+omega
+
+-- @goal payload::append_digit#s5.assert.1 sha256:84c6a00857f5589834b3ac030d9f03a3885bc7d64658e59f77a43efe1cec608c
+intros _ _ a _ _ _ _ _ _ _ _ digits same
+intros
+rw [← same a (by omega)]
+rw [MakotoPkg.m_payload.sf_digits] at digits
+split at digits
+· split at digits <;> first | assumption | contradiction | omega
+· contradiction
+
+-- @goal payload::append_digit#s6.spec_wf.1 sha256:226ba0aa92eb5a91ad7c9c0a735c104c0cbc784c2a20a83bd66f07d880c0869e
+intros
+omega
+
+-- @goal payload::append_digit#s6.precondition.1 sha256:178fc891c78a6c174d978b1ca19d2b0c6f5fca745fa5ec8c2b9258e1215e3909
+intros
+omega
+
+-- @goal payload::append_digit#s6.precondition.2 sha256:cf18d56a5f1819cc34ad1d12bbf323d84bc88c4e28662b9de93a22d58d1ea397
+intros
+omega
+
+-- @goal payload::append_digit#s6.precondition.3 sha256:9984cc7c2358e2350971035d4d889419461d2cc3ae7619cf5540df163e876031
+intros _ _ _ _ _ _ _ _ _ _ _ digits
+intros
+rw [MakotoPkg.m_payload.sf_digits] at digits
+split at digits
+· split at digits <;> first | assumption | contradiction | omega
+· contradiction
+
+-- @goal payload::append_digit#s6.precondition.4 sha256:dc3d360bcbf6ee38bc01c98c57ad31197f1a20f7e949cedc221fb65c9932d388
+intros _ _ _ _ _ _ _ _ _ _ _ _ same
+intros
+apply same
+omega
+
+-- @goal payload::append_digit#s6.precondition.5 sha256:c0d02e0022e4745e2421149907cbe60e50b43398ee3120617417fd6d04da7952
+intros
+omega
+
+-- @goal payload::append_digit#s6.precondition.6 sha256:52d41c2754cc66f546d260ef1087ee74ed9001b4079ba981dcbb8dc9b3877dc1
+intros
+simp only [Int.add_assoc]
+grind
+
+-- @goal payload::append_digit#s6.termination.1 sha256:311149dc0fa323928dda49eb737f3c52b4dbb172bde46472fd98142892fb3182
+intros
+omega
+
+-- @goal payload::append_digit#d.lemma.1 sha256:c397918672e47e457e3c23bb04947878e33262d0ad431e848bbf55a53c9fc4c1
+intros before after a n radix marker value _ wf _ _ _ _ _ last _ zero _ _ _ low ih
+rw [MakotoPkg.m_payload.sf_digits, dif_pos ⟨wf, by omega⟩]
+split
+· omega
+· have byte : Makoto.Seq.get after a = marker + value % radix := by
+    by_cases eq : n = 0
+    · rw [zero eq, eq, Int.add_zero, Int.ediv_one] at last
+      exact last
+    · exact low eq
+  split
+  · by_cases eq : n = 0
+    · rw [MakotoPkg.m_payload.sf_digits, dif_pos ⟨wf, by omega⟩]
+      split <;> first | trivial | omega
+    · simpa only [Int.add_sub_cancel, Int.sub_add_cancel] using ih eq
+  · contradiction

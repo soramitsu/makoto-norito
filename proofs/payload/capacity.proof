@@ -1,0 +1,7 @@
+-- @goal payload::capacity#d.spec_wf.1 sha256:d80f27b737bd2d2cc6510cea37db1759fe1e9a36b6915d973da577029ec17a61
+intros
+omega
+
+-- @goal payload::capacity#d.termination.1 sha256:997d5435c1420f0c7ef7537f027aa7001d7425b97c8cc000365c36efa2872801
+intros
+omega

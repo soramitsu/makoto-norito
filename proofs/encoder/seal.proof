@@ -1,0 +1,17 @@
+-- @goal encoder::seal#s8.postcondition.1 sha256:9611ed2b9ba5d625d3d7d245a46819e1f48397de1c395d71a13fabbaca97e0a1
+intros
+omega
+
+-- @goal encoder::seal#s8.postcondition.2 sha256:7750eed3aceae160d76fb3d7b13f2bc04f7ddc0d2d46b2b30d1039451b616234
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::seal#s25.postcondition.1 sha256:224f86d1f92a53aca5ad9eb7b6ebed0b000f6cfa4082b138cb73d35bf2a8b0d9
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::seal#s25.postcondition.2 sha256:ce6cd76a4812cc9c00a713d835deed0246424f688f70798ab9cfc37a0d8e0f05
+intros x0_w x0_out x0_schema t0_0 t1_0 t2_0 t3_0 t1_1 t1_2 t5_0 t6_0 t7_0 t9_0 t10_0 t8_0 t8_1 t8_2 t11_0 t11_1 t11_2 x0_actual t12_0 t13_0 cr23
+cases cr23 <;> intros <;> subst_vars <;> simp_all <;> grind

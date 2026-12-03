@@ -1,0 +1,265 @@
+-- @goal payload::signed_and_nonzero_payloads#s5.spec_wf.1 sha256:bc1109c2c53cad59769ad372adc98bc8b828a8add454b02413edf2c345254cf7
+intro _ _ _ _ _ _ _ _ _ h1 _ _ _ h5
+intro _ h7
+intros
+rw [h7, h5, h1]
+decide +kernel
+
+-- @goal payload::signed_and_nonzero_payloads#s5.assert.1 sha256:9679d8229c8bcc64f21b95959bb40edc3f08ead888213c008aa5e6d21c27d20d
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+clear h12
+have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+rw [h9,h8,h7]
+cases cr1 with
+| none =>
+  dsimp only at h6
+  unfold MakotoPkg.m_payload.sf_word_width at h6
+  grind
+| some next =>
+  dsimp only at h6
+  have read := h6.2
+  have size := h6.1.1.1.1
+  simp [MakotoPkg.m_payload.sf_signed_word] at read
+  iterate 1 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h4.2.2,by omega⟩,dif_neg (by omega)] at read
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h4.2.2,by omega⟩,dif_pos (by omega)] at read
+  simp at read
+  have b0 := h4.2.2 0 (by omega) (by omega)
+  have done : next = 1 := by omega
+  rw [done]
+  simp only [true_and]
+  split at read <;> omega
+
+-- @goal payload::signed_and_nonzero_payloads#s6.assert.1 sha256:df613b1fda103c30462d5f7efda5dd2613573fc74cfb73d710b775ac887b08fa
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16
+have ok := h8.symm.trans (h9.symm.trans h16.1)
+subst ok
+dsimp only at h6
+have length : 9 ≤ Makoto.Seq.len x1_wire := by grind
+rw [h14,h13]
+cases cr3 with
+| none =>
+  dsimp only at h12
+  rw [h7] at length h12
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h12
+  rw [h7] at h12
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::signed_and_nonzero_payloads#s11.spec_wf.1 sha256:f8fa7b2b085f16e42f6daecb2c59b5859fbcb692f98050e85776b720715259ba
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ h20 _ h22
+intros
+rw [h22, h20, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::signed_and_nonzero_payloads#s11.spec_wf.2 sha256:6f91eaf8b9e301a0e330ba956d8826dcf3b6593931b55cccefb4ad44b83db926
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ h20 _ h22
+intros
+rw [h22, h20, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::signed_and_nonzero_payloads#s11.assert.1 sha256:f509dffe0ee5ca97845cbbd0be2465bb476d5f14b3970dc91de43b96ecfddabf
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30
+clear h6 h12 h27
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+rw [h24,h23,h22]
+cases cr7 with
+| none =>
+  dsimp only at h21
+  unfold MakotoPkg.m_payload.sf_word_width at h21
+  grind
+| some next =>
+  dsimp only at h21
+  have read := h21.2
+  have size := h21.1.1.1.1
+  simp [MakotoPkg.m_payload.sf_signed_word] at read
+  iterate 2 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h19.2.2,by omega⟩,dif_neg (by omega)] at read
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h19.2.2,by omega⟩,dif_pos (by omega)] at read
+  simp at read
+  have b1 := h19.2.2 1 (by omega) (by omega)
+  have b2 := h19.2.2 2 (by omega) (by omega)
+  have done : next = 3 := by omega
+  rw [done]
+  simp only [true_and]
+  split at read <;> omega
+
+-- @goal payload::signed_and_nonzero_payloads#s12.assert.1 sha256:dff986693645e8c2bfaebef59c47931ca32a9c24fc8b87a0ceb1e0242997a09c
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
+have ok := h23.symm.trans (h24.symm.trans h31.1.1)
+subst ok
+dsimp only at h21
+have length : 9 ≤ Makoto.Seq.len x2_wire := by grind
+rw [h29,h28]
+cases cr9 with
+| none =>
+  dsimp only at h27
+  rw [h22] at length h27
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h27
+  rw [h22] at h27
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::signed_and_nonzero_payloads#s13.overflow.1 sha256:e1746558e5ce0a62d7cca0ecbab47e5ede8156d075cf88ab11343dca1cb01d98
+intros
+omega
+
+-- @goal payload::signed_and_nonzero_payloads#s18.assert.1 sha256:48e87eda6080ebb9c3eac53fcfcf964f72f4e0fab5a851915f627f6ed2ba856a
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read t4_0 cr14 cw14_0 x3_wire t5_0 x0_four cr16 t6_0 x0_four_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47
+clear h6 h12 h21 h27
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have length : Makoto.Seq.len cw14_0 = 9 := by grind
+rw [h41,h40,h46,h45]
+cases cr14 with
+| none =>
+  dsimp only at h38
+  unfold MakotoPkg.m_payload.sf_word_width at h38
+  omega
+| some next =>
+  dsimp only at h38
+  have stop : next = 4 := by omega
+  rw [stop]
+  refine ⟨rfl,?_⟩
+  cases cr16 with
+  | none =>
+    dsimp only at h44
+    rw [h39] at h44
+    unfold MakotoPkg.m_payload.sf_word_width at h44
+    omega
+  | some word =>
+    dsimp only at h44
+    rw [h39] at h44
+    cases word
+    congr 2 <;> grind
+
+-- @goal payload::signed_and_nonzero_payloads#s23.assert.1 sha256:b3f73105bff92fb33cc0872457b19e47eb378a60f60520b8087395001e7f71f0
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read t4_0 cr14 cw14_0 x3_wire t5_0 x0_four cr16 t6_0 x0_four_read cr19 cw19_0 x4_wire t7_0 x0_eight cr21 t8_0 x0_eight_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61
+clear h6 h12 h21 h27 h38 h44
+have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have length : Makoto.Seq.len cw19_0 = 9 := by grind
+rw [h55,h54,h60,h59]
+cases cr19 with
+| none =>
+  dsimp only at h52
+  unfold MakotoPkg.m_payload.sf_word_width at h52
+  omega
+| some next =>
+  dsimp only at h52
+  have stop : next = 9 := by omega
+  rw [stop]
+  refine ⟨rfl,?_⟩
+  cases cr21 with
+  | none =>
+    dsimp only at h58
+    rw [h53] at h58
+    unfold MakotoPkg.m_payload.sf_word_width at h58
+    omega
+  | some word =>
+    dsimp only at h58
+    rw [h53] at h58
+    cases word
+    congr 2 <;> grind
+
+-- @goal payload::signed_and_nonzero_payloads#s31.assert.1 sha256:b30696e2d10e67adefdc1be4897d00a68d10b1dbc5aa97bd68c97d43925638b9
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read t4_0 cr14 cw14_0 x3_wire t5_0 x0_four cr16 t6_0 x0_four_read cr19 cw19_0 x4_wire t7_0 x0_eight cr21 t8_0 x0_eight_read x0_before cr25 cw25_0 x5_wire t9_0 x0_over cr27 cw27_0 x6_wire t10_0 x0_under cr29 cw29_0 x7_wire t11_0 x0_zero h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88
+clear h6 h12 h21 h27 h38 h44 h52 h58
+have size : Makoto.Seq.len cw25_0 = 9 ∧ Makoto.Seq.len cw27_0 = 9 := by grind
+have over : cr25 = none := by
+  cases cr25 with
+  | none => rfl
+  | some _ =>
+    dsimp only at h68
+    have read := h68.2
+    simp [MakotoPkg.m_payload.sf_signed_word] at read
+    iterate 2 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h66.2.2,by omega⟩,dif_neg (by omega)] at read
+    rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h66.2.2,by omega⟩,dif_pos (by omega)] at read
+    simp at read
+    have b0 := h66.2.2 0 (by omega) (by omega)
+    have b1 := h66.2.2 1 (by omega) (by omega)
+    split at read <;> omega
+have under : cr27 = none := by
+  cases cr27 with
+  | none => rfl
+  | some _ =>
+    dsimp only at h76
+    have read := h76.2
+    simp [MakotoPkg.m_payload.sf_signed_word] at read
+    iterate 1 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h74.2.2,by omega⟩,dif_neg (by omega)] at read
+    rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h74.2.2,by omega⟩,dif_pos (by omega)] at read
+    simp at read
+    have b0 := h74.2.2 0 (by omega) (by omega)
+    split at read <;> omega
+have zero : cr29 = none := by cases cr29 <;> grind
+subst over
+subst under
+subst zero
+dsimp only at h68 h76 h84
+grind
+
+-- @goal payload::signed_and_nonzero_payloads#s38.assert.1 sha256:2b54e703ff35f9f413c45cb8d9b96a5560057d9335c2410041680e8abe893678
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_one cr3 t1_0 x0_one_read cr7 cw7_0 x2_wire t2_0 x0_two cr9 t3_0 x0_two_read t4_0 cr14 cw14_0 x3_wire t5_0 x0_four cr16 t6_0 x0_four_read cr19 cw19_0 x4_wire t7_0 x0_eight cr21 t8_0 x0_eight_read x0_before cr25 cw25_0 x5_wire t9_0 x0_over cr27 cw27_0 x6_wire t10_0 x0_under cr29 cw29_0 x7_wire t11_0 x0_zero cr32 t12_0 x0_invalid cr34 cw34_0 x8_wire t13_0 x0_valid cr36 t14_0 x0_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107
+clear h6 h12 h21 h27 h38 h44 h58 h68 h76 h84
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have ok := h54.symm.trans (h55.symm.trans h62.1)
+subst ok
+dsimp only at h52
+have size : Makoto.Seq.len cw19_0 = 9 ∧ Makoto.Seq.len cw34_0 = 9 := by grind
+have empty : MakotoPkg.m_payload.sf_le_value x7_wire 1 2 = 0 := by
+  rw [h89.2,h63,h53]
+  have read := h52.2
+  simp [MakotoPkg.m_payload.sf_signed_word] at read
+  iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h50.2.2,by omega⟩,dif_neg (by omega)] at read
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h50.2.2,by omega⟩,dif_pos (by omega)] at read
+  simp at read
+  have b1 := h50.2.2 1 (by omega) (by omega)
+  have b2 := h50.2.2 2 (by omega) (by omega)
+  have b3 := h50.2.2 3 (by omega) (by omega)
+  have b4 := h50.2.2 4 (by omega) (by omega)
+  have b5 := h50.2.2 5 (by omega) (by omega)
+  have b6 := h50.2.2 6 (by omega) (by omega)
+  have b7 := h50.2.2 7 (by omega) (by omega)
+  have b8 := h50.2.2 8 (by omega) (by omega)
+  iterate 2 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h50.2.2,by omega⟩,dif_neg (by omega)]
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h50.2.2,by omega⟩,dif_pos (by omega)]
+  simp
+  split at read <;> omega
+rw [h93,h92,h101,h100,h106,h105]
+have bad : cr32 = none := by cases cr32 <;> grind
+rw [bad]
+cases cr34 with
+| none =>
+  dsimp only at h98
+  unfold MakotoPkg.m_payload.sf_word_width at h98
+  omega
+| some next =>
+  dsimp only at h98
+  have done : next = 2 := by omega
+  rw [done]
+  refine ⟨⟨rfl,rfl⟩,?_⟩
+  cases cr36 with
+  | none =>
+    dsimp only at h104
+    rw [h99] at h104
+    unfold MakotoPkg.m_payload.sf_word_width at h104
+    omega
+  | some word =>
+    dsimp only at h104
+    rw [h99] at h104
+    cases word
+    congr 2 <;> grind

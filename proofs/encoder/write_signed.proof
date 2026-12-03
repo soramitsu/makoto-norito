@@ -1,0 +1,8 @@
+-- @goal encoder::write_signed#s2.postcondition.1 sha256:c4e9431d33ae24d54000e61515095703c71673cbd31489df527fa39c94c49c60
+intros
+subst_vars
+simp_all [MakotoPkg.m_encoder.sf_write_state]
+
+-- @goal encoder::write_signed#s7.postcondition.1 sha256:e77887438240488a4c6d8a7192b38a3a44577e497276e2c8770ddc5b19a323b2
+intros x0_w x0_out x0_width x0_value t0_0 t1_0 cr4
+cases cr4 <;> intros <;> subst_vars <;> grind [MakotoPkg.m_encoder.sf_write_state]

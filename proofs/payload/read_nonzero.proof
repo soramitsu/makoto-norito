@@ -1,0 +1,38 @@
+-- @goal payload::read_nonzero#d.spec_wf.1 sha256:b47323911889c86c431a7a1337baa51d64df849a6455e9eabcf5420e5ffd1efb
+intros
+subst_vars
+omega
+
+-- @goal payload::read_nonzero#d.spec_wf.2 sha256:00d748d9fad250fe873b090e3862a2b37e09977f8084e8f12510dedccf685a54
+intros
+subst_vars
+omega
+
+-- @goal payload::read_nonzero#s3.postcondition.1 sha256:7cfae54011f334ef405655a832f1265ba240f6ca51c6f17f718670c7da687f49
+intros
+subst_vars
+simp_all <;> omega
+
+-- @goal payload::read_nonzero#s13.postcondition.1 sha256:7c9f04d21fe7eb7fbd400dc81d13b270083763b26a2b5ce6862b4489aa884b52
+intro x0_data x0_at x0_end x0_width t0_0 cr4 t2_0 x0_word t4_0 t5_0 t6_0 t6_1 t6_2 t3_0 t3_1 t3_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28
+subst t2_0
+cases cr4 with
+| none =>
+  have ret := (h28 rfl).trans (h25 rfl)
+  subst ret
+  dsimp only at h8 ⊢
+  grind
+| some word =>
+  have eq := Option.some.inj (h11 rfl)
+  subst x0_word
+  have range := h7 word rfl
+  have mid := (h27 rfl).trans (h23 rfl)
+  rcases h16 rfl with yes | no
+  · have ret := mid.trans ((h21 rfl yes).trans (h17 rfl yes))
+    subst ret
+    dsimp only at h8 ⊢
+    grind
+  · have ret := mid.trans ((h22 rfl no).trans (h19 rfl no))
+    subst ret
+    dsimp only at h8 ⊢
+    grind [MakotoPkg.m_payload.sf_word_width]

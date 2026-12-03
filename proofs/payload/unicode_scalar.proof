@@ -1,0 +1,4 @@
+-- @goal payload::unicode_scalar#s9.postcondition.1 sha256:b0449648364de81a49aa8c0e128a1918977a522eae72b3706d256bf4f4ec5e4f
+intros
+subst_vars
+grind

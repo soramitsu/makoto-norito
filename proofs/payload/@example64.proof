@@ -1,0 +1,8 @@
+-- @goal payload::@example64#d.example.1 sha256:bae8328e6ed110795230b2e4cbe59ed3e1a69bb4dfdd7cb9c0bdc92a2e06c85a
+intros
+ukehi_compute
+
+-- @goal payload::@example64#d.example.2 sha256:c96cc38a56afa369e7037272b80729473715adcd9e7e1cc5a46a6f8b21fb3263
+intro h
+have tag := h.1.2
+simp [Makoto.Seq.get] at tag

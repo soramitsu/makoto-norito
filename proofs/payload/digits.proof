@@ -1,0 +1,19 @@
+-- @goal payload::digits#d.spec_wf.1 sha256:a8fddd8e05acdb6c220c08f1d7395318fafb2b0219c3c9a5c146a8bcd70d062c
+intros
+omega
+
+-- @goal payload::digits#d.spec_wf.2 sha256:3fab58332966f8898429f106c9e28fab534e38ab0e60c5bc2131bd6ba4d125b6
+intros
+omega
+
+-- @goal payload::digits#d.spec_wf.3 sha256:3082ab2937c5ff27422ac2ee2d40a8f73e4539d9e01d58c1f54d4a5b090328da
+intros
+omega
+
+-- @goal payload::digits#d.spec_wf.4 sha256:fe85d3d072131bf586f1c579823c8c2d04d9b11da270080026e906d6302d8995
+intros
+omega
+
+-- @goal payload::digits#d.termination.1 sha256:bc654813960cf78570c6bfe3cf488e8af402891d8fc5e9c1984483e23d44d6e3
+intros
+omega

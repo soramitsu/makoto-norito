@@ -1,0 +1,7 @@
+-- @goal literal::@example2#d.example.1 sha256:e22fc34f543969eea5568b04812a85a2c6764e513b4cb197e9526065bf138e88
+simp only [Makoto.Seq.forall_cells]
+decide +kernel
+
+-- @goal literal::@example2#d.example.2 sha256:5dfcef9fa2ad5e0a12672fcbf0946e4c0217e719c1c38f266f571a7e5f78d73a
+rw [MakotoPkg.m_literal.sf_crc, dif_pos (by ukehi_finite), dif_pos (by decide)]
+decide

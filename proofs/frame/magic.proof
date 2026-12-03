@@ -1,0 +1,19 @@
+-- @goal frame::magic#d.spec_wf.1 sha256:340afdd55c2254a388573f56422872b9eeb1963ca3a00961565c26716692e125
+intros
+first | omega | grind
+
+-- @goal frame::magic#d.spec_wf.2 sha256:8016cdfd9d30b38ffb8702be8a614c2099ff4ddb7cd2aad870c209946242a313
+intros
+first | omega | grind
+
+-- @goal frame::magic#d.spec_wf.3 sha256:9fc3f1f8b3e3c39ec8d6db88158bd96e1c18b1a6ff95b0418b78ff3edfa27375
+intros
+first | omega | grind
+
+-- @goal frame::magic#d.spec_wf.4 sha256:78d259496b5c58f6ccc21d9bb39b834d7f578d8a3a76544aa65046e5776d2b0c
+intros
+first | omega | grind
+
+-- @goal frame::magic#d.spec_wf.5 sha256:54ceb3288b341657f1aeb4ce14e92d0f29d3ad525c192d10427ee1399b91f791
+intros
+first | omega | grind

@@ -1,0 +1,22 @@
+-- @goal payload::write_tag#d.spec_wf.1 sha256:21122aaca165b7744ff3c7a98f29e4e83439ff54e21dba08efdb3655aa4cdf2d
+intros
+grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::write_tag#d.spec_wf.2 sha256:a28d32d3f92d420e4d8b7014d48211135e12f3c3b8a3a37b82cc01337566fcc1
+intros
+omega
+
+-- @goal payload::write_tag#s3.overflow.1 sha256:b63628e30cd3143616d11de57962642d8dd5dbfe276da4c989de4929947a8ec0
+intros
+omega
+
+-- @goal payload::write_tag#s6.overflow.1 sha256:b5c81ee41f9a1e4b84c648dda401526e2951ce7314b7a21ed2305515d238db1f
+intros
+omega
+
+-- @goal payload::write_tag#s9.postcondition.1 sha256:3b0f9fd9c5e5e24bc0d067d942af2758eb1a207eb5db83c6589a180c5a53fb02
+intro x0_out x0_at x0_layout x0_value t0_0 t1_0 t3_0 cr4 cw4_0 x1_out t4_0 t2_0 t5_0 cr7 cw7_0 x2_out t6_0 t2_1 x3_out t2_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+cases cr4 <;> cases cr7 <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_word_width, MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_bytes_after_prefix, Makoto.Seq.get_update_hit, Makoto.Seq.get_update_miss, Makoto.Seq.len_update]

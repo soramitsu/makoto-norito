@@ -1,0 +1,15 @@
+-- @goal payload::read_option#d.spec_wf.1 sha256:b786e16e3cf0601bc9eb2452daf337c84fd11c3cdf9b7ac6972b7cfac04ab9d2
+intros
+omega
+
+-- @goal payload::read_option#d.spec_wf.2 sha256:3f1ed64e90d799475fb268b415a3c1adb3166e2a429506836a08eb94ee9df9d1
+intros
+omega
+
+-- @goal payload::read_option#d.spec_wf.3 sha256:2f983771bbb2ef88eaa065cda40e5663374def24f3a30b96d5d2262d1df0910c
+intros
+omega
+
+-- @goal payload::read_option#s1.postcondition.1 sha256:d097330f01c39f25caeaa0bbd6386324edca05e8fcdf1bda893cc43d06d766f8
+intro x0_data x0_at x0_end x0_layout cr0 t0_0 h1 h2 h3 h4 h5 h6
+cases cr0 <;> subst_vars <;> simp_all [Makoto.toBool] <;> grind

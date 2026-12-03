@@ -1,0 +1,146 @@
+-- @goal payload::write_word#d.spec_wf.1 sha256:6552d8e696497097a4945bd1d7005d67bbc83e97855ad35096aebd25e7707897
+intros
+grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::write_word#d.spec_wf.2 sha256:a4210c64636f708d2469461bac3d512abfdced8780a4a87a4004d05458412974
+intros
+omega
+
+-- @goal payload::write_word#d.spec_wf.3 sha256:9d96cdbaf6ee457b089ce5e4c88973e4f4a855cba3f8fac3f7bcfefa9e9aaf54
+intros
+omega
+
+-- @goal payload::write_word#s10.postcondition.1 sha256:77884336456c63e7d457b537a3ddb2c9faa5a9c0ae98a180a0816c11244fb4f5
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s13.overflow.1 sha256:9591f4ed7d3e15e37401c73bc2e71d582d9f7b4989163ea2f152ea84c6191e24
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s14.overflow.1 sha256:b71078e9cd67803eeba891e0f16b62558ec2daeab46dc194174119b5fde80486
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s15.shift.1 sha256:f1e1817c99369f471216e298661316e4a2608eba08b396afffa416e54be796be
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s21.postcondition.1 sha256:58834175b42e8a7210c46dcc4db7944767fb1cc647b6a06f49117d619d03a109
+intro x0_out x0_at x0_width x0_value cr0 t0_0 t1_0 t2_0 t3_0 cr5 t4_0 t5_0 t2_1 t2_2 t7_0 t9_0 t10_0 t11_0 t12_0 t8_0 t8_1 t8_2 t13_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34
+have width : MakotoPkg.m_payload.sf_word_width x0_width := by grind
+have quotient : x0_width < 8 → (x0_value / Makoto.pow2 (x0_width * 8) ≠ 0) := by
+  intro small
+  have yes : t7_0 = true := by grind
+  rw [← h21 yes,← h23 yes,← h25 yes]
+  have test := h27 yes
+  rw [← h28 yes,← h30 yes,h32] at test
+  grind
+have small : x0_width < 8 := by grind
+subst h33
+dsimp only
+refine ⟨rfl,Or.inr ?_⟩
+rcases width with ((rfl | rfl) | rfl) | rfl
+· have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+    ukehi_fold MakotoPkg.m_payload.sf_capacity
+    decide +kernel
+  rw [cap1]
+  have bound := quotient (by decide)
+  change x0_value / 256 ≠ 0 at bound
+  omega
+· have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+    ukehi_fold MakotoPkg.m_payload.sf_capacity
+    decide +kernel
+  rw [cap2]
+  have bound := quotient (by decide)
+  change x0_value / 65536 ≠ 0 at bound
+  omega
+· have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+    ukehi_fold MakotoPkg.m_payload.sf_capacity
+    decide +kernel
+  rw [cap4]
+  have bound := quotient (by decide)
+  change x0_value / 4294967296 ≠ 0 at bound
+  omega
+· have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+    ukehi_fold MakotoPkg.m_payload.sf_capacity
+    decide +kernel
+  rw [cap8]
+  omega
+
+
+-- @goal payload::write_word#s22.precondition.1 sha256:f55a48610ae23f409745d3d01b50ff2b3ff95cd8d9686daabc3506ba83bdd834
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s22.precondition.2 sha256:5608f27eb456859426621053453f1ed61c66eb8fa334e68fa2761960e0d65ec0
+intros
+have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have pow1 : Makoto.pow2 8 = 256 := rfl
+have pow2 : Makoto.pow2 16 = 65536 := rfl
+have pow4 : Makoto.pow2 32 = 4294967296 := rfl
+have pow8 : Makoto.pow2 64 = 18446744073709551616 := rfl
+grind [MakotoPkg.m_payload.sf_word_width]
+
+-- @goal payload::write_word#s23.overflow.1 sha256:a558c07eb8b7e7085107f927bdcc9e926d21669de183020117922fac51bb83a8
+intros
+subst_vars
+grind
+
+-- @goal payload::write_word#s25.postcondition.1 sha256:2de302e5df10ca70665a4688f350763668dc5fcae67db8996ff89b2dbaaaa5bc
+intro x0_out x0_at x0_width x0_value cr0 t0_0 t1_0 t2_0 t3_0 cr5 t4_0 t5_0 t2_1 t2_2 t7_0 t9_0 t10_0 t11_0 t12_0 t8_0 t8_1 t8_2 cw22_0 x1_out t14_0 t15_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41
+have width : MakotoPkg.m_payload.sf_word_width x0_width := by grind
+have quotient : x0_width < 8 → (x0_value / Makoto.pow2 (x0_width * 8) = 0) := by
+  intro small
+  have yes : t7_0 = true := by grind
+  rw [← h21 yes,← h23 yes,← h25 yes]
+  have test := h27 yes
+  rw [← h28 yes,← h30 yes,h32] at test
+  grind
+subst h40
+subst h38
+subst h37
+exact ⟨⟨⟨⟨h35,width⟩,rfl⟩,h36⟩,by
+  rcases width with ((rfl | rfl) | rfl) | rfl
+  · have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap1]
+    have bound := quotient (by decide)
+    change x0_value / 256 = 0 at bound
+    omega
+  · have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap2]
+    have bound := quotient (by decide)
+    change x0_value / 65536 = 0 at bound
+    omega
+  · have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap4]
+    have bound := quotient (by decide)
+    change x0_value / 4294967296 = 0 at bound
+    omega
+  · have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap8]
+    omega⟩

@@ -1,0 +1,29 @@
+-- @goal frame::word#d.spec_wf.1 sha256:cd837fbe7698bec0be06a0f7474f7e090a0a8e1bb384a1be213793e5c0256a56
+intros
+omega
+
+-- @goal frame::word#d.spec_wf.2 sha256:c81714f573a4a11ec26f4555be5b4090012a6010df93d2eb3074bfd245f98fcc
+intros
+omega
+
+-- @goal frame::word#d.spec_wf.3 sha256:aa2166d16e4bfd9094edd843f4fd3b5364d96566292fbf00654201f5eb397421
+intros
+grind
+
+-- @goal frame::word#d.spec_wf.4 sha256:f4825b70d2f9b0c40bd0d9a280ebc590a3f7536000a3566eb982db57ebc5e2d2
+intros
+omega
+
+-- @goal frame::word#d.spec_wf.5 sha256:8581f6733a2f1964e906650b84a46df0b4e15660026cab550f73240c53159595
+intros
+omega
+
+-- @goal frame::word#d.termination.1 sha256:8d5bb012e7e8736f34cc92c271ed6dbab693612b101a8fd84b5a0f0516370c78
+intros
+omega
+
+-- @goal frame::word#d.refinement.1 sha256:cbd48261587f2c48b17bbbf3613dd4153eb0abf3019ce98b000ff27debb564ff
+intros
+split
+· omega
+· exact ⟨Makoto.Word.le_bor (by decide), Makoto.Word.bor_le (by decide)⟩

@@ -1,0 +1,559 @@
+-- @goal frame::write_frame#d.spec_wf.1 sha256:2e0dd2a38157c1cdb6b94a98f701d8b453ad897a58454cb4824aa8ac6cd1719a
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.2 sha256:acdb8ae495554a085ed5bb975ea425425f1811a1ea2ff80718028b62e4f48d3b
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.3 sha256:09f322f0ea70e41c4b92e4abc25606d5fee5687cd61686c6e8f09901efaf5c36
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.4 sha256:7e3929feb8b6d578a05ccf30a2078e9e44a581aff494ffe1e419e727ef77ea4f
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.5 sha256:552110f7443c08d8acb50ada85577298b155f0f097d07c32fb39de5d46e3728c
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.6 sha256:9f9db9dbce33224d5411b4b6ac6ba1e4da42375205097a8292e9ac2f7d385311
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.7 sha256:c83a11d50646029376b03bbba506e56094107bf9c0a4d91a967387f056635ec8
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.8 sha256:0f13ce05a56c68b36859d365bdd74e3dd1c723b4cbe4c88a1f0a657afc57cd45
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.9 sha256:c92f4178040b5d963fe783b1ac9036baa8cc6ec36e0487db3db8e3791d3dbcfc
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.10 sha256:36462a5604a7804f996c848dbe4213ef35a80912f75d6dd1f5312899391e8c81
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#d.spec_wf.11 sha256:7f01ffa189df2c34f83028c32d0e39dc858d8c8f914edd6c1f09f677df870a08
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s24.postcondition.1 sha256:b72204707d8d9e7aa8d7ecbb15d36ea009209e77a5cc27c314f6f2b336d79100
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_fits]
+
+-- @goal frame::write_frame#s26.overflow.1 sha256:a984a20f08de171d2740983cb6a86da75fb43e8e7e86d892b03f61fc7158e65f
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s30.postcondition.1 sha256:93316a48e70bddd9a55024707b8a14b7ec2964ea186e1e7b2ada97420f00b89b
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_fits]
+
+-- @goal frame::write_frame#s31.precondition.1 sha256:955ff406b5f749085f6f646cd8ea10c89f160d879d8d6aa455e076ab9cacee62
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s31.precondition.2 sha256:3c2599795ad5cb4fdb4611606854316f5f06d4b70b3619c82ee3c9e59f8920e3
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s31.precondition.3 sha256:0d75ffa4dc34907da57bf25ca1e520f91a78782bf852be23014f38c90f65c1e3
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.invariant_entry.1 sha256:7d45e54225a017e3514093cc993b18d613cf6fe4dbfbde149687cf0a230bba21
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.1 sha256:d044b015c47cef57bb1dda03b1075fff696a5c37cbab4349e74862872f1a588e
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.2 sha256:569606bb2727f86ae74b1c26de7117f3a133b30936ecde6d9df49c2267e13eac
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.invariant_entry.2 sha256:a2725252e9a6525ad5682e086eba66e6f7915ad5eec0fd6079975cdc9ddddbc1
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.3 sha256:eab324276a8f151d9000220c042182672167e9caa1d92e1e550ccf9eae8d9c2b
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.4 sha256:ef4be743606f2cc04a85a4811e28028e6e33da6408c0797ebcb041cdcb271b4f
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.5 sha256:8f81b11483e06bedd0ca299d52711d77d3b0ea2c14a93ca0a6c0ef1e9bf480fa
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.6 sha256:01efb47a2bfc44850fbc60c8c0f6d2183acdbfdfb70a933333249970623eb002
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.invariant_entry.3 sha256:08fb01ae106573e1b542f3e40ece4f2e7f5c9f075a4cc9358c44e8712f765247
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.invariant_entry.4 sha256:931e07a46843c650c57e55b61e77ad226236d869f17995be83561fff65d9eb80
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.7 sha256:e2280d536b6ab05f1820a274c7b2783c543a10f582dbc678c486034bd08f87bd
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.8 sha256:82f2cb83e87282471e905b418bd38b80336f37bc318ec6227c92757dcbdce729
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.invariant_entry.5 sha256:d84376eda780d5061fcd0f4d9648d397ec0341fd5bdb66dc458bc90eab165602
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.9 sha256:6b09b6cc3309d6878bddd5a9383f2ac010202e90c6d194658a93f5e223f38404
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.spec_wf.10 sha256:32d0482509cd7c57954c044bdf9b586412b0b5552edd07725ad3203ec851aae3
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s33.invariant_entry.6 sha256:f0be141759d905a0dd0014ce94f9e8d1ec16154290508f36354a457be6ff5c0e
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.11 sha256:a83ae7d4e5a423754bca17e9e3dd9b3433f627b3572502dceef59e45e6f8dced
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.12 sha256:66ea0d0bb182f8778bb3cb2d7777b60fae65b78c06039934ed4b61c2dffd0362
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.13 sha256:c1dc1318632560a8dd4c296df4e559cd63adbaed3aa0ead9730f176584aaafe8
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.14 sha256:075241c5eae8eebec786c37033431eb1bc1c553cfff196f6f2e50f616d0bdaad
+intros
+first | assumption | omega
+
+-- @goal frame::write_frame#s33.spec_wf.15 sha256:03acd7cc66d120a3718f17d497a97cb91e0ba1fe705a084fe4e92bd79293f3a1
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.16 sha256:bb05ea13a520706b009224cb539620d7fe2e3bc14ff31f6ce77ef40ba12d6461
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.17 sha256:54dd12b595ff1c35de733387bf5c5f0256ca49294977fdf261fffff1e537ced7
+intros
+expose_names
+have fitsRoom := of_decide_eq_false (h48.symm.trans h49)
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.18 sha256:5f370cf3e7d57da2211219605e0a91a4e0514831daeb488a088a9de1235dd065
+intros
+expose_names
+have notFull : t8_2 = false := by
+  rcases h35 with yes|no
+  · have : false = true := h43.symm.trans ((h41 yes).trans (h36 yes))
+    contradiction
+  · exact no
+have enough := of_decide_eq_false ((h39 notFull).symm.trans ((h40 notFull).symm.trans ((h42 notFull).symm.trans h43)))
+rw [h37 notFull] at enough
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.19 sha256:8176addd4909293d2a3e5a98bd9c0be7cd947669829b83c1f169df65efd45b14
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.20 sha256:9cc2bd2bd6067e119c98e0b158e9f20f217542a4ef3eca34d8689fef139461a0
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.1 sha256:e0b64f6390baf3d6a71f0a399d803e5762c5e7081cbcf7a076417e7fe851ceef
+intros
+expose_names
+subst_vars
+grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_padded, Makoto.Seq.get_update, Makoto.Seq.len_update]
+
+-- @goal frame::write_frame#s33.spec_wf.21 sha256:90e0a034eab3bc4c2df60605b438c0ba0bc31390674f9cd761809d89ba20e5a7
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.22 sha256:3e6c1339cb665239e7aae08edaae22fe0ad1e1b942e7a4e2ed22f6bdb8126929
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.2 sha256:e75750b5d77fa62214672d6e069e7fbea49a910414ee9bcbb06185010feccaa6
+intros
+expose_names
+subst_vars
+have sameWord {a b : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (la : 40 ≤ Makoto.Seq.len a) (lb : 40 ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 23 ≤ j → j < 31 → Makoto.Seq.get a j = Makoto.Seq.get b j) :
+    MakotoPkg.m_frame.sf_word a 23 8 = MakotoPkg.m_frame.sf_word b 23 8 := by
+  have go (n : Nat) : ∀ k : Int, 0 ≤ k → k ≤ 8 → k ≤ n → MakotoPkg.m_frame.sf_word a 23 k = MakotoPkg.m_frame.sf_word b 23 k := by
+    induction n with
+    | zero =>
+      intro k lo hi bound
+      have : k = 0 := by omega
+      subst k
+      conv => lhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨hb, by omega⟩]
+      simp
+    | succ n ih =>
+      intro k lo hi bound
+      conv => lhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨hb, by omega⟩]
+      by_cases z : k = 0
+      · simp [z]
+      · rw [dif_neg z, dif_neg z]
+        dsimp only
+        rw [ih (k - 1) (by omega) (by omega) (by omega), cells (23 + (k - 1)) (by omega) (by omega)]
+  exact go 8 8 (by decide) (by decide) (by decide)
+have sameHeader {a b schema : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (la : 40 ≤ Makoto.Seq.len a) (lb : 40 ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 0 ≤ j → j < 31 ∨ j = 39 → Makoto.Seq.get a j = Makoto.Seq.get b j)
+    (hdr : MakotoPkg.m_frame.sf_metadata a schema) :
+    (MakotoPkg.m_frame.sf_metadata b schema ∧ MakotoPkg.m_frame.sf_declared b = MakotoPkg.m_frame.sf_declared a) ∧ MakotoPkg.m_frame.sf_word b 23 8 = MakotoPkg.m_frame.sf_word a 23 8 := by
+  have packed := sameWord ha hb la lb (fun j lo hi => cells j (by omega) (by omega))
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic at hdr
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
+  have schemaEq : ∀ i : Int, 0 ≤ i ∧ i < 16 → Makoto.Seq.get b (6 + i) = Makoto.Seq.get schema i := by
+    intro i hi
+    rw [← cells (6 + i) (by omega) (by omega)]
+    exact hdr.1.2 i hi
+  rw [← cells 0 (by decide) (by decide), ← cells 1 (by decide) (by decide),
+      ← cells 2 (by decide) (by decide), ← cells 3 (by decide) (by decide),
+      ← cells 4 (by decide) (by decide), ← cells 5 (by decide) (by decide),
+      ← cells 22 (by decide) (by decide), ← cells 39 (by decide) (by decide), ← packed]
+  obtain ⟨⟨⟨⟨⟨⟨_, size⟩, mg⟩, zero⟩, flags⟩, _⟩, limit⟩ := hdr
+  obtain ⟨⟨⟨⟨⟨_, m0⟩, m1⟩, m2⟩, m3⟩, m4⟩ := mg
+  refine ⟨⟨?_, rfl⟩, rfl⟩
+  exact ⟨⟨⟨⟨⟨⟨lb, size⟩, ⟨⟨⟨⟨⟨lb, m0⟩, m1⟩, m2⟩, m3⟩, m4⟩⟩, zero⟩, flags⟩, schemaEq⟩, limit⟩
+have span := h65.1
+have hdr := sameHeader h59.2.2 h81.2.2 (by omega) (by rw [Makoto.Seq.len_update]; omega)
+  (fun j lo hi => by rw [Makoto.Seq.get_update_miss _ _ (by omega)]) h63.1.1
+exact ⟨⟨hdr.1.1, hdr.1.2.trans h63.1.2⟩, hdr.2.trans h63.2⟩
+
+-- @goal frame::write_frame#s33.spec_wf.23 sha256:989e78691309b34ef34ec2fdbabc1fd3948fe9f7154e4f0a051053fe21460406
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.24 sha256:1b3bc64b16b8666cc1017dcb621f6d377c2911d0a6f34d1b65d2ff28a941b683
+intros
+first | assumption | omega
+
+-- @goal frame::write_frame#s33.spec_wf.25 sha256:9bef4bd94ef484a64b3746d8d893242ccd80bb95f8840c46d9f3b40d80c8c32b
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.26 sha256:862ecde525064b9d1dcc58a09b0852e62d23c0e76ec5dd72c187b103dead1a20
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.3 sha256:b8edc8cddb1dd92713a6a92f3a9119e715665ad7db9efc6c60a49a988ca5334a
+intros
+expose_names
+subst_vars
+have span := h65.1
+rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+apply h64
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.4 sha256:4c46a317cf37dd4c07aa8d90ec3865fbf2b92c3bd80b74bb4efaec157eaa0e5e
+intros
+expose_names
+subst_vars
+have span := h65.1
+refine ⟨by rw [Makoto.Seq.len_update]; omega, ?_⟩
+intro j hj
+rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h65.2 j hj
+
+-- @goal frame::write_frame#s33.spec_wf.27 sha256:00df7fe273e445b36f8f49b0beb168c992d221f6f3a907f0da72fe795ec28693
+intros
+expose_names
+have fitsRoom := of_decide_eq_false (h48.symm.trans h49)
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.28 sha256:af48d3174a26efba766b26d1e369b4056884a3526392f0694a50937e5329591f
+intros
+expose_names
+have notFull : t8_2 = false := by
+  rcases h35 with yes|no
+  · have : false = true := h43.symm.trans ((h41 yes).trans (h36 yes))
+    contradiction
+  · exact no
+have enough := of_decide_eq_false ((h39 notFull).symm.trans ((h40 notFull).symm.trans ((h42 notFull).symm.trans h43)))
+rw [h37 notFull] at enough
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.5 sha256:442fe9fb995ed950896b02efe378f032806f2f6de7c4036029606235dc2928c9
+intros
+expose_names
+subst_vars
+by_cases last : b8_j = t23_0
+· subst b8_j
+  exact Makoto.Seq.get_update_hit _ _ (by omega) (by omega)
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  apply h66
+  omega
+
+-- @goal frame::write_frame#s33.spec_wf.29 sha256:daf8da03ddd0a620f557d900d3e936eaeec8eba8b3504d9eecd965441c0abcd6
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.spec_wf.30 sha256:a25f0a3e9001c97ae2e7128ce827564955ddbc30d7ded31a5b31453ff4c222f6
+intros
+expose_names
+have start := h53.2.1
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::write_frame#s33.invariant_preserved.6 sha256:46a4fbfef7b51e211a129407417044f4d299affb0414b16cc191f5fb29fc003f
+intros
+expose_names
+subst_vars
+simp only [Makoto.Seq.len_update] at *
+rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+apply h67
+omega
+
+-- @goal frame::write_frame#s33.termination.1 sha256:ca0230c2e3e4653b91c40ae4f805d937e129107702cb77f7e018d94baca475b2
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s35.overflow.1 sha256:43fb0a5ae88312846d930cce21c3a76b1c8a3ad89f02b1de8a6edf7c987d23c8
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s36.bounds.1 sha256:ad901807ea11c7f8159318f9d5c4f0c83cb1242e929d5ba7469993085d5e9689
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s37.bounds.1 sha256:1f81a6ae838090adfe5f735f2979a9a252e84e0afccc2aa667fa11d68fe178ce
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s41.overflow.1 sha256:a05029343b0dae19200f40781555e52d06d236c154f7df0b7b643f424fe23179
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s43.precondition.1 sha256:9d890fca6c31195a7d40b3d833d3012595848819cd0d0738e8744168b88a2b5a
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s45.precondition.1 sha256:f1af6ae2fcb33009ac7da8ae9ae49de27a437b6e0f4c66fdc0de6d721e303ab0
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s46.overflow.1 sha256:7ade72db25c3ae320ae9f6edc4b5556edc74d11e5213f2a554d09f099f32f8b5
+intros
+first | omega | grind
+
+-- @goal frame::write_frame#s48.postcondition.1 sha256:92fab49770b14152f4268f9e1194b6779a0db32a0a4534c17ad5a15c67549e92
+intros
+expose_names
+subst_vars
+have bounds : 40 ≤ MakotoPkg.m_frame.sf_offset x0_layout x0_alignment ∧ MakotoPkg.m_frame.sf_offset x0_layout x0_alignment + x0_payload_len ≤ Makoto.Seq.len x4_out ∧
+    Makoto.Seq.len x0_schema = 16 ∧ x0_payload_len ≤ Makoto.Seq.len x0_payload ∧ x0_payload_len ≤ 67108864 := by
+  have p := h35.resolve_left (fun yes => (by decide : (false = true) → False) ((h41 yes).trans (h36 yes)))
+  have fit := of_decide_eq_false ((h39 p).symm.trans ((h40 p).symm.trans (h42 p).symm))
+  have size := h37 p
+  have room := of_decide_eq_false h48.symm
+  have span := h65.1
+  have schema := h63.1.1.1.1.1.1.1.2
+  omega
+have done := of_decide_eq_false h69
+dsimp only
+unfold MakotoPkg.m_payload.sf_wrote at h77
+have sameWord {a b : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (la : 40 ≤ Makoto.Seq.len a) (lb : 40 ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 23 ≤ j → j < 31 → Makoto.Seq.get a j = Makoto.Seq.get b j) :
+    MakotoPkg.m_frame.sf_word a 23 8 = MakotoPkg.m_frame.sf_word b 23 8 := by
+  have go (n : Nat) : ∀ k : Int, 0 ≤ k → k ≤ 8 → k ≤ n → MakotoPkg.m_frame.sf_word a 23 k = MakotoPkg.m_frame.sf_word b 23 k := by
+    induction n with
+    | zero =>
+      intro k lo hi bound
+      have : k = 0 := by omega
+      subst k
+      conv => lhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨hb, by omega⟩]
+      simp
+    | succ n ih =>
+      intro k lo hi bound
+      conv => lhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨hb, by omega⟩]
+      by_cases z : k = 0
+      · simp [z]
+      · rw [dif_neg z, dif_neg z]
+        dsimp only
+        rw [ih (k - 1) (by omega) (by omega) (by omega), cells (23 + (k - 1)) (by omega) (by omega)]
+  exact go 8 8 (by decide) (by decide) (by decide)
+have sameHeader {a b schema : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (la : 40 ≤ Makoto.Seq.len a) (lb : 40 ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 0 ≤ j → j < 31 ∨ j = 39 → Makoto.Seq.get a j = Makoto.Seq.get b j)
+    (hdr : MakotoPkg.m_frame.sf_metadata a schema) :
+    (MakotoPkg.m_frame.sf_metadata b schema ∧ MakotoPkg.m_frame.sf_declared b = MakotoPkg.m_frame.sf_declared a) ∧ MakotoPkg.m_frame.sf_word b 23 8 = MakotoPkg.m_frame.sf_word a 23 8 := by
+  have packed := sameWord ha hb la lb (fun j lo hi => cells j (by omega) (by omega))
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic at hdr
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
+  have schemaEq : ∀ i : Int, 0 ≤ i ∧ i < 16 → Makoto.Seq.get b (6 + i) = Makoto.Seq.get schema i := by
+    intro i hi
+    rw [← cells (6 + i) (by omega) (by omega)]
+    exact hdr.1.2 i hi
+  rw [← cells 0 (by decide) (by decide), ← cells 1 (by decide) (by decide),
+      ← cells 2 (by decide) (by decide), ← cells 3 (by decide) (by decide),
+      ← cells 4 (by decide) (by decide), ← cells 5 (by decide) (by decide),
+      ← cells 22 (by decide) (by decide), ← cells 39 (by decide) (by decide), ← packed]
+  obtain ⟨⟨⟨⟨⟨⟨_, size⟩, mg⟩, zero⟩, flags⟩, _⟩, limit⟩ := hdr
+  obtain ⟨⟨⟨⟨⟨_, m0⟩, m1⟩, m2⟩, m3⟩, m4⟩ := mg
+  refine ⟨⟨?_, rfl⟩, rfl⟩
+  exact ⟨⟨⟨⟨⟨⟨lb, size⟩, ⟨⟨⟨⟨⟨lb, m0⟩, m1⟩, m2⟩, m3⟩, m4⟩⟩, zero⟩, flags⟩, schemaEq⟩, limit⟩
+have sameCRC {a b : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (s t n : Int)
+    (sa : 0 ≤ s ∧ 0 ≤ n ∧ s + n ≤ Makoto.Seq.len a) (sb : 0 ≤ t ∧ t + n ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 0 ≤ j → j < n → Makoto.Seq.get a (s + j) = Makoto.Seq.get b (t + j)) :
+    MakotoPkg.m_frame.sf_checksum a s (s + n) = MakotoPkg.m_frame.sf_checksum b t (t + n) := by
+  have go (m : Nat) : ∀ k : Int, 0 ≤ k → k ≤ n → k ≤ m →
+      MakotoPkg.m_frame.sf_checksum a s (s + k) = MakotoPkg.m_frame.sf_checksum b t (t + k) := by
+    induction m with
+    | zero =>
+      intro k lo hi bound
+      have : k = 0 := by omega
+      subst k
+      conv => lhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨hb, by omega⟩]
+      simp
+    | succ m ih =>
+      intro k lo hi bound
+      conv => lhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨hb, by omega⟩]
+      by_cases z : k = 0
+      · simp [z]
+      · rw [dif_neg (by omega), dif_neg (by omega),
+            show s + k - 1 = s + (k - 1) by omega, show t + k - 1 = t + (k - 1) by omega,
+            ih (k - 1) (by omega) (by omega) (by omega), cells (k - 1) (by omega) (by omega)]
+  exact go n.toNat n (by omega) (by omega) (by omega)
+have hdr := sameHeader h59.2.2 h75.2.2 (by omega) (by omega)
+  (fun j lo hi => (h77.2 j (by omega) (by omega)).symm) h63.1.1
+have layout := hdr.1.2.trans h63.1.2
+have keep : MakotoPkg.m_payload.sf_wrote x0_out x4_out 0 (MakotoPkg.m_frame.sf_offset x0_layout x0_alignment + x0_payload_len) := by
+  refine ⟨by omega, ?_⟩
+  intro j hj outside
+  rw [h77.2 j (by omega) (by omega)]
+  exact h67 j (by omega)
+have pad : MakotoPkg.m_frame.sf_padded x4_out (MakotoPkg.m_frame.sf_offset x0_layout x0_alignment) := by
+  refine ⟨by omega, ?_⟩
+  intro j hj
+  rw [h77.2 j (by omega) (by omega)]
+  exact h65.2 j hj
+have body : ∀ j : Int, 0 ≤ j ∧ j < x0_payload_len →
+    Makoto.Seq.get x4_out (MakotoPkg.m_frame.sf_offset x0_layout x0_alignment + j) = Makoto.Seq.get x0_payload j := by
+  intro j hj
+  rw [h77.2 _ (by omega) (by omega)]
+  exact h66 j (by omega)
+have crc := sameCRC h75.2.2 h4.2.2 (MakotoPkg.m_frame.sf_offset x0_layout x0_alignment) 0 x0_payload_len (by omega) (by omega)
+  (fun j lo hi => by rw [Int.zero_add]; exact body j ⟨lo, hi⟩)
+rw [Int.zero_add] at crc
+have good : MakotoPkg.m_frame.sf_valid x4_out (MakotoPkg.m_frame.sf_offset x0_layout x0_alignment + x0_payload_len) x0_schema x0_alignment := by
+  unfold MakotoPkg.m_frame.sf_valid
+  rw [layout]
+  exact ⟨by intro bad; rcases bad with (lo | hi) | no; omega; omega; exact no hdr.1.1,
+    fun _ => ⟨⟨⟨by omega, by rw [hdr.2, h63.2]; omega⟩, pad⟩, h72.trans crc.symm⟩⟩
+refine ⟨⟨⟨⟨⟨⟨by omega, good⟩, layout⟩, keep⟩, body⟩, ?_⟩, ?_⟩
+· intro j hj
+  rw [h77.2 _ (by omega) (by omega)]
+  exact h64 j hj
+· rw [← h72]
+  exact h79

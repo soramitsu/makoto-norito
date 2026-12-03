@@ -1,0 +1,191 @@
+-- @goal frame::write_word#d.spec_wf.1 sha256:723c09f81b2af76d87a78ca0cc9028a2ba81da3188d861da9d918604d9cce1c1
+intros
+first | omega | grind
+
+-- @goal frame::write_word#d.spec_wf.2 sha256:93bfd5d66aa1fb51256c54bc9cf8037c97f9e5fa86c5ab774a324bb171505ae2
+intros
+first | omega | grind
+
+-- @goal frame::write_word#d.spec_wf.3 sha256:6f25747c7af11c14312510e4aef53a9880b54e9363a0fe11b98e496d8ea18f0b
+intros
+first | omega | grind
+
+-- @goal frame::write_word#d.spec_wf.4 sha256:942fcb6700370865befab73f83bc3c0703ed04b404c1afad6ead01b509734aac
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.invariant_entry.1 sha256:c903bd9514f6b6af116a7547d876264a629c8a09b1f03da20c6a2bd60debeb46
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.1 sha256:53e25e10059b29c8b5975b6c2cad053941b22e40c25aa5a01e0a0ed93acc2c2e
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.2 sha256:06ee1bc88dadaa74b3f7c36c51aa2e48e80c4954826973fe5fadaa2efa6dcbf7
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.3 sha256:dc3a8e07ea8538d492edfeb2b0ae31f43630b6d799e6f1c8593b96999aef1510
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.invariant_entry.2 sha256:5d66332ecb7165ae4feb29e65944e542c34ba1e80e1dc6cc3eb42c6c3a5f7590
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.4 sha256:fb06556a92ec10ef11cd32f58f3020f86c0bbc63d194d175269e93a62bec951f
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.5 sha256:fb06556a92ec10ef11cd32f58f3020f86c0bbc63d194d175269e93a62bec951f
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.invariant_entry.3 sha256:1134e54e89214650aab29fe3a68108ff334f06eab34cb985164400dffe6ceb7c
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.6 sha256:c40c72f67293c7850aec153fbfb89f729739695c8bb55fa476ad062e23cf10bb
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.7 sha256:ed4abce15d64a15cf171b092e633364eb6c45a9968b63e57051b8c1fc3e5418c
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.8 sha256:09ed6cbee8d28db0b2e1cddfb15aea6962e6d5f161c939677e1979542bdda7c8
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.9 sha256:d1e687c61abd039fab4bb57d317cbc26bdd933490784070974bad897b2443176
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.10 sha256:6c677d7658eb2d54bbe3e3acb550c19eef5e47257b1deca574163ad8b819488b
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.invariant_preserved.1 sha256:5690b70e80bd8ce084e9951a843af7a47db18a3d5f4f87435eaac6b04a9adcc0
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.11 sha256:6c0eb8caebb6da703000d5bed863d3953fe0b70f311ef8c3d26a88612447faa9
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 x2_out t7_0 t8_0 x2_i b0_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37
+rw [h28, Makoto.Seq.len_update]
+omega
+
+-- @goal frame::write_word#s1.spec_wf.12 sha256:dc75ae88c2593399e7b8dea1b3d2b31c9f47a64b98c75a572349994ce7cdaadc
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.13 sha256:7395245398f16d7e898def727dd4e54f918fb093b4bf0485cc6de6131dbdee38
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.invariant_preserved.2 sha256:bc132f04f0f5c9636e4f44084218dbeac586cce0966471bd51619ed7846e5ed1
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 x2_out t7_0 t8_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36
+intro j hj
+rw [h28]
+by_cases last : j = x1_i
+· rw [show x0_at + j = t2_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega),
+      h26, h24, h22, show t3_0 = j by omega]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h11 j (by omega)
+
+-- @goal frame::write_word#s1.spec_wf.14 sha256:0b984dd406eebe6a143da9ae78c2d8c3556464fccb964311924e2cd5958a99a4
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s1.spec_wf.15 sha256:9f3ec4bde1abdaad5dd19477c6bdee4c396aaab5e7eb16d67d3829dfc798a907
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 x2_out t7_0 t8_0 x2_i b1_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39
+rw [h28, Makoto.Seq.len_update] at h38
+omega
+
+-- @goal frame::write_word#s1.invariant_preserved.3 sha256:326dae8c58845d37365b1dc616563f688005c19567adfc0f67c3beeddf32a583
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 x2_out t7_0 t8_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37
+intro j hj outside
+rw [h28, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h28, Makoto.Seq.len_update] at hj
+exact h12 j hj (by omega)
+
+-- @goal frame::write_word#s1.termination.1 sha256:4041935f51614f1e77efd3b1027ce4907423b9e110ea2c35fbce20f3e341817b
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s3.overflow.1 sha256:75dba24c83905ac58473e65781c63731e0c62242d6321c2485cb85ec88ef436f
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s4.bounds.1 sha256:24d0085d5377c83a77ad32d4e0b65b233f9670e638f1cd123a8db431477bba58
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s5.overflow.1 sha256:86d16b613f989d72d25bac9be367b2d6f12083e00d8adac3c9f9d25e20211644
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s6.overflow.1 sha256:7cc54be3037f83f1f88a79aa9ab49e77f18b6b24f1e7c81986856a763a62eae6
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s7.shift.1 sha256:27be61917f4ee9d700426c3d3f3c958ce14673f68287c091de120baa5abb69bf
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s11.overflow.1 sha256:74b357d891305b2e091af266f7c444e2df5072f82a2d69b36185a7d6b2228252
+intros
+first | omega | grind
+
+-- @goal frame::write_word#s13.postcondition.1 sha256:2762ff7c76420b6ccb65c9c0f9cfeae7e53a9ea386eb550310eaa1abc1c9a854
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+have done : x1_i = 8 := by grind
+unfold MakotoPkg.m_payload.sf_wrote
+rw [done] at h12
+exact ⟨by omega, fun j hj => h12 j (by omega)⟩
+
+-- @goal frame::write_word#s13.postcondition.2 sha256:500fa7359fe43fc0af4b5146c0e74589799561dfba36c134fe427e2cc85b43ad
+intro x0_out x0_at x0_value x0_i x1_out x1_i t0_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+have done : x1_i = 8 := by grind
+have partialWord : ∀ n : Nat, n ≤ 8 →
+    MakotoPkg.m_frame.sf_word x1_out x0_at n = x0_value % (2^(n*8)) := by
+  intro n hn
+  induction n with
+  | zero =>
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨h7.2.2, by omega⟩]
+    simp
+  | succ n ih =>
+    have sizes : ∀ j : Fin 8, 0 < (2 : Int)^(j.val*8) ∧
+        256 * 2^(j.val*8) ≤ (2 : Int)^64 ∧
+        (2 : Int)^((j.val+1)*8) = 256 * 2^(j.val*8) := by decide +kernel
+    obtain ⟨pos, cap, scale⟩ := sizes ⟨n, by omega⟩
+    let p := (2 : Int)^(n*8)
+    change 0 < p at pos
+    change 256 * p ≤ 18446744073709551616 at cap
+    change (2 : Int)^((n+1)*8) = 256 * p at scale
+    have low := Int.emod_nonneg x0_value (by omega : p ≠ 0)
+    have lt := Int.emod_lt_of_pos x0_value pos
+    have digit : 0 ≤ x0_value / p % 256 := by omega
+    have bound := Int.mul_le_mul_of_nonneg_right (by omega : x0_value / p % 256 ≤ 255) (Int.le_of_lt pos)
+    have lower := Int.mul_nonneg digit (Int.le_of_lt pos)
+    have upper : (x0_value / p % 256) * p < 18446744073709551616 := by omega
+    rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨h7.2.2, by omega⟩, dif_neg (by omega)]
+    dsimp only
+    rw [show (↑(n+1 : Nat) : Int) - 1 = n by omega, ih (by omega), h11 n (by omega),
+        show Makoto.pow2 (↑n * 8) = p by simp [Makoto.pow2, p, Int.toNat_mul], scale]
+    rw [Int.emod_eq_of_lt lower upper, Makoto.Word.bor_comm,
+        Makoto.Word.bor_shifted_fields 64 (n*8) _ _ low lt (by change x0_value % p < 18446744073709551616; omega) digit upper]
+    symm
+    apply ((Int.ediv_emod_unique (a := x0_value) (b := 256*p)
+      (q := x0_value / p / 256) (r := (x0_value / p % 256) * p + x0_value % p) (by omega)).mpr ?_).2
+    refine ⟨?_, by omega, by omega⟩
+    have splitDigit := congrArg (fun d => d * p) (Int.emod_add_ediv_mul (x0_value / p) 256)
+    dsimp only at splitDigit
+    rw [Int.add_mul, Int.mul_assoc, Int.mul_comm (x0_value / p / 256)] at splitDigit
+    have whole := Int.emod_add_ediv_mul x0_value p
+    omega
+exact (partialWord 8 (by decide)).trans (Int.emod_eq_of_lt h3.1 (by change x0_value < 18446744073709551616; omega))
+
+-- @goal frame::write_word#s13.postcondition.3 sha256:b3e14be4ee8c2f337ad3860ae10ca0ac0035accda676f97cf293903ca6c224b7
+intros
+first | omega | grind

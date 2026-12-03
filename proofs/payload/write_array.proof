@@ -1,0 +1,281 @@
+-- @goal payload::write_array#d.spec_wf.1 sha256:8ae8d8e5fcc74b84e090f86e74186953bdc094195e9a657e64d850ee894bce12
+intro x0_out x0_at x0_layout x0_bytes r0 x1_out b0_n b1_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+unfold MakotoPkg.m_payload.sf_array_headers at *
+cases x0_layout <;> simp only [MakotoPkg.m_payload.sf_stride_of] at * <;> omega
+
+-- @goal payload::write_array#d.spec_wf.2 sha256:93644e945e2c220dcd45e2aad4feeff1de40e5dd11942cf588d812fd60770d32
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s8.overflow.1 sha256:6ac5ed1525bc8bc195a441bcb26f14f1a3347d2d38152b4e47ce27690d22fe31
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s9.div_zero.1 sha256:de85560953f24b3125826e84a92d6193b20cdec2431042eb8963423bc6a262c5
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s14.postcondition.1 sha256:15807fc8ec0fe2736b75d374d850493bd9d88ce41d90388288b51736c29f3203
+intro x0_out x0_at x0_layout x0_bytes cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t3_1 t3_2 t9_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28
+subst t9_0
+dsimp only
+refine ⟨rfl, ?_⟩
+cases x0_layout <;> subst_vars <;> simp_all [MakotoPkg.m_payload.sf_stride_of] <;> omega
+
+-- @goal payload::write_array#s17.invariant_entry.1 sha256:20505d6d264ef8b1333993eb5063ebd8dfd98aa9739779b84b04dfb1aef1d977
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_entry.2 sha256:d16cf75ce3619fcbdf12947108c278e3c88452a81d8e05cf47ddea6b2546d20e
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_entry.3 sha256:2bc262e205dfacaef65e5f56572f788ebe151db8e9f61ba30a5b7a6b0daac831
+intro _ _ layout
+intros
+cases layout <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_array_headers]
+
+-- @goal payload::write_array#s17.spec_wf.1 sha256:1cd61ec398f8bc9bea633368a6fc05f6f9e85958699fc827e9bf10387d61e44c
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.spec_wf.2 sha256:73b115dcff42f268f2615a0da383b0287cafc6fbd8b723549319bb86155d6cfb
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_entry.4 sha256:bd76907dc3fe3ec2a125b9ab036f7ba23154c89ce251a28799bf595be0f217fd
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_entry.5 sha256:a9a7c3844ec3d0edb5010941f7786fe4a341347fa05eb512396146b63906f12e
+intro _ _ layout
+intros
+cases layout <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::write_array#s17.spec_wf.3 sha256:d73058dbd92857af6767151791e4738fc3e6699c1325202d1f97ce9b40bc3a4c
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.spec_wf.4 sha256:dd65e5526a6e59a1c6c153c2cf7b85e5069a5e42f38d9eb387141c2d87aaecd5
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_preserved.1 sha256:708a92402205fbad5bc7f8c3083f2e87101ed82a3b9835421c7ec6468436739b
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_preserved.2 sha256:d8bdf29d46335d91b720ef1d7224e32f429503a90c0d7f83b248e108a9994f83
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_preserved.3 sha256:90184fdff61f7a5f90779669050f9ec05b5c171f2f1e2f257c330d9aac499bac
+intro x0_out x0_at x0_layout x0_bytes cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t3_1 t3_2 x0_pos x0_i x1_out x1_pos x1_i t10_0 t11_0 t12_0 t13_0 cw23_0 x2_out x3_out t14_0 t15_0 t16_0 t17_0 t18_0 x4_out t19_0 t20_0 x2_pos t21_0 t22_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82
+have sameLE : ∀ (left right : List Int),
+    (∀ j, 0 ≤ j → j < Makoto.Seq.len left → 0 ≤ Makoto.Seq.get left j ∧ Makoto.Seq.get left j ≤ 255) →
+    (∀ j, 0 ≤ j → j < Makoto.Seq.len right → 0 ≤ Makoto.Seq.get right j ∧ Makoto.Seq.get right j ≤ 255) →
+    ∀ n : Nat, ∀ start : Int, 0 ≤ start → start + n ≤ Makoto.Seq.len left → start + n ≤ Makoto.Seq.len right →
+    (∀ j : Int, start ≤ j → j < start + n → Makoto.Seq.get left j = Makoto.Seq.get right j) →
+    MakotoPkg.m_payload.sf_le_value left start n = MakotoPkg.m_payload.sf_le_value right start n := by
+  intro left right wl wr n
+  induction n with
+  | zero =>
+    intro start lo a b eq
+    rw [MakotoPkg.m_payload.sf_le_value.eq_1 right, dif_pos ⟨wr, by omega⟩,
+        MakotoPkg.m_payload.sf_le_value.eq_1 left, dif_pos ⟨wl, by omega⟩]
+    simp
+  | succ n ih =>
+    intro start lo a b eq
+    have tail := ih (start + 1) (by omega) (by omega) (by omega)
+      (fun j low high => eq j (by omega) (by omega))
+    rw [MakotoPkg.m_payload.sf_le_value.eq_1 right, dif_pos ⟨wr, by omega⟩,
+        MakotoPkg.m_payload.sf_le_value.eq_1 left, dif_pos ⟨wl, by omega⟩]
+    simp only [Int.natCast_succ, dif_neg (show (n : Int) + 1 ≠ 0 by omega),
+      Int.add_sub_cancel, tail, eq start (by omega) (by omega)]
+have pos := h37.1.1.2
+have limit := h61
+have len4 : Makoto.Seq.len x4_out = Makoto.Seq.len x3_out := by rw [h67,Makoto.Seq.len_update]
+rw [h67, Makoto.Seq.len_update] at h68
+unfold MakotoPkg.m_payload.sf_array_headers
+refine ⟨by omega, ?_⟩
+by_cases plain : x0_stride = 1
+· exact Or.inl plain
+right
+have active : t12_0 = true := by rw [h44]; exact decide_eq_true (by omega)
+have changed := h50 active
+have size := h49 active
+have wf := (h48 active).2.2
+have w4 : ∀ j, 0 ≤ j → j < Makoto.Seq.len x4_out → 0 ≤ Makoto.Seq.get x4_out j ∧ Makoto.Seq.get x4_out j ≤ 255 := by
+  rw [h67,Makoto.Seq.len_update]
+  exact h68.2.2
+have l4 : Makoto.Seq.len x4_out = Makoto.Seq.len x1_out := by
+  rw [h67,Makoto.Seq.len_update,h53 active,h52 active,size]
+have room := h37.1.2
+intro j hj
+have lower := Int.mul_nonneg (show 0 ≤ j by omega) (show 0 ≤ x0_stride by omega)
+have upper := Int.mul_le_mul_of_nonneg_right (show j ≤ x1_i by omega) (show 0 ≤ x0_stride by omega)
+have compare := sameLE x4_out cw23_0 w4 wf (x0_stride-1).toNat (x0_at+j*x0_stride)
+  (by omega) (by omega) (by omega) (by
+    intro k lo hi
+    rw [h67,h53 active,h52 active,Makoto.Seq.get_update_miss _ _ (by omega)])
+rw [Int.toNat_of_nonneg (by omega)] at compare
+rw [compare]
+by_cases last : j = x1_i
+· rw [last, ← h36, ← h46 active]
+  exact h51 active
+· have earlier := Int.mul_le_mul_of_nonneg_right (show j+1 ≤ x1_i by omega) (show 0 ≤ x0_stride by omega)
+  rw [Int.add_mul, Int.one_mul] at earlier
+  have old := sameLE cw23_0 x1_out wf h31.2.2 (x0_stride-1).toNat (x0_at+j*x0_stride)
+    (by omega) (by omega) (by omega) (fun k lo hi => changed.2 k (by omega) (Or.inl (by omega)))
+  rw [Int.toNat_of_nonneg (by omega)] at old
+  rw [old]
+  exact (h37.2.resolve_left plain) j (by omega)
+
+-- @goal payload::write_array#s17.spec_wf.5 sha256:ef4eac8492c7104c5a29392d7c0359841d2ac1fa5a22491f6f72cb96a025544f
+intro x0_out x0_at x0_layout x0_bytes cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t3_1 t3_2 x0_pos x0_i x1_out x1_pos x1_i t10_0 t11_0 t12_0 t13_0 cw23_0 x2_out x3_out t14_0 t15_0 t16_0 t17_0 t18_0 x4_out t19_0 t20_0 x2_pos t21_0 t22_0 x2_i b2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84
+unfold MakotoPkg.m_payload.sf_array_headers at h83
+rw [h7,h6,h5] at h83 ⊢
+cases x0_layout <;> simp only at h83 ⊢ <;> omega
+
+-- @goal payload::write_array#s17.spec_wf.6 sha256:e2f72d68532eec8d4bce7f72f09ab4b7099ff1052f60e93083e7c19c17e94a24
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s17.invariant_preserved.4 sha256:6c7e4919431c3af14a27bde4b6dafb7cdca69746c8efdf64f3315aa9f7c6d936
+intro x0_out x0_at x0_layout x0_bytes cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t3_1 t3_2 x0_pos x0_i x1_out x1_pos x1_i t10_0 t11_0 t12_0 t13_0 cw23_0 x2_out x3_out t14_0 t15_0 t16_0 t17_0 t18_0 x4_out t19_0 t20_0 x2_pos t21_0 t22_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83
+intro j hj
+have pos := h37.1.1.2
+rw [h67]
+by_cases last : j = x1_i
+· rw [show x0_at + (j + 1) * x0_stride - 1 = t16_0 by rw [last,Int.add_mul,Int.one_mul]; omega,
+      Makoto.Seq.get_update_hit _ _ (by omega) h61, h65, h62, last]
+· have lower := Int.mul_nonneg (show 0 ≤ j by omega) (show 0 ≤ x0_stride by omega)
+  have upper := Int.mul_le_mul_of_nonneg_right (show j + 1 ≤ x1_i by omega) (show 0 ≤ x0_stride by omega)
+  rw [Makoto.Seq.get_update_miss _ _ (by omega), ← h38 j (by omega)]
+  have index := Int.add_mul j 1 x0_stride
+  rw [Int.one_mul] at index
+  have room := h37.1.2
+  rcases h45 with yes | no
+  · rw [h53 yes, h52 yes]
+    exact (h50 yes).2 _ (by omega) (Or.inl (by omega))
+  · rw [h54 no]
+
+-- @goal payload::write_array#s17.invariant_preserved.5 sha256:cfa09232267763c1171d5010a2bb47232a179187cd759c0275dad21f59332489
+intro _ _ layout
+intros
+cases layout <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_wrote, Makoto.Seq.get_update_miss, Makoto.Seq.len_update]
+
+-- @goal payload::write_array#s17.termination.1 sha256:d141e94462d604c384a395db0707c1c1bdbc55082e218eaadf62eb487d9024fd
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s22.overflow.1 sha256:53865c9ec045492c0bc31c9b264a49f86438723d47613acf734214a70dc69f79
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s23.precondition.1 sha256:d50555b4294340d4ed2644f4c203c25de5a9597107fcc1ae34b2dd07766a0ba0
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s23.precondition.2 sha256:a479dc45009cd14196a4cb725ddffea3264660423bb64e3ce7aa530311484dc9
+intro _ _ layout
+intros
+cases layout <;> simp_all [MakotoPkg.m_payload.sf_capacity] <;> omega
+
+-- @goal payload::write_array#s24.overflow.1 sha256:a276ec5add6216253a5d254fb8752f71a61520ced2516ef30e5217a41d312ecc
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s25.overflow.1 sha256:bfecd86651886306f10f907919b3193cc3753f8de6a078d4be5b93ceef050564
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s26.bounds.1 sha256:51445ea335b2df670745d2b12469a4e9a645a56718a391e1963bd094839fdf16
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s27.bounds.1 sha256:5aa91c3f6886b88ab9e3e926c4dc2fe2f9f84c7c1b7b58db2658fad7e490ea9e
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s31.overflow.1 sha256:adf99e0328131054bb8eed56d1f59462aca1a8f8d21a7c6c7df50fb36a20db63
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s34.overflow.1 sha256:8fbfc74f0bf722e9ae6911f9cfb1d7a03e918ad956758093c5265feaf3273ffe
+intro _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::write_array#s37.postcondition.1 sha256:cc46f68a85a04c34eaace149fc2571112e5ac440af4185f6b4999b7a8a72e8be
+intro x0_out x0_at x0_layout x0_bytes cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t3_1 t3_2 x0_pos x0_i x1_out x1_pos x1_i t10_0 t11_0 t23_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45
+have last : x1_i = Makoto.Seq.len x0_bytes := by grind
+have stride : MakotoPkg.m_payload.sf_stride_of x0_layout = x0_stride := by rw [h7,h6,h5]; rfl
+subst t23_0
+dsimp only
+rw [stride, ← last]
+exact ⟨⟨⟨h39,h36⟩,h37⟩,h38⟩

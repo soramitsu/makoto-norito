@@ -1,0 +1,250 @@
+-- @goal literal::parse#s6.overflow.1 sha256:52449f291918a0a8545d24b1862cb05a64be98cee290fef9f2c52b73e3629bec
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s11.postcondition.1 sha256:f5de121907fd67ad077102d4c53b5974c9979fc87e655592e3d8b8febba48b1c
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20
+subst t7_0
+dsimp only
+unfold MakotoPkg.m_literal.sf_matches_literal
+grind only
+
+-- @goal literal::parse#s13.overflow.1 sha256:e7a2c0dcf489083a937b4aeac786e916b8d68c0d41d601a999b1068f49c43c6e
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s15.bounds.1 sha256:56f458349c922909e4713f88e5ed2337f696df28db5e50b83591b454d50f365a
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s20.bounds.1 sha256:045e7dc6efc47e94fd14eaa6647caac51146b8dd1e60181b6d0df11156cba3b2
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s26.postcondition.1 sha256:ef737760a962c279f18a00263cc6a1d1cbeb51a841efc3b8b3aafc5b168333e9
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 t17_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44
+subst t17_0
+dsimp only
+unfold MakotoPkg.m_literal.sf_matches_literal
+grind only
+
+-- @goal literal::parse#s28.invariant_entry.1 sha256:571f0fd862b167964fdbcee75614b23765897acf372831e91ec2f596d47b19d3
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.1 sha256:1c15a73ee3b970507e66461bbc420843e5ebec03968e2cbd4798112170359e54
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.2 sha256:7fb1c14990c37c75976cb6fa30399f52688506a935ec6841789659480a0c72c6
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.invariant_entry.2 sha256:24ba30a9df08070fca1978c94b4585e5d56862762f26e3ef37071ef3d3950edf
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.3 sha256:7c602fba3e783bc3d44005defa52959d5485d38cb9ac14ce8a3fc7eaaec44754
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.4 sha256:ca260f6d5a4e7e28a6b8046da0db2ca51efb294bf15f0dec770ed670b3a32f03
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.invariant_preserved.1 sha256:7f7a945229d65af9215814c500a035dc3f4b8cbc9718ccb91b2cf3f469fa9793
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.5 sha256:b2a05afd6db25748395deaa1e657e848162985833bf6d480d2aa30305e79ccfd
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.spec_wf.6 sha256:7b03f0d521f5dd57ded23bb92d4d808402e28988f3fdaccecaf1c9ea27e42d48
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s28.invariant_preserved.2 sha256:943a6ba104fc69b84f3e8583bbc0c23b79092c55decc4f586ff17a63dcbe0524
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 t20_0 t21_0 t22_0 t23_0 t24_0 t26_0 t27_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70
+intro i hi
+by_cases last : i = x1_i
+· have eq : t21_0 = t23_0 := by simpa [h62] using h63
+  rw [last, ← h52, ← h55, eq, h60, h57, h52]
+· exact h47 i (by omega)
+
+-- @goal literal::parse#s28.termination.1 sha256:92c1d2cca3f3384f993808fefe34981acb0f8c736b53a6e7c8bbe1e8787e7117
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s31.bounds.1 sha256:9f063fc89a8a3f40908834ac649e72f02fc186d4d33382c3750c17b6c663406d
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s33.bounds.1 sha256:c6de4a87579c113fd0bd3526b0514ae692b833f2ed5154a8f4f8da1a03faf635
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s38.postcondition.1 sha256:85cde76ae03dd0581dc3eb4d2a3634f1c0168c3b69f43e6249455e9ec8423f1f
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 t20_0 t21_0 t22_0 t23_0 t24_0 t25_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65
+subst t25_0
+intro valid
+have leading := valid.1.1.2
+have eq := congrArg (fun xs => Makoto.Seq.get xs x1_i) leading
+dsimp only at eq
+rw [Makoto.Seq.get_subrange _ (by omega) (by omega) (by grind only), Int.zero_add] at eq
+grind only
+
+-- @goal literal::parse#s40.overflow.1 sha256:0ff331d9dff93412e6ac060b84c0cacc4293c538b92a59c7565d2a376524d67a
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s46.postcondition.1 sha256:99f48aae903d8ae70f1d1dfb9c2571780e4f941b469ae046330b5432dbaf83ce
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 cr42 t28_0 t29_0 t30_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63
+subst t30_0
+dsimp only
+unfold MakotoPkg.m_literal.sf_matches_literal
+grind only
+
+-- @goal literal::parse#s47.precondition.1 sha256:6321dfec377f5c529876162dec69c458dfb386a85e1ba75d943621b30c9307f7
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.invariant_entry.1 sha256:fef77c80ba6b7e93d80f58539619108dd3a22e7e5dc761df40fc71d7dc249f09
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.1 sha256:851289adf01a116f5e6abd228079aaf9baf6f4df1c961fad0ca6c4bfeb2d25c9
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.2 sha256:f03096154a4340361bb43d348cff61a72ee74e67cf2d72aa6c56f8941899d5ad
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.invariant_entry.2 sha256:bbbc639a856d2eb62d99bb8295b5ad507b8234e17c9b64351b15ff152064960a
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.3 sha256:97d7e7613bc4b03c202befdc147016bc5ffdbb4c4e62442c88fe9709b108bcef
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.4 sha256:ae90aa805c58c8eb3c8f39dc0cfc28cf2732093a692e2cc1f3809ea627d0ce47
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.invariant_preserved.1 sha256:a66a1653ddb788483a87923c26b47f0cbded6db9da3ad23b0dd7b3fc8607a0a7
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.5 sha256:e9b749f0ba24fe30b40fff0c48d4644431b8cbccdacd82e02dbdfc19229b53c8
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.spec_wf.6 sha256:b36d20fffd5e70756121cee8f785ef8a3a8db376cfb85dbcf25f6214ea3499a0
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s50.invariant_preserved.2 sha256:72234eadcc9b51288f33a628b074f28c9bf0118219e2cec80766e9936737af88
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 cr42 t28_0 t29_0 cr47 t31_0 x0_crc x0_k x1_k t32_0 t33_0 t34_0 t35_0 t36_0 cr56 t37_0 t38_0 t40_0 t41_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94
+intro i hi
+by_cases last : i = x1_k
+· have eq : t36_0 = t37_0 := by simpa [h86] using h87
+  rw [last, ← h74, ← h76, ← h78, ← h81, eq, h85, h84]
+· exact h71 i (by omega)
+
+-- @goal literal::parse#s50.termination.1 sha256:69ec33a6dddb4167e4ec96c263e8e9eed91bd8f400d93d08264714196bdf9aef
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s52.overflow.1 sha256:a3f124e7c7f17db2b97675c6f7baa263e6025ba56784fe96f893260be27b327e
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s53.overflow.1 sha256:553b9a38f838e066c975846ae12f75027847156836d423487df06eae31156aaa
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s54.bounds.1 sha256:4ebf183a431e31282de5265e4205ca5d9d8a1c08f22d707562afbe23aed09200
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s56.precondition.1 sha256:31d2f262323152744cc60be0fd45f02bdb1b92add766b16d1a498fce822b7904
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s60.postcondition.1 sha256:94efd926be5ec965b42d43636b715f3dca1cf6253eacf7e07c99463233ff5460
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 cr42 t28_0 t29_0 cr47 t31_0 x0_crc x0_k x1_k t32_0 t33_0 t34_0 t35_0 t36_0 cr56 t37_0 t38_0 t39_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89
+subst t39_0
+intro valid
+have byte := valid.2 x1_k (by grind only)
+grind only
+
+-- @goal literal::parse#s62.overflow.1 sha256:d4330f4314b36d72de34d79394b663f4194b6e93b559e2755eaebcaae2b33721
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s65.overflow.1 sha256:1c967563d41b6dd17839a72b0d050afc9eaa3391b99444c23b192c69c14be476
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::parse#s68.postcondition.1 sha256:81b2f4f7ea1f8d50174d6651a09a6e8b71c2397d278f2ece78e89b9cee69feef
+intro x0_tag x0_candidate t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t8_0 x0_end t9_0 t10_0 t11_0 t12_0 t13_0 t14_0 t15_0 t16_0 t13_1 t13_2 x0_i x1_i t18_0 t19_0 cr42 t28_0 t29_0 cr47 t31_0 x0_crc x0_k x1_k t32_0 t42_0 t43_0 t44_0 t45_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81
+have size : x1_i = Makoto.Seq.len x0_tag := by grind only
+have digits : x1_k = 4 := by grind only
+have fits : Makoto.Seq.len x0_tag ≤ Makoto.Seq.len x0_candidate := by grind only
+have leading : Makoto.Seq.subrange x0_candidate 0 (Makoto.Seq.len x0_tag) = x0_tag := by
+  apply Makoto.Seq.ext
+  · rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+    omega
+  · intro i lo hi
+    rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+    rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add]
+    exact h47 i (by omega)
+subst t45_0
+subst t44_0
+dsimp only
+unfold MakotoPkg.m_literal.sf_matches_literal
+refine ⟨⟨⟨⟨⟨⟨?_, leading⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+· grind only
+· grind only
+· intro i range
+  have byte := h71 i (by omega)
+  grind only
+· omega
+· grind only
+· omega

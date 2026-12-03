@@ -1,0 +1,210 @@
+-- @goal frame::in_place_and_prepared_frames_agree#s10.assert.1 sha256:51a14976e92f9f1c39fde7162099b3b7b075d98c7ada27e2b917d6861d577380
+intros
+expose_names
+subst_vars
+decide +kernel
+
+-- @goal frame::in_place_and_prepared_frames_agree#s14.bounds.1 sha256:a8344d79c71d38d839874a41a5a392878ff9331b4e3d39938d8e843bd18d800d
+intros
+expose_names
+rw [h8.1]
+decide
+
+-- @goal frame::in_place_and_prepared_frames_agree#s16.bounds.1 sha256:7f1427fec1b6553e69fd2ddafd4f2d385073d1aba7f0d4b415883ee24211ab6b
+intros
+expose_names
+rw [h37.1]
+decide
+
+-- @goal frame::in_place_and_prepared_frames_agree#s18.bounds.1 sha256:ebe8bcb652d69bdf9649af42856411fae8fca352e17a656c01429092f2ac319e
+intros
+expose_names
+rw [h42.1]
+decide
+
+-- @goal frame::in_place_and_prepared_frames_agree#s23.assert.1 sha256:96bd5ff9815f710edc4d286f229c9d6f79f51f6d0a5d97d2222767ef441758f9
+have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+  unfold MakotoPkg.m_frame.sf_valid at v
+  exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+have sameCRC {a b : List Int}
+    (ha : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len a → 0 ≤ Makoto.Seq.get a j ∧ Makoto.Seq.get a j ≤ 255)) (hb : (∀ j : Int, 0 ≤ j → j < Makoto.Seq.len b → 0 ≤ Makoto.Seq.get b j ∧ Makoto.Seq.get b j ≤ 255)) (s t n : Int)
+    (sa : 0 ≤ s ∧ 0 ≤ n ∧ s + n ≤ Makoto.Seq.len a) (sb : 0 ≤ t ∧ t + n ≤ Makoto.Seq.len b)
+    (cells : ∀ j : Int, 0 ≤ j → j < n → Makoto.Seq.get a (s + j) = Makoto.Seq.get b (t + j)) :
+    MakotoPkg.m_frame.sf_checksum a s (s + n) = MakotoPkg.m_frame.sf_checksum b t (t + n) := by
+  have go (m : Nat) : ∀ k : Int, 0 ≤ k → k ≤ n → k ≤ m →
+      MakotoPkg.m_frame.sf_checksum a s (s + k) = MakotoPkg.m_frame.sf_checksum b t (t + k) := by
+    induction m with
+    | zero =>
+      intro k lo hi bound
+      have : k = 0 := by omega
+      subst k
+      conv => lhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨hb, by omega⟩]
+      simp
+    | succ m ih =>
+      intro k lo hi bound
+      conv => lhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨ha, by omega⟩]
+      conv => rhs; rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨hb, by omega⟩]
+      by_cases z : k = 0
+      · simp [z]
+      · rw [dif_neg (by omega), dif_neg (by omega),
+            show s + k - 1 = s + (k - 1) by omega, show t + k - 1 = t + (k - 1) by omega,
+            ih (k - 1) (by omega) (by omega) (by omega), cells (k - 1) (by omega) (by omega)]
+  exact go n.toNat n (by omega) (by omega) (by omega)
+have start : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 16 = 48 := by decide +kernel
+have flag {d sc : List Int} (m : MakotoPkg.m_frame.sf_metadata d sc) (l : MakotoPkg.m_frame.sf_declared d = MakotoPkg.m_payload.T_Layout.v_Compact) :
+    Makoto.Seq.get d 5 = 0 ∧ Makoto.Seq.get d 39 = 2 := by
+  have f := m.1.1.2
+  unfold MakotoPkg.m_frame.sf_declared at l
+  grind
+intros
+expose_names
+subst_vars
+cases x0_written with
+| none =>
+  dsimp only at h28
+  have bad := h28.2
+  rw [h27] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h28
+  have size : n = 51 := h28.1.1.1.1.1.1.2
+  subst n
+  cases x0_sealed with
+  | none =>
+    dsimp only at h52
+    have bad := h52.2
+    rw [h51] at bad
+    exfalso
+    revert bad
+    unfold MakotoPkg.m_frame.sf_fits
+    decide +kernel
+  | some m =>
+    dsimp only at h52 h53
+    have size : m = 51 := h52.1.1.1.1.1
+    subst m
+    refine ⟨⟨rfl,rfl⟩,?_⟩
+    have va := h52.1.1.2
+    have vb := h28.1.1.1.1.1.2
+    have la := h52.1.2
+    have lb := h28.1.1.1.1.2
+    have ma := getMeta va
+    have mb := getMeta vb
+    have fa := flag ma la
+    have fb := flag mb lb
+    have wa := va.2 va.1
+    have wb := vb.2 vb.1
+    rw [la,start] at wa
+    rw [lb,start] at wb
+    have crc := sameCRC (a := (Makoto.Seq.update (Makoto.Seq.update (Makoto.Seq.update (List.replicate 52 255) 48 7) 49 9) 50 11)) (b := [7,9,11]) h47.2 h4.2 48 0 3
+      (by decide +kernel) (by decide +kernel) (by
+        intro j lo hi
+        have : j = 0 ∨ j = 1 ∨ j = 2 := by omega
+        rcases this with rfl | rfl | rfl <;> decide +kernel)
+    change MakotoPkg.m_frame.sf_checksum (Makoto.Seq.update (Makoto.Seq.update (Makoto.Seq.update (List.replicate 52 255) 48 7) 49 9) 50 11) 48 51 = MakotoPkg.m_frame.sf_checksum [7,9,11] 0 3 at crc
+    have n : Makoto.Seq.len x4_actual = 52 := h51
+    have old := h52.2.2
+    rw [start] at old
+    have payload := h28.1.1.2
+    rw [start] at payload
+    have lenBytes := h53.1.2
+    rw [start] at lenBytes
+    have crcBytes := h53.2
+    rw [start,crc] at crcBytes
+    refine Makoto.Seq.ext (n.trans (show Makoto.Seq.len x1_expected = 52 from h27).symm) ?_
+    intro i lo hi
+    by_cases magicPart : i < 6
+    · have a := ma.1.1.1.1.2
+      have b := mb.1.1.1.1.2
+      unfold MakotoPkg.m_frame.sf_magic at a b
+      have ix : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 := by omega
+      rcases ix with rfl|rfl|rfl|rfl|rfl|rfl
+      · exact a.1.1.1.1.2.trans b.1.1.1.1.2.symm
+      · exact a.1.1.1.2.trans b.1.1.1.2.symm
+      · exact a.1.1.2.trans b.1.1.2.symm
+      · exact a.1.2.trans b.1.2.symm
+      · exact a.2.trans b.2.symm
+      · exact fa.1.trans fb.1.symm
+    by_cases schemaPart : i < 22
+    · rw [show i = 6+(i-6) by omega, ma.1.2 _ (by omega),mb.1.2 _ (by omega)]
+    by_cases compression : i = 22
+    · subst i
+      exact ma.1.1.1.2.trans mb.1.1.1.2.symm
+    by_cases lengthPart : i < 31
+    · rw [show i = 23+(i-23) by omega,lenBytes _ (by omega),h28.1.2 _ (by omega)]
+      rfl
+    by_cases crcPart : i < 39
+    · rw [show i = 31+(i-31) by omega,crcBytes _ (by omega),h28.2 _ (by omega)]
+    by_cases flags : i = 39
+    · subst i
+      exact fa.2.trans fb.2.symm
+    by_cases padding : i < 48
+    · rw [wa.1.2.2 _ (by omega),wb.1.2.2 _ (by omega)]
+    rw [old i (by rw [h47.1]; omega) (by omega)]
+    by_cases tail : i = 51
+    · subst i
+      rw [h28.1.1.1.2.2 51 (by decide +kernel) (by decide)]
+      decide +kernel
+    rw [show i = 48+(i-48) by omega,payload _ (by omega)]
+    have ix : i = 48 ∨ i = 49 ∨ i = 50 := by omega
+    rcases ix with rfl|rfl|rfl <;> decide +kernel
+
+-- @goal frame::in_place_and_prepared_frames_agree#s29.assert.1 sha256:230b41d8549d389b63f5b1ce4b9a45845a8334aca433853ea0ec5a0f45e18c06
+intros
+expose_names
+subst_vars
+cases x0_empty with
+| none =>
+  dsimp only at h63
+  have bad := h63.2
+  rw [h62, h51] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h63
+  have size := h63.1.1.1.1.1
+  subst n
+  have good := h63.1.1.2
+  have layout := h63.1.2
+  cases x0_empty_view with
+  | none => exact False.elim (h70 good)
+  | some frame =>
+    cases frame
+    dsimp only at h70
+    have ly := h70.1.2.trans layout
+    have st := h70.2
+    rw [ly] at st
+    rw [st, ly]
+    exact ⟨rfl, rfl⟩
+
+-- @goal frame::in_place_and_prepared_frames_agree#s41.assert.1 sha256:f26fc23fba20c6cc6874ec50d56f651e82f657f28ef1a783ebbff770e62c9722
+intros
+expose_names
+subst_vars
+cases x0_short with
+| some n =>
+  dsimp only at h81 h82
+  have e := h81.1.1.1.1.1
+  have low : 48 ≤ n := h82.1.1.2.1
+  omega
+| none =>
+  cases x0_long with
+  | some n =>
+    dsimp only at h91
+    have e := h91.1.1.1.1
+    have size : Makoto.Seq.len x4_actual = 52 := h51
+    omega
+  | none =>
+    cases x0_schema_error with
+    | some n =>
+      dsimp only at h103
+      have e : (0 : Int) = 16 := h103.1.1.1.2
+      contradiction
+    | none =>
+      dsimp only at h81 h91 h103
+      exact ⟨⟨⟨rfl,rfl⟩,rfl⟩,h103.1.trans (h91.1.trans h81.1)⟩

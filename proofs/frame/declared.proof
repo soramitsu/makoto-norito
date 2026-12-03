@@ -1,0 +1,7 @@
+-- @goal frame::declared#d.spec_wf.1 sha256:af82499c4d7b2419e17c1e8a695db827d4dec4795c79e12ecdb9b8657450fac4
+intros
+first | omega | grind
+
+-- @goal frame::declared#d.spec_wf.2 sha256:0fc29276bbea5bfdc022054188713a25869757c055705c04a73aede39518c0ee
+intros
+first | omega | grind

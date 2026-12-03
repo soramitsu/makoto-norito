@@ -1,0 +1,44 @@
+-- @goal frame::extend_crc#s2.overflow.1 sha256:97b8ead0fb6558876d417840a26fff8796a48ccf0c23d0ae903e8dd7c4a33c8a
+intros
+omega
+
+-- @goal frame::extend_crc#s4.shift.1 sha256:cca9e2b6d210af8846123059b2d377b45e0041573710981a3b4e8e26b5ed92db
+intros
+omega
+
+-- @goal frame::extend_crc#s6.overflow.1 sha256:7c9c72c2dab21f2f094ef126917757b5e1bd6604870379b8b9083aa7543e2035
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::extend_crc#s7.bounds.1 sha256:aab4e832e545f18b9f9e2db51a53fabd560909f3fa92d640827642bead65dcfd
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::extend_crc#s11.shift.1 sha256:93ac4026bb4c4fbce93ec25e92a7e7a921e8d588493783f21d9967a2d145b39d
+intros
+omega
+
+-- @goal frame::extend_crc#s13.overflow.1 sha256:7c37c525f96e97cda4aee418974889437921d9a792e33771f024034c56da5d75
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::extend_crc#s14.bounds.1 sha256:60b035f4e90637330c6c0276af8c27436ee70d8e37ea1abe3f0e7e6f0be28216
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::extend_crc#s19.postcondition.1 sha256:e6a88975d7e786d64ac956698272b3b92ac856cb6cf9359c9185919eb7beeea8
+intros
+subst_vars
+rfl

@@ -1,0 +1,93 @@
+-- @goal frame::crc64_xz#d.spec_wf.1 sha256:03b3b216b763995666c2959f527f424f74153ced3f76543bd0ea840b3d5805c3
+intros
+omega
+
+-- @goal frame::crc64_xz#s3.invariant_entry.1 sha256:302656376a173087398a9e3280b1c0ad60ea9212e2b886113ecc7b17352bacbe
+intros
+omega
+
+-- @goal frame::crc64_xz#s3.spec_wf.1 sha256:14f17ccccd33d9ad54c998ad627acf8cfbfbc7ae82e3fb55780fe940fdf47917
+intros
+omega
+
+-- @goal frame::crc64_xz#s3.invariant_entry.2 sha256:ac2cf2950f9ffeb2012c68d409c5d5d7bba46aa5fe1a8b85b10e4b411516045e
+intro x0_data x0_start x0_end x0_table x0_crc x0_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h1.2.2, by omega⟩]
+simp [h9, h7]
+
+-- @goal frame::crc64_xz#s3.spec_wf.2 sha256:72561b9b468c979378db571c9ed84010bcb6a5fa777527c2fcdec94354acd235
+intros
+omega
+
+-- @goal frame::crc64_xz#s3.invariant_preserved.1 sha256:67c49abfd0bdbd0a72fa7554051a9d19f79ca0de43cb3945cb00a7431c721942
+intros
+grind
+
+-- @goal frame::crc64_xz#s3.spec_wf.3 sha256:0c3473d1530d4da9db038958240843c1474536c135b9210dba7de4413dd88073
+intros
+omega
+
+-- @goal frame::crc64_xz#s3.invariant_preserved.2 sha256:9467366d5bf3ce26661240e35e51d20bdc48ca664820b61d310097b9c1832c05
+intro x0_data x0_start x0_end x0_table x0_crc x0_i x1_crc x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 x2_crc t6_0 t7_0 t8_0 t9_0 t10_0 t11_0 x3_crc t12_0 t13_0 t14_0 t15_0 t16_0 t17_0 x4_crc t18_0 t19_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66
+rw [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h1.2.2, by omega⟩, dif_neg (by omega)]
+rw [show x2_i - 1 = x1_i by omega, ← h14]
+unfold MakotoPkg.m_frame.sf_step MakotoPkg.m_frame.sf_nibble
+rw [show (18446744073709551615 : Int) - (18446744073709551615 - x1_crc) = x1_crc by omega]
+subst_vars
+rfl
+
+-- @goal frame::crc64_xz#s3.termination.1 sha256:60d8b30b0c1e5ddcb5f620926ee30a2e08faed417a9c1c2d69759c6192904795
+intros
+omega
+
+-- @goal frame::crc64_xz#s6.bounds.1 sha256:d444f973fc4e08c67ddff6b9dc012d784ade57482e66c94676bcd09bc239cf42
+intros
+grind
+
+-- @goal frame::crc64_xz#s8.overflow.1 sha256:cf8c5984f7d44975e6a3e6bf4e601e096264a724a7c73587dd61583e50ea9998
+intros
+omega
+
+-- @goal frame::crc64_xz#s11.shift.1 sha256:874eecbcac0a62935037447459a9f67a8ae43050fa65e7a770a4dbfff5257982
+intros
+omega
+
+-- @goal frame::crc64_xz#s13.overflow.1 sha256:873fb4da23c326c279b29ec573fe17be0baace3b56997b18fbb092329e19e3bc
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::crc64_xz#s14.bounds.1 sha256:184c1df0f49da0e75c61e8dff3aeadfd023f6322f1b2b4ff3fdb671f77c2b512
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::crc64_xz#s18.shift.1 sha256:e5877c029a366499d9c5a64360fdb72d82fcb3c97418f54c01233dcd0fcb8d1d
+intros
+omega
+
+-- @goal frame::crc64_xz#s20.overflow.1 sha256:fc44c3e793b607323d6888080738eb4363509af8f5807d47b060e57319aaca79
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::crc64_xz#s21.bounds.1 sha256:1c2c23dbe7614805b77da741542c85c4b512b1f6773fb2026072eab963c4c43a
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask] at *
+omega
+
+-- @goal frame::crc64_xz#s26.overflow.1 sha256:1f9e46c2b3c8ca92640d80ccae5a066ccfe228dff46908050b96cc8c600b34c9
+intros
+omega
+
+-- @goal frame::crc64_xz#s29.postcondition.1 sha256:2aaab61540e0c07c48cd7ca823ed4021fe7012df512fc77f094e1f99836a70f8
+intros
+grind

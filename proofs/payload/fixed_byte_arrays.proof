@@ -1,0 +1,258 @@
+-- @goal payload::fixed_byte_arrays#s5.spec_wf.1 sha256:6e4e11ca93a8feafa9f36515639f493145fe4a030631dd21bf3a160187c5dc36
+intro _ _ _ _ _ _ _ _ _ _ h3 _ _ _
+intro _ h8 _ h10
+intros
+rw [h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s5.spec_wf.2 sha256:a04b814fb7d467afd378e24454861062b301d6b33e28375f0b856d02350e3fad
+intro _ _ _ _ _ _ _ _ _ _ h3 _ _ _
+intro _ h8 _ h10
+intros
+rw [h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s5.spec_wf.3 sha256:d330bdbf474c756d63d1da46691677e6245d51266369df99d5a29e5ccfe6bffd
+intro _ _ _ _ _ _ _ _ _ _ h3 _ _ _
+intro _ h8 _ h10
+intros
+rw [h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s5.spec_wf.4 sha256:e34aa3ce5ff3e7b917baf2f7033e1db2fe94de6280c58562ca55af3873f41849
+intro _ _ _ _ _ _ _ _ _ _ h3 _ _ _
+intro _ h8 _ h10
+intros
+rw [h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s5.assert.1 sha256:3912e99a803f57921e38157d28dc024a4d507b6877f4d20203295c31b281d45b
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13
+rw [h12,h11,h10]
+cases cr3 with
+| none =>
+  dsimp only at h9
+  rw [h5] at h9
+  simp [MakotoPkg.m_payload.sf_stride_of] at h9
+  grind
+| some next =>
+  dsimp only at h9
+  rw [h5,h1] at h9
+  have done : next = 18 := h9.1.1.2
+  have first : Makoto.Seq.get cw3_0 8 = 9 := h9.2 0 (by decide)
+  have second : Makoto.Seq.get cw3_0 17 = 3 := h9.2 1 (by decide)
+  rw [done,first,second]
+  have headers := h9.1.2.2.resolve_left (by decide)
+  have a : MakotoPkg.m_payload.sf_le_value cw3_0 0 8 = 1 := headers 0 (by decide)
+  have b : MakotoPkg.m_payload.sf_le_value cw3_0 9 8 = 1 := headers 1 (by decide)
+  have size := h9.1.1.1.1
+  iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h7.2.2,by omega⟩,dif_neg (by omega)] at a
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h7.2.2,by omega⟩,dif_pos (by omega)] at a
+  have b0 := h7.2.2 0 (by omega) (by omega)
+  have b1 := h7.2.2 1 (by omega) (by omega)
+  have b2 := h7.2.2 2 (by omega) (by omega)
+  have b3 := h7.2.2 3 (by omega) (by omega)
+  have b4 := h7.2.2 4 (by omega) (by omega)
+  have b5 := h7.2.2 5 (by omega) (by omega)
+  have b6 := h7.2.2 6 (by omega) (by omega)
+  have b7 := h7.2.2 7 (by omega) (by omega)
+  iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h7.2.2,by omega⟩,dif_neg (by omega)] at b
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h7.2.2,by omega⟩,dif_pos (by omega)] at b
+  have b9 := h7.2.2 9 (by omega) (by omega)
+  have b10 := h7.2.2 10 (by omega) (by omega)
+  have b11 := h7.2.2 11 (by omega) (by omega)
+  have b12 := h7.2.2 12 (by omega) (by omega)
+  have b13 := h7.2.2 13 (by omega) (by omega)
+  have b14 := h7.2.2 14 (by omega) (by omega)
+  have b15 := h7.2.2 15 (by omega) (by omega)
+  have b16 := h7.2.2 16 (by omega) (by omega)
+  simp only [true_and, and_true] <;> omega
+
+-- @goal payload::fixed_byte_arrays#s10.assert.1 sha256:790d3c0a9a93c1115a721916b88b4f9cf49bc6f8f78567e5a8bbfcab7cd8532b
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed x0_raw t2_0 cr8 cw8_0 x1_raw t3_0 x0_copied h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+have ok := h11.symm.trans (h12.symm.trans h14.1.1.1.1)
+subst ok
+dsimp only at h9
+rw [h5,← h10] at h9
+have count : Makoto.Seq.len cw8_0 = Makoto.Seq.len x0_bytes := by grind
+have headers := h9.1.2
+have room := headers.1.2
+rw [h24,h23,h22]
+cases cr8 with
+| none =>
+  dsimp only at h21
+  rw [h17,count] at h21
+  have bad := h21.2.resolve_right (fun reject => reject headers)
+  simp [MakotoPkg.m_payload.sf_stride_of] at bad room
+  omega
+| some next =>
+  dsimp only at h21
+  rw [h17] at h21
+  have stop := h21.1.1.2
+  rw [count] at stop
+  have done : next = 18 := by rw [stop,h1]; rfl
+  rw [done]
+  refine ⟨rfl,Makoto.Seq.ext count ?_⟩
+  intro i lo hi
+  exact (h21.2 i ⟨lo,hi⟩).trans (h9.2 i ⟨lo,by omega⟩)
+
+-- @goal payload::fixed_byte_arrays#s14.spec_wf.1 sha256:626ba37b62fe69aea1c936ad569783e7ab7dde05e05383159a44a87f5d50c3b2
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h3 _ _ _ _
+intro h8 _ h10 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h30 _ h32
+intros
+rw [h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s14.spec_wf.2 sha256:9aa4d7e509646fdf9eb3b89935195233814ff8c569470c27bf20e1c8764a798e
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h3 _ _ _ _
+intro h8 _ h10 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h30 _ h32
+intros
+rw [h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s14.spec_wf.3 sha256:25d1a882b8983f1d366ea2761f58b94f88dd746ed1f4140cff049078cd0b422b
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h3 _ _ _ _
+intro h8 _ h10 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h30 _ h32
+intros
+rw [h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s14.spec_wf.4 sha256:e7adfb7fc9faa0055071f6f24d20ad781c52507eee30e822e244e49495b3b9cb
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h3 _ _ _ _
+intro h8 _ h10 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h30 _ h32
+intros
+rw [h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s14.assert.1 sha256:01c39eb41a1073b3bd2e21bab6807928f0e39fc0db7514ff1ce8c5681777930f
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed x0_raw t2_0 cr8 cw8_0 x1_raw t3_0 x0_copied t4_0 cr12 cw12_0 x2_out t5_0 x0_c h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+clear h9 h21
+rw [h34,h33,h32]
+cases cr12 with
+| none =>
+  dsimp only at h31
+  rw [h27] at h31
+  simp [MakotoPkg.m_payload.sf_stride_of] at h31
+  grind
+| some next =>
+  dsimp only at h31
+  rw [h27,h1] at h31
+  have done : next = 4 := h31.1.1.2
+  have first : Makoto.Seq.get cw12_0 1 = 9 := h31.2 0 (by decide)
+  have second : Makoto.Seq.get cw12_0 3 = 3 := h31.2 1 (by decide)
+  rw [done,first,second]
+  have headers := h31.1.2.2.resolve_left (by decide)
+  have a : MakotoPkg.m_payload.sf_le_value cw12_0 0 1 = 1 := headers 0 (by decide)
+  have b : MakotoPkg.m_payload.sf_le_value cw12_0 2 1 = 1 := headers 1 (by decide)
+  have size := h31.1.1.1.1
+  iterate 1 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h29.2.2,by omega⟩,dif_neg (by omega)] at a
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h29.2.2,by omega⟩,dif_pos (by omega)] at a
+  have b0 := h29.2.2 0 (by omega) (by omega)
+  iterate 1 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h29.2.2,by omega⟩,dif_neg (by omega)] at b
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h29.2.2,by omega⟩,dif_pos (by omega)] at b
+  have b2 := h29.2.2 2 (by omega) (by omega)
+  simp only [true_and, and_true] <;> omega
+
+-- @goal payload::fixed_byte_arrays#s15.bounds.1 sha256:d15aafe6349a36fd7f4be098d5f33af80001c36dde758c7c4bbc7b442ed2eacb
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h3 _ _ _ _
+intro h8 _ h10 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h30 _ h32
+intros
+rw [h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s22.assert.1 sha256:cc3ad2865f4ec10e23061483971a97f252b71a9065f4a2e83b3bbd1e57cc4ebf
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed x0_raw t2_0 cr8 cw8_0 x1_raw t3_0 x0_copied t4_0 cr12 cw12_0 x2_out t5_0 x0_c t6_0 x3_out t7_0 x2_raw t8_0 cr20 cw20_0 x3_raw t9_0 x0_bad h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54
+clear h9 h21 h31
+cases cr20
+· dsimp only at h50
+  grind
+· dsimp only at h50
+  rw [h46] at h50
+  have headers := h50.1.2.2.resolve_left (by decide)
+  have bad : MakotoPkg.m_payload.sf_le_value x3_out 2 1 = 1 := headers 1 (by omega)
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨by rw [h41.1]; exact h41.2,by omega⟩,dif_neg (by omega),
+      MakotoPkg.m_payload.sf_le_value,dif_pos ⟨by rw [h41.1]; exact h41.2,by omega⟩,dif_pos (by omega)] at bad
+  rw [h40,h37,Makoto.Seq.get_update_hit _ _ (by omega) (by omega)] at bad
+  omega
+
+-- @goal payload::fixed_byte_arrays#s26.spec_wf.1 sha256:7d94888ee61835eaaeb620e67f211fc3f788465af02966e9f2e07a2bd6ec5b32
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h3 _ _
+intro _ _ h8 _ h10 _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ h30 _ h32 _
+intro _ _ _ _ _ _ h40 _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h59 _ h61
+intros
+rw [h61, h59, h40, Makoto.Seq.len_update, h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s26.spec_wf.2 sha256:4d37a1b1c1b279e186aebc25f64a7fb5729b99943b477937f2f9213ef4770d75
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h3 _ _
+intro _ _ h8 _ h10 _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ h30 _ h32 _
+intro _ _ _ _ _ _ h40 _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h59 _ h61
+intros
+rw [h61, h59, h40, Makoto.Seq.len_update, h32, h30, h10, h8, h3]
+decide +kernel
+
+-- @goal payload::fixed_byte_arrays#s26.assert.1 sha256:b76c9a9dfd5f18f9dd778bb5311360cfe1ef38c168887d1338e87485fe25aa0d
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed x0_raw t2_0 cr8 cw8_0 x1_raw t3_0 x0_copied t4_0 cr12 cw12_0 x2_out t5_0 x0_c t6_0 x3_out t7_0 x2_raw t8_0 cr20 cw20_0 x3_raw t9_0 x0_bad t10_0 cr24 cw24_0 x4_out t11_0 x0_d h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64
+clear h9 h21 h31 h50
+rw [h63,h62,h61]
+cases cr24 with
+| none =>
+  dsimp only at h60
+  rw [h56] at h60
+  simp [MakotoPkg.m_payload.sf_stride_of] at h60
+  grind
+| some next =>
+  dsimp only at h60
+  rw [h56,h1] at h60
+  have done : next = 2 := h60.1.1.2
+  have first : Makoto.Seq.get cw24_0 0 = 9 := h60.2 0 (by decide)
+  have second : Makoto.Seq.get cw24_0 1 = 3 := h60.2 1 (by decide)
+  rw [done,first,second]
+  exact ⟨⟨rfl,rfl⟩,rfl⟩
+
+-- @goal payload::fixed_byte_arrays#s30.assert.1 sha256:ec52131509b7b2f0e66015ee1f1806c6fabaf822e7fc22b6abfa0b0ea822356d
+intro x0_bytes x0_out t0_0 cr3 cw3_0 x1_out t1_0 x0_fixed x0_raw t2_0 cr8 cw8_0 x1_raw t3_0 x0_copied t4_0 cr12 cw12_0 x2_out t5_0 x0_c t6_0 x3_out t7_0 x2_raw t8_0 cr20 cw20_0 x3_raw t9_0 x0_bad t10_0 cr24 cw24_0 x4_out t11_0 x0_d t12_0 cr28 cw28_0 x4_raw t13_0 x0_dense h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74
+clear h9 h21 h31 h50
+have ok := h62.symm.trans (h63.symm.trans h65.1.1)
+subst ok
+dsimp only at h60
+rw [h56,← h61] at h60
+have count : Makoto.Seq.len cw28_0 = Makoto.Seq.len x0_bytes := by grind
+have headers := h60.1.2
+have room := headers.1.2
+rw [h73,h72,h71]
+cases cr28 with
+| none =>
+  dsimp only at h70
+  rw [h66,count] at h70
+  have bad := h70.2.resolve_right (fun reject => reject headers)
+  simp [MakotoPkg.m_payload.sf_stride_of] at bad room
+  omega
+| some next =>
+  dsimp only at h70
+  rw [h66] at h70
+  have stop := h70.1.1.2
+  rw [count] at stop
+  have done : next = 2 := by rw [stop,h1]; rfl
+  rw [done]
+  refine ⟨rfl,Makoto.Seq.ext count ?_⟩
+  intro i lo hi
+  exact (h70.2 i ⟨lo,hi⟩).trans (h60.2 i ⟨lo,by omega⟩)

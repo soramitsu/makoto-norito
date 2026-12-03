@@ -1,0 +1,82 @@
+-- @goal frame::streamed_header_and_checksum#s13.assert.1 sha256:ec51c4c0726674ddd32312d1efda6329abcb98b156070b763ff2eb625ea2de6f
+intros
+expose_names
+subst_vars
+cases x0_sealed with
+| none =>
+  dsimp only at h9
+  have bad := h9.2
+  rw [h8] at bad
+  exfalso
+  revert bad
+  unfold MakotoPkg.m_frame.sf_fits
+  decide +kernel
+| some n =>
+  dsimp only at h9
+  rw [h9.1.1.1.1.1]
+
+-- @goal frame::streamed_header_and_checksum#s14.assert.1 sha256:93f3c780415b9cece7908b17e710f480db2dafeab1239293870ff96a89724430
+intros
+expose_names
+subst_vars
+have getMeta {d sc : List Int} {n a : Int} (v : MakotoPkg.m_frame.sf_valid d n sc a) : MakotoPkg.m_frame.sf_metadata d sc := by
+  unfold MakotoPkg.m_frame.sf_valid at v
+  exact Classical.byContradiction (fun missing => v.1 (.inr missing))
+dsimp only at h9
+have good := h9.1.1.2
+have md := getMeta good
+have layout := h9.1.2
+have kept := h9.2
+unfold MakotoPkg.m_frame.sf_valid at good
+have fields := good.2 good.1
+have start : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 8 = 40 := by decide +kernel
+rw [layout, start] at fields
+rw [start] at kept
+cases x0_header with
+| none => exact False.elim (h31 md)
+| some hdr =>
+  cases hdr
+  dsimp only at h31
+  rw [h31.1.1.2, layout, h31.1.2, fields.1.1.2, h31.2, fields.2]
+  have length : Makoto.Seq.len x1_data = 43 := h8
+  iterate 3
+    rewrite [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h7.2.2, by omega⟩, dif_neg (by decide), kept.2 _ (by decide) (by decide)]
+  rewrite [MakotoPkg.m_frame.sf_checksum, dif_pos ⟨h7.2.2, by omega⟩, dif_pos (by decide)]
+  rfl
+
+-- @goal frame::streamed_header_and_checksum#s15.bounds.1 sha256:c1ae098ac0c049835f7b7f80811e1666f3b9e3791e53013799510d48f1a91521
+intros
+expose_names
+rw [h11,h8,h4.1]
+decide
+
+-- @goal frame::streamed_header_and_checksum#s19.assert.1 sha256:46dbaaed8b7d573f3642c85a96c27dd3c82b58a4624a9bcb119744f2c4bb1dfa
+intros
+expose_names
+subst_vars
+have huge {d sc : List Int} {n : Int}
+    (ok : Makoto.Seq.len d = n ∧ ∀ j : Int, 0 ≤ j → j < n → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255)
+    (size : 40 ≤ n) (last : Makoto.Seq.get d 30 = 255) : ¬ MakotoPkg.m_frame.sf_metadata d sc := by
+  intro hdr
+  have bound := hdr.2
+  have wf : ∀ j : Int, 0 ≤ j → j < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d j ∧ Makoto.Seq.get d j ≤ 255 := by
+    rw [ok.1]
+    exact ok.2
+  rewrite [MakotoPkg.m_frame.sf_word, dif_pos ⟨wf, by have := ok.1; omega⟩, dif_neg (by decide)] at bound
+  dsimp only at bound
+  rewrite [show (23 : Int) + (8 - 1) = 30 by decide, last] at bound
+  have high (x : Int) : 67108864 < Makoto.bor 64 false x 18374686479671623680 := by
+    change 67108864 < (((BitVec.ofInt 64 x ||| BitVec.ofInt 64 18374686479671623680).toNat) : Int)
+    rw [BitVec.toNat_or]
+    have bit : Nat.testBit ((BitVec.ofInt 64 x).toNat ||| (BitVec.ofInt 64 18374686479671623680).toNat) 63 = true := by
+      rw [Nat.testBit_or, show Nat.testBit (BitVec.ofInt 64 18374686479671623680).toNat 63 = true by decide]
+      simp
+    have := Nat.ge_two_pow_of_testBit bit
+    omega
+  exact (Int.not_le_of_gt (high (MakotoPkg.m_frame.sf_word d 23 7))) bound
+cases x0_huge with
+| none => rfl
+| some hdr =>
+  dsimp only at h43
+  exfalso
+  exact huge h41 (by decide) (Makoto.Seq.get_update_hit _ _ (by decide) (by rw [h8]; decide)) h43.1.1.1.2

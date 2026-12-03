@@ -1,0 +1,8 @@
+-- @goal payload::write_bytes#d.spec_wf.1 sha256:500ef2fdb8bcab60e09c2d036ad64e7ee0ea1a9b1c38b184b03ce5292dcbe0a7
+intros
+subst_vars
+omega
+
+-- @goal payload::write_bytes#s3.postcondition.1 sha256:67bfdb63c59655d54d27a4f3a0b905fcf041c37e60772dc8008d8c49de0e45ab
+intro x0_out x0_at x0_layout x0_bytes t0_0 t1_0 cr2 cw2_0 x1_out t2_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+cases cr2 <;> subst_vars <;> simp_all [Makoto.toBool] <;> grind

@@ -1,0 +1,11 @@
+-- @goal payload::prefix#d.spec_wf.1 sha256:b120234e54b279b199d935cda6a1a908852d33f9ccb246c0b1c84771d2c8b2ed
+intros
+omega
+
+-- @goal payload::prefix#d.spec_wf.2 sha256:d8a9ff672eee26c7418eead3f993fa1be25ac09c0106f84c2413e645d6f5b22e
+intros
+omega
+
+-- @goal payload::prefix#d.spec_wf.3 sha256:61c8e65e5abd2b91402391c694d0dcbd65d1efbd7c2bcb72923b9e65ace6222d
+intros
+omega

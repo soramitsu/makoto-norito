@@ -1,0 +1,7 @@
+-- @goal encoder::@example28#d.example.1 sha256:ea0b7e96f18c049aea640a20e2d7fcf48babca46709b0292aed4ebb8cbbdf9b2
+intros
+ukehi_compute
+
+-- @goal encoder::@example28#d.example.2 sha256:3e27b50401026a8ef84cbfe752bfd2c0d0bd6e66b097005156f3a8b723df5d06
+intros
+simp_all [MakotoPkg.m_encoder.sf_failed_writer, MakotoPkg.m_encoder.sf_write_state, Makoto.Seq.len_cons, Makoto.Seq.len_nil] <;> omega

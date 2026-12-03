@@ -1,0 +1,191 @@
+-- @goal payload::put_le#d.spec_wf.1 sha256:562b18ebb6e74924b923f597fffd7607d12b67c71f5682320491056b92b8b712
+intros
+omega
+
+-- @goal payload::put_le#d.spec_wf.2 sha256:744b4ae179b51f02c7ac0036ba7a61fceb0224cf3a1509e0fe1570581d08db03
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_entry.1 sha256:8a53c6953a574ba9418c65c457f2dad3346e7b9180b3bcfaf28138f3fad21cea
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_entry.2 sha256:911f3deca3b856d91be0344d89877b1895a2fe21dcf5508aff12ecf7b08b98ea
+intros
+subst_vars
+simp [MakotoPkg.m_payload.sf_wrote]; omega
+
+-- @goal payload::put_le#s2.spec_wf.1 sha256:ddc2c9a6c49df73383fe67f9c5ed77ffdf704e1da3a7792254d8edd4bae3fd3f
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_entry.3 sha256:47e3bf71f1c8117f485ef75b145f2aeed0c4d5ec05209bf410692597ab08af68
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_digits]
+split
+· simp
+· exfalso
+  apply ‹¬_›
+  exact ⟨by grind, by omega⟩
+
+-- @goal payload::put_le#s2.spec_wf.2 sha256:82e7c36fa155483bf7ca63177bf790fb7999dbb0aef4c674d24de3a2208c8b9c
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_entry.4 sha256:e004d40a92b263f9f502becfffc82f2427a3b42d94b65d397b623c4c8303ba79
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_capacity]; simp
+
+-- @goal payload::put_le#s2.spec_wf.3 sha256:7bb7398fe2484c6921f764435a37ff5131744db0f3e05d4a8d72a142cbf0ce99
+intros
+omega
+
+-- @goal payload::put_le#s2.spec_wf.4 sha256:4d6be9beb1cc76977ad8863cf664c84ca5ae97ab56279f57c211dfa221d37242
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_entry.5 sha256:54aa56191e656f4b73fe28bd1f47b6370f78663ea17ca8d62c6113d4a9c50ff3
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_capacity]; simp
+
+-- @goal payload::put_le#s2.spec_wf.5 sha256:0a04e437e3f40d392f3bdaa9c90df6a75116ef807cd6e46f4b0a45401b0bfb92
+intros
+omega
+
+-- @goal payload::put_le#s2.spec_wf.6 sha256:aad6ce6cabff9186a27d5e6ca9e6148a47a56252e77704015cdd6d3e276aacb0
+intros
+omega
+
+-- @goal payload::put_le#s2.spec_wf.7 sha256:d87e24d67c5a402200329b066062acc91357551da0383c3047daa2b3784d39a8
+intros
+omega
+
+-- @goal payload::put_le#s2.spec_wf.8 sha256:aaf07f164af845cc5c10eb7a8d86edc5fa5b0e1db7768f4ca292725f3912a740
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_preserved.1 sha256:08f9ceef8e8ada1bb66325fd20ee9871121069c64f14735eccdd90283228eb80
+intros
+subst_vars
+grind
+
+-- @goal payload::put_le#s2.invariant_preserved.2 sha256:aa2fdb905545cd27202b93b53cd3b1a4a6292a71dd84e6ddd88706571204bbf1
+intros
+subst_vars
+simp only [MakotoPkg.m_payload.sf_wrote, Makoto.Seq.len_update] at *
+grind [Makoto.Seq.get_update_miss]
+
+-- @goal payload::put_le#s2.spec_wf.9 sha256:989d2856691f5a8af69688c065f61e9740a89333283b53a8e295785995dbb114
+intros
+subst_vars
+grind [Makoto.Seq.len_update]
+
+-- @goal payload::put_le#s2.invariant_preserved.3 sha256:3c2ea4e30027f209240b487d273fe71e72a0c05e0b1b72ed3af3454447e75b8e
+intros
+subst_vars
+assumption
+
+-- @goal payload::put_le#s2.spec_wf.10 sha256:16220772174ade78b4310c90ad3cf45029d4e8b0a4b2b30b8ec532568460e721
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_preserved.4 sha256:b6f032dea69c4eaa493e77b63000f7203d74e6d99dd49304710d26b92f38a938
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_capacity]
+split <;> first | omega | split <;> simp_all <;> omega
+
+-- @goal payload::put_le#s2.spec_wf.11 sha256:809973501a152b0edfb9fbbdced9c4d1af00714c939c174a7d4ab60d1c0c53ed
+intros
+omega
+
+-- @goal payload::put_le#s2.spec_wf.12 sha256:b2402d1e57f97a13496082625c48c0e59292b2d6cc3eac4ca405edbc087bfd30
+intros
+omega
+
+-- @goal payload::put_le#s2.invariant_preserved.5 sha256:ae8ff2735ce4d90fd81db25a28a3e4069ac34676a390507179ee3725285a9711
+intros
+subst_vars
+rw [Int.ediv_ediv_of_nonneg (by omega)]
+conv => rhs; arg 2; rw [MakotoPkg.m_payload.sf_capacity]
+split
+· split
+  · omega
+  · rw [Int.add_sub_cancel, Int.mul_comm]
+· omega
+
+-- @goal payload::put_le#s2.termination.1 sha256:82d8fd437f04eb0a2d785634e5b16387e9724b2f5af7a8a2d4db913ec9ecec10
+intros
+omega
+
+-- @goal payload::put_le#s5.overflow.1 sha256:9916490632d130f94d43e429c4090827d958192174e21fe46cda7a5bd9b39be1
+intros
+omega
+
+-- @goal payload::put_le#s6.bounds.1 sha256:aa0ef76327216e26a14240827d962bd1d980623f9bac9f86ec6aa3080722e9ca
+intros
+subst_vars
+grind
+
+-- @goal payload::put_le#s9.precondition.1 sha256:8bc2c82cb0eb3617223a37b80007538bf4c23b101204fc7fb14434fd2cec7542
+intros
+omega
+
+-- @goal payload::put_le#s9.precondition.2 sha256:29ac1aabdbf723f2a6fde9d86e8a23e8ad86e88baa4f882d877f03c829ae87b2
+intros
+subst_vars
+rw [Makoto.Seq.len_update]
+omega
+
+-- @goal payload::put_le#s9.precondition.3 sha256:324b05386aec9b540d87e6bd164f844995d6383a3ff10549715601113f361caf
+intros
+subst_vars
+assumption
+
+-- @goal payload::put_le#s9.precondition.4 sha256:e2c69f1e23f618280b33bd7bd494167cb81bb73ed521e3a66962258c6f0239d2
+intros
+subst_vars
+rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+
+-- @goal payload::put_le#s9.precondition.5 sha256:fad398e64358b964078ed99c0bbc9527271462a8d27b0594449a16eae0980f77
+intros
+omega
+
+-- @goal payload::put_le#s9.precondition.6 sha256:05af0f0b3d5c651399cdfa7c68860a7721078579b867f9e85637fb255d4d3b25
+intros
+subst_vars
+rw [Makoto.Seq.get_update_hit _ _ (by omega) (by omega), Int.zero_add]
+
+-- @goal payload::put_le#s10.shift.1 sha256:2f1d239d550e098b3175781dcbd15cbe4e6ed93abe6d156653160ad8fa20a984
+intros
+omega
+
+-- @goal payload::put_le#s13.overflow.1 sha256:bb6d080a2fa0a8ff36152a1be077d9b377eaaf5b45f841c56c6f550042aad95b
+intros
+omega
+
+-- @goal payload::put_le#s15.precondition.1 sha256:8855f2ec8f21862ddaa517c6d7478503872c7f06c895f188351d00d933cda97d
+intros
+omega
+
+-- @goal payload::put_le#s15.precondition.2 sha256:cfa045ff05f15f087ab8f63307de010e1d4b17ca5c7ac78d6b655237b1f5ab1f
+intros
+omega
+
+-- @goal payload::put_le#s15.precondition.3 sha256:c36169f7959c76da416a5ca8bc06f8f579d8c31e6be43cbd646408f74129c9c3
+intros
+subst_vars
+grind
+
+-- @goal payload::put_le#s16.postcondition.1 sha256:338d9371db9d78de6bf62721b95d3eae51abdd28d112ee3764dd2316cd54a20d
+intros
+subst_vars
+grind
+
+-- @goal payload::put_le#s16.postcondition.2 sha256:b3055b8c49c62ed61fc136c4f47942a9b2db73a884594e654ec6e1abfd407fc1
+intros
+subst_vars
+rfl

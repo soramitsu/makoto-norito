@@ -1,0 +1,20 @@
+-- @goal frame::checksum#d.spec_wf.1 sha256:108da6ea715f0f94c29198cc14f299f2b04c63a0833592573a165c0b38b4bad9
+intros
+omega
+
+-- @goal frame::checksum#d.spec_wf.2 sha256:da9b058bbd31a4eb4967c80f9549aa8d3516c0170ff47b5997066dc0ec13569b
+intros
+omega
+
+-- @goal frame::checksum#d.termination.1 sha256:2f3d30856f5ad18e7d2211233d46028d0ab2b3d8960e8d4f2296f0659d5f725a
+intros
+omega
+
+-- @goal frame::checksum#d.refinement.1 sha256:f214ffb99e5cc86c93aefcd5d1f41994fcaa48a9a8215150d3c804763df8bd9a
+intros
+have bound : ∀ x : Int, 0 ≤ MakotoPkg.m_frame.sf_nibble x ∧ MakotoPkg.m_frame.sf_nibble x ≤ 18446744073709551615 := by
+  intro x
+  unfold MakotoPkg.m_frame.sf_nibble
+  exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩
+unfold MakotoPkg.m_frame.sf_step
+grind

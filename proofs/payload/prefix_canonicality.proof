@@ -1,0 +1,790 @@
+-- @goal payload::prefix_canonicality#s13.assert.1 sha256:8e99353522720152143420498c20608127b377250ab729ff28280de84cb6365d
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30
+subst_vars
+simp [MakotoPkg.m_payload.sf_groups.eq_1]
+
+-- @goal payload::prefix_canonicality#s20.assert.1 sha256:cde5f2a6e0fc4887c7e7cacce0818eab1750c0ce5104c32616b44543bc47cdd0
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46
+constructor
+· cases cr15 <;> grind
+· cases cr18 <;> grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::prefix_canonicality#s24.assert.1 sha256:7882b75bff04052e43cfa7cab274ba63498bd5c7bcca909c09667959132ff38a
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56
+clear h34 h42
+have groups : MakotoPkg.m_payload.sf_groups 18446744073709551615 = 10 := by
+  simp [MakotoPkg.m_payload.sf_groups.eq_1]
+cases cr22 <;> dsimp only at h52 <;> rw [h48] at h52 <;> simp [groups] at h52 <;> grind
+
+-- @goal payload::prefix_canonicality#s25.assert.1 sha256:159138347dc5941b54e3da6ffac1acecc889218b30066cafca2e83e496f27e24
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57
+clear h34
+have failed := h44.symm.trans (h45.symm.trans h47.2)
+subst failed
+have ok := h54.symm.trans (h55.symm.trans h57)
+subst ok
+dsimp only at h42 h52
+rw [h48] at h52
+have chain := (h52.2.2.1 (by simp [Makoto.toBool])).2
+have size := h52.1.1.1
+have byte0 := h52.1.1.2 0 (by grind) (Or.inl (by decide))
+rw [h43,h42.1,h1] at byte0
+change Makoto.Seq.get cw22_0 0 = 0 at byte0
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+have d1 := (digit _ _ _ chain).resolve_left (by omega)
+have byte1 : Makoto.Seq.get cw22_0 1 = 255 := d1.2.1
+have d2 := (digit _ _ _ d1.2.2).resolve_left (by omega)
+have byte2 : Makoto.Seq.get cw22_0 2 = 255 := d2.2.1
+have d3 := (digit _ _ _ d2.2.2).resolve_left (by omega)
+have byte3 : Makoto.Seq.get cw22_0 3 = 255 := d3.2.1
+have d4 := (digit _ _ _ d3.2.2).resolve_left (by omega)
+have byte4 : Makoto.Seq.get cw22_0 4 = 255 := d4.2.1
+have d5 := (digit _ _ _ d4.2.2).resolve_left (by omega)
+have byte5 : Makoto.Seq.get cw22_0 5 = 255 := d5.2.1
+have d6 := (digit _ _ _ d5.2.2).resolve_left (by omega)
+have byte6 : Makoto.Seq.get cw22_0 6 = 255 := d6.2.1
+have d7 := (digit _ _ _ d6.2.2).resolve_left (by omega)
+have byte7 : Makoto.Seq.get cw22_0 7 = 255 := d7.2.1
+have d8 := (digit _ _ _ d7.2.2).resolve_left (by omega)
+have byte8 : Makoto.Seq.get cw22_0 8 = 255 := d8.2.1
+have d9 := (digit _ _ _ d8.2.2).resolve_left (by omega)
+have byte9 : Makoto.Seq.get cw22_0 9 = 255 := d9.2.1
+have byte10 : Makoto.Seq.get cw22_0 10 = 1 := ((digit _ _ _ d9.2.2).resolve_right (by omega)).2.2
+rw [h53]
+apply Makoto.Seq.ext
+· change Makoto.Seq.len cw22_0 = 11
+  grind
+· intro i lo hi
+  have bound : i < 11 := by grind
+  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 ∨ i = 10 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
+
+-- @goal payload::prefix_canonicality#s32.assert.1 sha256:02d44f22a785770d93bee5d57de34031e09b9de3bf1f1a1f43ded952d09c69e0
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70
+clear h34 h42 h67
+have ok := h54.symm.trans (h55.symm.trans h57)
+subst ok
+dsimp only at h52
+rw [h48,← h53] at h52
+have encoded : MakotoPkg.m_payload.sf_prefix x2_out 1 11 true 18446744073709551615 := by
+  simpa [Makoto.toBool] using h52.2
+rw [h63,h62]
+cases cr27 with
+| none =>
+  dsimp only at h61
+  rw [h59] at h61
+  simp only [Makoto.toBool, ne_eq, reduceCtorEq,not_false_eq_true,decide_true] at h61
+  exfalso
+  apply h61
+  refine ⟨by rw [h58]; decide,10,by decide,by decide,?_⟩
+  have low : MakotoPkg.m_payload.sf_low_groups x2_out 1 10 = 18446744073709551615 := by
+    rw [h58]
+    iterate 10 rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨by ukehi_finite,by decide +kernel⟩,dif_neg (by decide)]
+    rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨by ukehi_finite,by decide +kernel⟩,dif_pos (by decide)]
+    decide +kernel
+  unfold MakotoPkg.m_payload.sf_accepts_prefix
+  simp only [if_true,low]
+  exact ⟨⟨by decide,Or.inl (by decide)⟩,encoded⟩
+| some word =>
+  dsimp only at h61
+  rw [h59] at h61
+  have actual : MakotoPkg.m_payload.sf_prefix x2_out 1 word.f_next true word.f_value := by
+    simpa [Makoto.toBool] using h61.2
+  have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+      MakotoPkg.m_payload.sf_prefix data start a compact v →
+      MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+    intro data start a b v w compact hp hq
+    unfold MakotoPkg.m_payload.sf_prefix at hp hq
+    by_cases c : compact = true
+    · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+          (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+          (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+            MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+        intro i x h
+        rw [MakotoPkg.m_payload.sf_var_bytes] at h
+        split at h <;> try contradiction
+        split at h <;> try contradiction
+        split at h
+        · exact Or.inl ⟨by omega, h⟩
+        · split at h
+          · exact Or.inr ⟨by omega, by assumption, h⟩
+          · contradiction
+      have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+          MakotoPkg.m_payload.sf_var_bytes data i x →
+          MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+        intro k
+        induction k with
+        | zero => intros; omega
+        | succ k ih =>
+          intro i x y hx hk px py
+          rcases digit i x px with xs | ⟨xb, xe, xp⟩
+          · have := digit i y py
+            omega
+          rcases digit i y py with ys | ⟨yb, ye, yp⟩
+          · omega
+          have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+          omega
+      have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+        (hp.2.1 c).2 (hq.2.1 c).2
+      exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+    · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+  have eq := uniquePrefix _ _ _ _ _ _ _ actual encoded
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::prefix_canonicality#s33.assert.1 sha256:5e306c9a70d18fbdec4243f875cfc3d0b3f0c2cce09e1b92a2d616a319b3b338
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71
+clear h34 h42 h61
+have ok := h54.symm.trans (h55.symm.trans h57)
+subst ok
+dsimp only at h52
+rw [h48,← h53] at h52
+rw [h69,h68]
+cases cr30 with
+| none => rfl
+| some word =>
+  dsimp only at h67
+  rw [h65] at h67
+  have encoded : MakotoPkg.m_payload.sf_prefix x2_out 1 11 true 18446744073709551615 := by simpa [Makoto.toBool] using h52.2
+  have actual : MakotoPkg.m_payload.sf_prefix x2_out 1 word.f_next true word.f_value := by simpa [Makoto.toBool] using h67.2
+  have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+      MakotoPkg.m_payload.sf_prefix data start a compact v →
+      MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+    intro data start a b v w compact hp hq
+    unfold MakotoPkg.m_payload.sf_prefix at hp hq
+    by_cases c : compact = true
+    · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+          (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+          (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+            MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+        intro i x h
+        rw [MakotoPkg.m_payload.sf_var_bytes] at h
+        split at h <;> try contradiction
+        split at h <;> try contradiction
+        split at h
+        · exact Or.inl ⟨by omega, h⟩
+        · split at h
+          · exact Or.inr ⟨by omega, by assumption, h⟩
+          · contradiction
+      have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+          MakotoPkg.m_payload.sf_var_bytes data i x →
+          MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+        intro k
+        induction k with
+        | zero => intros; omega
+        | succ k ih =>
+          intro i x y hx hk px py
+          rcases digit i x px with xs | ⟨xb, xe, xp⟩
+          · have := digit i y py
+            omega
+          rcases digit i y py with ys | ⟨yb, ye, yp⟩
+          · omega
+          have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+          omega
+      have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+        (hp.2.1 c).2 (hq.2.1 c).2
+      exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+    · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+  have eq := uniquePrefix _ _ _ _ _ _ _ actual encoded
+  omega
+
+-- @goal payload::prefix_canonicality#s34.bounds.1 sha256:de7d8cb6b933a946326b98829bad551158c4f9793c6a6734db5aefce61178095
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ h1
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h41 _ h43
+intro _ _ _ _ _ _ _ h51 _ h53
+intros
+rw [h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s39.bounds.1 sha256:81deeefd18d5e01e96930edce949a2e8b289e0a77db6701353903912dc495666
+intros
+omega
+
+-- @goal payload::prefix_canonicality#s48.assert.1 sha256:2aeab0680b064dc48238278875a041a902739c33d84ecde12338ed58eb0c30ea
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102
+clear h34 h42 h52 h61 h67
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+rw [h82,h81,h93,h92,h101,h100]
+refine ⟨⟨?_,?_⟩,?_⟩
+· cases cr37 with
+  | none => rfl
+  | some word =>
+    dsimp only at h80
+    rw [h78] at h80
+    have chain := (h80.2.2.1 (by simp [Makoto.toBool])).2
+    have bound := h79 word rfl
+    have byte1 : Makoto.Seq.get x3_out 1 = 255 := by rw [h76,h73,h58]; rfl
+    have byte2 : Makoto.Seq.get x3_out 2 = 255 := by rw [h76,h73,h58]; rfl
+    have byte3 : Makoto.Seq.get x3_out 3 = 255 := by rw [h76,h73,h58]; rfl
+    have byte4 : Makoto.Seq.get x3_out 4 = 255 := by rw [h76,h73,h58]; rfl
+    have byte5 : Makoto.Seq.get x3_out 5 = 255 := by rw [h76,h73,h58]; rfl
+    have byte6 : Makoto.Seq.get x3_out 6 = 255 := by rw [h76,h73,h58]; rfl
+    have byte7 : Makoto.Seq.get x3_out 7 = 255 := by rw [h76,h73,h58]; rfl
+    have byte8 : Makoto.Seq.get x3_out 8 = 255 := by rw [h76,h73,h58]; rfl
+    have byte9 : Makoto.Seq.get x3_out 9 = 255 := by rw [h76,h73,h58]; rfl
+    have byte10 : Makoto.Seq.get x3_out 10 = 2 := by rw [h76,h73,h58]; rfl
+    have d1 := digit _ _ _ chain
+    rw [byte1] at d1
+    rcases d1 with d1 | d1
+    · omega
+    have d2 := digit _ _ _ d1.2.2
+    rw [show (1 : Int)+1 = 2 by rfl] at d2
+    rw [byte2] at d2
+    rcases d2 with d2 | d2
+    · omega
+    have d3 := digit _ _ _ d2.2.2
+    rw [show (2 : Int)+1 = 3 by rfl] at d3
+    rw [byte3] at d3
+    rcases d3 with d3 | d3
+    · omega
+    have d4 := digit _ _ _ d3.2.2
+    rw [show (3 : Int)+1 = 4 by rfl] at d4
+    rw [byte4] at d4
+    rcases d4 with d4 | d4
+    · omega
+    have d5 := digit _ _ _ d4.2.2
+    rw [show (4 : Int)+1 = 5 by rfl] at d5
+    rw [byte5] at d5
+    rcases d5 with d5 | d5
+    · omega
+    have d6 := digit _ _ _ d5.2.2
+    rw [show (5 : Int)+1 = 6 by rfl] at d6
+    rw [byte6] at d6
+    rcases d6 with d6 | d6
+    · omega
+    have d7 := digit _ _ _ d6.2.2
+    rw [show (6 : Int)+1 = 7 by rfl] at d7
+    rw [byte7] at d7
+    rcases d7 with d7 | d7
+    · omega
+    have d8 := digit _ _ _ d7.2.2
+    rw [show (7 : Int)+1 = 8 by rfl] at d8
+    rw [byte8] at d8
+    rcases d8 with d8 | d8
+    · omega
+    have d9 := digit _ _ _ d8.2.2
+    rw [show (8 : Int)+1 = 9 by rfl] at d9
+    rw [byte9] at d9
+    rcases d9 with d9 | d9
+    · omega
+    have d10 := digit _ _ _ d9.2.2
+    rw [show (9 : Int)+1 = 10 by rfl] at d10
+    rw [byte10] at d10
+    rcases d10 with d10 | d10
+    case inr => omega
+    omega
+· cases cr42 with
+  | none => rfl
+  | some word =>
+    dsimp only at h91
+    rw [h89] at h91
+    have chain := (h91.2.2.1 (by simp [Makoto.toBool])).2
+    have bound := h90 word rfl
+    have byte1 : Makoto.Seq.get x4_out 1 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte2 : Makoto.Seq.get x4_out 2 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte3 : Makoto.Seq.get x4_out 3 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte4 : Makoto.Seq.get x4_out 4 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte5 : Makoto.Seq.get x4_out 5 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte6 : Makoto.Seq.get x4_out 6 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte7 : Makoto.Seq.get x4_out 7 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte8 : Makoto.Seq.get x4_out 8 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte9 : Makoto.Seq.get x4_out 9 = 255 := by rw [h87,h84,h76,h73,h58]; rfl
+    have byte10 : Makoto.Seq.get x4_out 10 = 129 := by rw [h87,h84,h76,h73,h58]; rfl
+    have d1 := digit _ _ _ chain
+    rw [byte1] at d1
+    rcases d1 with d1 | d1
+    · omega
+    have d2 := digit _ _ _ d1.2.2
+    rw [show (1 : Int)+1 = 2 by rfl] at d2
+    rw [byte2] at d2
+    rcases d2 with d2 | d2
+    · omega
+    have d3 := digit _ _ _ d2.2.2
+    rw [show (2 : Int)+1 = 3 by rfl] at d3
+    rw [byte3] at d3
+    rcases d3 with d3 | d3
+    · omega
+    have d4 := digit _ _ _ d3.2.2
+    rw [show (3 : Int)+1 = 4 by rfl] at d4
+    rw [byte4] at d4
+    rcases d4 with d4 | d4
+    · omega
+    have d5 := digit _ _ _ d4.2.2
+    rw [show (4 : Int)+1 = 5 by rfl] at d5
+    rw [byte5] at d5
+    rcases d5 with d5 | d5
+    · omega
+    have d6 := digit _ _ _ d5.2.2
+    rw [show (5 : Int)+1 = 6 by rfl] at d6
+    rw [byte6] at d6
+    rcases d6 with d6 | d6
+    · omega
+    have d7 := digit _ _ _ d6.2.2
+    rw [show (6 : Int)+1 = 7 by rfl] at d7
+    rw [byte7] at d7
+    rcases d7 with d7 | d7
+    · omega
+    have d8 := digit _ _ _ d7.2.2
+    rw [show (7 : Int)+1 = 8 by rfl] at d8
+    rw [byte8] at d8
+    rcases d8 with d8 | d8
+    · omega
+    have d9 := digit _ _ _ d8.2.2
+    rw [show (8 : Int)+1 = 9 by rfl] at d9
+    rw [byte9] at d9
+    rcases d9 with d9 | d9
+    · omega
+    have d10 := digit _ _ _ d9.2.2
+    rw [show (9 : Int)+1 = 10 by rfl] at d10
+    rw [byte10] at d10
+    rcases d10 with d10 | d10
+    · omega
+    omega
+· cases cr46 with
+  | none => rfl
+  | some word =>
+    dsimp only at h99
+    rw [h97] at h99
+    have chain := (h99.2.2.1 (by simp [Makoto.toBool])).2
+    have bound := h98 word rfl
+    have byte0 : Makoto.Seq.get x0_nonminimal 0 = 255 := by rw [h95]; rfl
+    have byte1 : Makoto.Seq.get x0_nonminimal 1 = 0 := by rw [h95]; rfl
+    have d0 := digit _ _ _ chain
+    rw [byte0] at d0
+    rcases d0 with d0 | d0
+    · omega
+    have d1 := digit _ _ _ d0.2.2
+    rw [show (0 : Int)+1 = 1 by rfl] at d1
+    rw [byte1] at d1
+    rcases d1 with d1 | d1
+    case inr => omega
+    omega
+
+
+-- @goal payload::prefix_canonicality#s55.assert.1 sha256:2ed7585743ee628ae1ac4c17efff536bf345a1f29613495f431ee1b665152d63
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118
+clear h34 h42 h52 h61 h67 h80 h91 h99
+have size : Makoto.Seq.len cw50_0 = 11 := by grind
+rw [h111,h110,h117,h116]
+cases cr50 with
+| none =>
+  dsimp only at h108
+  rw [h104] at h108
+  simp at h108
+  omega
+| some next =>
+  dsimp only at h108
+  rw [h104,← h109] at h108
+  have fixed := h108.2.2.2 (by simp [Makoto.toBool])
+  have done : next = 8 := fixed.1
+  rw [done]
+  refine ⟨rfl,?_⟩
+  cases cr53 with
+  | none =>
+    dsimp only at h115
+    rw [h113] at h115
+    exfalso
+    apply h115
+    refine ⟨by grind,8,by decide,by decide,?_⟩
+    have encoded := h108.2
+    rw [done] at encoded
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp [Makoto.toBool,fixed.2] at encoded ⊢
+    exact encoded
+  | some word =>
+    dsimp only at h115
+    rw [h113] at h115
+    have actual := h115.2.2.2 (by simp [Makoto.toBool])
+    cases word
+    congr 2 <;> grind
+
+-- @goal payload::prefix_canonicality#s56.spec_wf.1 sha256:e55d6e136f162a549c0921a868e9a602cf64ee883ad4ae78a6a02f6d2bcd23a9
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h1 _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ h41 _ h43 _
+intro _ _ _ _ _ _ h51 _ h53 _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h76 _ _ _ _ _ _ _ _ _ _
+intro h87 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h107 _ h109
+intros
+rw [h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s56.spec_wf.2 sha256:a3f185fa76addc259c1d2e68a803ea9b6aeded6433fcb4a8e2b85a2c63ca895c
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h1 _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ h41 _ h43 _
+intro _ _ _ _ _ _ h51 _ h53 _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h76 _ _ _ _ _ _ _ _ _ _
+intro h87 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h107 _ h109
+intros
+rw [h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s56.spec_wf.3 sha256:7b7d9c74d323df29f64e104763f6ecdb1c94d39d9253cddcd77b5360c62c13e5
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h1 _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ h41 _ h43 _
+intro _ _ _ _ _ _ h51 _ h53 _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h76 _ _ _ _ _ _ _ _ _ _
+intro h87 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h107 _ h109
+intros
+rw [h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s56.assert.1 sha256:9915305c32a31be66ca9f03a9ecefa2d228406bbb5725fe1e0d38a5ecf425c3b
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119
+have ok := h110.symm.trans (h111.symm.trans h119.1)
+subst ok
+dsimp only at h108
+rw [h104] at h108
+have read := (h108.2.2.2 (by simp [Makoto.toBool])).2
+have size := h108.1.1
+rw [h109]
+iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h106.2.2,by omega⟩,dif_neg (by omega)] at read
+rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h106.2.2,by omega⟩,dif_pos (by omega)] at read
+simp at read
+have b0 := h106.2.2 0 (by omega) (by omega)
+have b1 := h106.2.2 1 (by omega) (by omega)
+have b2 := h106.2.2 2 (by omega) (by omega)
+have b3 := h106.2.2 3 (by omega) (by omega)
+have b4 := h106.2.2 4 (by omega) (by omega)
+have b5 := h106.2.2 5 (by omega) (by omega)
+have b6 := h106.2.2 6 (by omega) (by omega)
+have b7 := h106.2.2 7 (by omega) (by omega)
+omega
+
+-- @goal payload::prefix_canonicality#s60.spec_wf.1 sha256:d4188535485e171586955bdfa25c346f9c951603edd36306c097d6b9fa456805
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ h1 _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ h41 _ h43 _ _ _ _ _ _ _ h51 _
+intro h53 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h76 _ _ _ _
+intro _ _ _ _ _ _ h87 _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h107 _
+intro h109 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ h124 _ h126
+intros
+rw [h126, h124, h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s60.spec_wf.2 sha256:d4180a71d4a5d22b2f70c6737d76f9848c9ec656c6bc4aa665495e62ed9ad51b
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ h1 _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ h41 _ h43 _ _ _ _ _ _ _ h51 _
+intro h53 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h76 _ _ _ _
+intro _ _ _ _ _ _ h87 _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h107 _
+intro h109 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ h124 _ h126
+intros
+rw [h126, h124, h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s60.assert.1 sha256:7bbc0d2cdd95e752368ab8b5668b9a52223b1ed6e4870f80209a06c900449054
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed t30_0 cr58 cw58_0 x6_out t31_0 x0_dense h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129
+clear h34 h42 h52 h61 h67 h80 h91 h99 h108 h115
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+have size : Makoto.Seq.len cw58_0 = 11 := by grind
+rw [h128,h127,h126]
+cases cr58 with
+| none =>
+  dsimp only at h125
+  rw [h121] at h125
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at h125
+  omega
+| some next =>
+  dsimp only at h125
+  rw [h121] at h125
+  have encoded := h125.2.2.1 (by simp [Makoto.toBool])
+  have done := encoded.1
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at done
+  have d0 := (digit _ _ _ encoded.2).resolve_left (by omega)
+  have byte0 : Makoto.Seq.get cw58_0 0 = 128 := d0.2.1
+  have byte1 : Makoto.Seq.get cw58_0 1 = 1 := ((digit _ _ _ d0.2.2).resolve_right (by omega)).2.2
+  rw [done,byte0,byte1]
+  exact ⟨⟨rfl,rfl⟩,rfl⟩
+
+-- @goal payload::prefix_canonicality#s67.spec_wf.1 sha256:96c7b13927361d4a3bcba89c5ad6e3b3d6ee9d66e833686040bf2c1fe972fa00
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro h1 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h41 _
+intro h43 _ _ _ _ _ _ _ h51 _ h53 _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ h76 _ _ _ _ _ _ _ _
+intro _ _ h87 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h107 _ h109 _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h124 _ h126
+intro _ _ _ _ _ _ _ h134 _ h136
+intros
+rw [h136, h134, h126, h124, h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s67.spec_wf.2 sha256:92c1ce10d32973827b11d03965cd5f50e0a480e3652690ee021a90ebd65eb109
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro h1 _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ h41 _
+intro h43 _ _ _ _ _ _ _ h51 _ h53 _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ h76 _ _ _ _ _ _ _ _
+intro _ _ h87 _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ h107 _ h109 _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ h124 _ h126
+intro _ _ _ _ _ _ _ h134 _ h136
+intros
+rw [h136, h134, h126, h124, h109, h107, h87, Makoto.Seq.len_update, h76, Makoto.Seq.len_update, h53, h51, h43, h41, h1]
+decide +kernel
+
+-- @goal payload::prefix_canonicality#s67.assert.1 sha256:8d1c4c82314a474e53b01b8fb55142506441038b92790794c0fca4005723e746
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed t30_0 cr58 cw58_0 x6_out t31_0 x0_dense t32_0 cr62 cw62_0 x7_out t33_0 x0_tag t34_0 cr65 t35_0 x0_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145
+clear h34 h42 h52 h61 h67 h80 h91 h99 h108 h115 h125 h142
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+have size : Makoto.Seq.len cw62_0 = 11 := by grind
+rw [h138,h137,h136]
+cases cr62 with
+| none =>
+  dsimp only at h135
+  rw [h131] at h135
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at h135
+  omega
+| some next =>
+  dsimp only at h135
+  rw [h131] at h135
+  have encoded := (h135.2.1 rfl).2.1 rfl
+  have done := encoded.1
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at done
+  have d0 := (digit _ _ _ encoded.2).resolve_left (by omega)
+  have byte0 : Makoto.Seq.get cw62_0 0 = 172 := d0.2.1
+  have byte1 : Makoto.Seq.get cw62_0 1 = 2 := ((digit _ _ _ d0.2.2).resolve_right (by omega)).2.2
+  rw [done,byte0,byte1]
+  exact ⟨⟨rfl,rfl⟩,rfl⟩
+
+-- @goal payload::prefix_canonicality#s68.assert.1 sha256:26eeae50060a8e9ef7b47e801d07a26de1d1d0b2f18b00f102496747ff02cb50
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed t30_0 cr58 cw58_0 x6_out t31_0 x0_dense t32_0 cr62 cw62_0 x7_out t33_0 x0_tag t34_0 cr65 t35_0 x0_read h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146
+clear h34 h42 h52 h61 h67 h80 h91 h99 h108 h115 h125 h135
+have length : Makoto.Seq.len x7_out = 11 := by grind
+have wf := h133.2.2
+rw [← h136] at wf
+have byte0 := h146.1.2
+have byte1 := h146.2
+have encoded : MakotoPkg.m_payload.sf_prefix x7_out 0 2 true 300 := by
+  refine ⟨by omega,fun _ => ⟨?_,?_⟩,fun bad => False.elim (bad rfl)⟩
+  · simp [MakotoPkg.m_payload.sf_groups.eq_1]
+  · rw [MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨wf,by omega⟩,dif_pos (by dsimp; omega),dif_neg (by omega),dif_pos (by exact byte0),
+        MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨wf,by omega⟩,dif_pos (by dsimp; omega),dif_pos (by omega)]
+    exact byte1
+have low : MakotoPkg.m_payload.sf_low_groups x7_out 0 2 = 300 := by
+  iterate 2 rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_neg (by omega)]
+  rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_pos (by omega)]
+  simp [byte0,byte1]
+have found : MakotoPkg.m_payload.sf_has_prefix x7_out 0 2 true 4294967295 false := by
+  refine ⟨by omega,2,by decide,by decide,?_⟩
+  unfold MakotoPkg.m_payload.sf_accepts_prefix
+  simp only [if_true,low]
+  exact ⟨⟨by decide,by decide⟩,encoded⟩
+rw [h144,h143]
+cases cr65 with
+| none =>
+  dsimp only at h142
+  rw [h140] at h142
+  exact False.elim (h142.1 rfl found)
+| some word =>
+  dsimp only at h142
+  rw [h140] at h142
+  have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+      MakotoPkg.m_payload.sf_prefix data start a compact v →
+      MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+    intro data start a b v w compact hp hq
+    unfold MakotoPkg.m_payload.sf_prefix at hp hq
+    by_cases c : compact = true
+    · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+          (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+          (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+            MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+        intro i x h
+        rw [MakotoPkg.m_payload.sf_var_bytes] at h
+        split at h <;> try contradiction
+        split at h <;> try contradiction
+        split at h
+        · exact Or.inl ⟨by omega, h⟩
+        · split at h
+          · exact Or.inr ⟨by omega, by assumption, h⟩
+          · contradiction
+      have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+          MakotoPkg.m_payload.sf_var_bytes data i x →
+          MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+        intro k
+        induction k with
+        | zero => intros; omega
+        | succ k ih =>
+          intro i x y hx hk px py
+          rcases digit i x px with xs | ⟨xb, xe, xp⟩
+          · have := digit i y py
+            omega
+          rcases digit i y py with ys | ⟨yb, ye, yp⟩
+          · omega
+          have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+          omega
+      have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+        (hp.2.1 c).2 (hq.2.1 c).2
+      exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+    · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+  have eq := uniquePrefix _ _ _ _ _ _ _ (h142.2.1 rfl) encoded
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::prefix_canonicality#s73.assert.1 sha256:6be0855edcbf23268bac3e46eb228b7b3bc60f274432767dc4600c2b974fb7f1
+intro x0_out t0_0 cr2 t1_0 x0_fixed_size t2_0 cr5 t3_0 x0_compact_size t4_0 cr8 t5_0 x0_dense_size t6_0 cr11 t7_0 x0_maximum_size t8_0 cr15 t9_0 x0_range t10_0 cr18 cw18_0 x1_out t11_0 x0_short_output t12_0 cr22 cw22_0 x2_out t13_0 x0_compact t14_0 cr27 t15_0 x0_decoded t16_0 cr30 t17_0 x0_truncated t18_0 x3_out t19_0 cr37 t20_0 x0_overflow t21_0 x4_out t22_0 cr42 t23_0 x0_continued x0_nonminimal t24_0 cr46 t25_0 x0_overlong t26_0 cr50 cw50_0 x5_out t27_0 x0_count t28_0 cr53 t29_0 x0_fixed t30_0 cr58 cw58_0 x6_out t31_0 x0_dense t32_0 cr62 cw62_0 x7_out t33_0 x0_tag t34_0 cr65 t35_0 x0_read x0_oversized t36_0 cr71 t37_0 x0_rejected h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150 h151 h152 h153 h154 h155
+clear h34 h42 h52 h61 h67 h80 h91 h99 h108 h115 h125 h135 h142
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+rw [h154,h153]
+cases cr71 with
+| none => rfl
+| some word =>
+  dsimp only at h152
+  rw [h150] at h152
+  have chain := ((h152.2.1 rfl).2.1 rfl).2
+  have byte0 : Makoto.Seq.get x0_oversized 0 = 128 := by rw [h148]; rfl
+  have byte1 : Makoto.Seq.get x0_oversized 1 = 128 := by rw [h148]; rfl
+  have byte2 : Makoto.Seq.get x0_oversized 2 = 128 := by rw [h148]; rfl
+  have byte3 : Makoto.Seq.get x0_oversized 3 = 128 := by rw [h148]; rfl
+  have byte4 : Makoto.Seq.get x0_oversized 4 = 16 := by rw [h148]; rfl
+  have d0 := digit _ _ _ chain
+  rw [byte0] at d0
+  rcases d0 with d0 | d0
+  · omega
+  have d1 := digit _ _ _ d0.2.2
+  rw [show (0 : Int)+1 = 1 by rfl] at d1
+  rw [byte1] at d1
+  rcases d1 with d1 | d1
+  · omega
+  have d2 := digit _ _ _ d1.2.2
+  rw [show (1 : Int)+1 = 2 by rfl] at d2
+  rw [byte2] at d2
+  rcases d2 with d2 | d2
+  · omega
+  have d3 := digit _ _ _ d2.2.2
+  rw [show (2 : Int)+1 = 3 by rfl] at d3
+  rw [byte3] at d3
+  rcases d3 with d3 | d3
+  · omega
+  have d4 := digit _ _ _ d3.2.2
+  rw [show (3 : Int)+1 = 4 by rfl] at d4
+  rw [byte4] at d4
+  rcases d4 with d4 | d4
+  case inr => omega
+  omega

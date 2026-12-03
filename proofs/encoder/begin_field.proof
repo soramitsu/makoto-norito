@@ -1,0 +1,29 @@
+-- @goal encoder::begin_field#s13.postcondition.1 sha256:7103513189d531f74946c46c66b3f162df9981aa4ab8ce7246a959604047695e
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::begin_field#s13.postcondition.2 sha256:9d8aa28b83202051f87cdea3a893eb4169b4a4850f68297f34f5627d958f73cd
+intros
+subst_vars
+grind
+
+-- @goal encoder::begin_field#s13.postcondition.3 sha256:c55fe49beae8385e3d1002412de409c7854ab7044d3435c5a5675ee5e08fc592
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::begin_field#s13.postcondition.4 sha256:82731148596d8bf925d1bd725e750e7c8476078679729a99873e680a1715c5d3
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::begin_field#s13.postcondition.5 sha256:6585c89aa73b9516cf33504ebf4d238577764ef9488e57f204a2b8d1ea43ab29
+intros
+subst_vars
+grind
+
+-- @goal encoder::begin_field#s13.postcondition.6 sha256:4758d1254c9b6008dd5d35345c8bf23879881552aa880b6cad95b21623908ae8
+intros
+subst_vars
+grind

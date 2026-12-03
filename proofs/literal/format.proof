@@ -1,0 +1,1026 @@
+-- @goal literal::format#d.spec_wf.1 sha256:5fe5a34bf77e9e60375d95808731ea79cb894e10209b965333bcc1ad1da2f668
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.2 sha256:bf185181abdcae0d7234189d4ab618b15dd7436871052134ad9cbb95510f20ae
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.3 sha256:a7b3a654fa703b5b51e88a0d86848dc6673aebde092664f836301afe9725f614
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.4 sha256:3c3b6bb8fd9c190a80acac90c8edb0bcf3fa70a49e1894243b7f85fca3cce767
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.5 sha256:87dec875daf0a9c14a356cb668b6fe73ede1b3a302d227bc59ab5df6a6847df1
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.6 sha256:88f49073fa17832b3f0af8f78d91cb32750a36c269ddefd5c3794e3fea5b122c
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.7 sha256:83008ea87fb0d401f9ea716df3cc4d4bf400894bcd721ed5d403255180b5be37
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.8 sha256:a02e434878423bf35ca018c3c8527f3d0d4b494ef5d2e1acd203ac5a0108eaf3
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#d.spec_wf.9 sha256:4e76d4e2111edc027ca78594432dbda8e21241e8c04cd508c2970040854c7c47
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s6.overflow.1 sha256:12de2cedae16095998179b61f469b8a3deb6586600b5c3d21c9598a70ad2f66f
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s13.overflow.1 sha256:b119a6e034731a831d32136803fed5b2439470cf4b18ae7ab3c19cca61f0996c
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s15.overflow.1 sha256:b7fc541cefd862167426df3ab30ed83c3e1b7ed9a8a18693f72df2d0210a9032
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s20.postcondition.1 sha256:493db3509f023cb5e3988d52e8c91f59d705242b2d8e2a7aff54e9fd5b25ea8c
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t14_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37
+subst t14_0
+dsimp only
+refine ⟨rfl, ?_⟩
+unfold MakotoPkg.m_literal.sf_can_format
+grind only
+
+-- @goal literal::format#s32.postcondition.1 sha256:381aa0ead25e4738cf88cc19afa59bd7afe9581e65745aac3af3b4104fa4fa3f
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t22_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65
+subst t22_0
+dsimp only
+refine ⟨rfl, ?_⟩
+unfold MakotoPkg.m_literal.sf_can_format
+grind only
+
+-- @goal literal::format#s34.overflow.1 sha256:57e01a8e10b831f412fa9f58918cca5bae5532003061a0373ff0f8bd525f8ee0
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s36.overflow.1 sha256:70ebed36e4e8741dd7c641977c85abf480ab3f8eaeff5e417f3031280b903fd4
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_entry.1 sha256:e85abdb563f9e0107cdc0e6baa6aafb67ea55c0633edae25a2e1621fadc69c66
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.1 sha256:c14a6ba12a1bdb7f4d8734196f069e07fbdca6643c10e79de03c044c96df4732
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.2 sha256:fa44cfb26dd79b08b56254837a59bb0a84d3dbf17079d00bfd4a98bf4bb10331
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_entry.2 sha256:c7b9b034b8fd9a8644fc21704f9692aea5bf9fa63cf752b8eba234208f1ff8ff
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.3 sha256:8ccfaff1210ce9dd5c4ce91bfd93cd04b7c288049669e93b9176fc4f30585c78
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.4 sha256:8ccfaff1210ce9dd5c4ce91bfd93cd04b7c288049669e93b9176fc4f30585c78
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_entry.3 sha256:0f27b34260918125adb598bac2bea294a25646eebaaa8bd285b2e3b89e07cb47
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.5 sha256:aeba91d4d5aa46a3be5671dc6c867d2ca3aea6bcac5a2f3af981ba2dc47718d5
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i b2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+omega
+
+-- @goal literal::format#s38.spec_wf.6 sha256:ef540da905e3c0000dbc560c43df0ec160a091a259cffe2337edfb503beb6547
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.7 sha256:1d40b24f2f59de7e83c1fca456609d557b80146f05de2033a6265c2963a391e6
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.8 sha256:4637e342ab566f02408818bdd8fffe4550ccf5a7f828d509358fc4feb1e4a7e2
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_preserved.1 sha256:b42517296fe98a3fc8ebba3db00fee2fc682efe97376d6234dacf5ae0c77e7f9
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.9 sha256:9334c75a4b7381ad1fcc799e91a9042df9debe27fcd3ec69d81265eea73820d0
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.10 sha256:1dbdf4771a334b4d4f23a09644862f3999cf7171ff134a1fce7f2447e8b4eb9c
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_preserved.2 sha256:de81657e3e73db2d427f358efd9f2f41243a5724c91d25b6375b7b25a8d31cbe
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t27_0 t28_0 t29_0 x2_out t30_0 t31_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100
+intro j hj
+rw [h92]
+by_cases last : j = x1_i
+· rw [show j = t27_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega), h90, show t28_0 = t27_0 by omega]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h78 j (by omega)
+
+-- @goal literal::format#s38.spec_wf.11 sha256:ad64d75b5f4ebabe48e44514b9949d265064bde3fd304046e8767bd73b444973
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s38.spec_wf.12 sha256:52a2f65df1d79343920eb9cc0dcadd7b14260186164907ab7099311ffd7757dd
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s38.invariant_preserved.3 sha256:140df053169778a9135aef5dc585997d00c030d3954e3a936a37d6a95c4de2be
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t27_0 t28_0 t29_0 x2_out t30_0 t31_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101
+intro i hi
+rw [h92, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h92, Makoto.Seq.len_update] at hi
+exact h79 i hi
+
+-- @goal literal::format#s38.termination.1 sha256:dd29e55dfad1332249e222727478f76e80187887280074c909f89cfd99db6084
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s41.bounds.1 sha256:1c9cf0a159ada96b14b87c073ac7eda1e139d672c8bdc9fe4302010279b4a969
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+omega
+
+-- @goal literal::format#s42.bounds.1 sha256:d5e1aa8bdd485b29f2da3e003893a44057f41bd3c7890e4fde33ca08b0121db8
+intros
+subst_vars
+first | omega | grind
+
+-- @goal literal::format#s46.overflow.1 sha256:5c4462bc64264e82065991d7a0d42b27310ef7ed0aeb26d61fb3be066e44df36
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s49.bounds.1 sha256:86bc546736d6696c74928241d12ea9be1b5c61c2bc165b43e038c3d9dddad00d
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+omega
+
+-- @goal literal::format#s52.invariant_entry.1 sha256:f89b58d1f467df640de11179674fd7e5da9292a3a9c46456aaf3632c32665cd6
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.1 sha256:6a009c809f45e7f96abe80e002ee93d4fc82fba36409e9484c16838a302a23d5
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.2 sha256:37ffaaf0e1d06e1cd734571ac4ab7f90dd4f13fb9b4f4cf27464d0190384d615
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_entry.2 sha256:8663168b13cc93c70db663a1d21d1690c108930eaf352a7c5a4e90dbe842b3ae
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93
+have done : x1_i = Makoto.Seq.len x0_tag := by grind only
+intro i hi
+rw [h89, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h78 i (by omega)
+
+-- @goal literal::format#s52.spec_wf.3 sha256:44da62b6378ded7eeffc11cf87698dd2a628b06656e543f0f21100278e36c80b
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_entry.3 sha256:7c59f764b30363d9be52b9b8ead71f445cda2ba0ada48e698706b74821f3f70a
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94
+rw [h89, show Makoto.Seq.len x0_tag = t33_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega)]
+
+-- @goal literal::format#s52.spec_wf.4 sha256:5f6457030f9f3a7a0fea9b249c8ba28eecba2224e7d8e2901832d0466e0694c0
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.5 sha256:9f45bb2f8b4a8b0f101c4143696fb9e74cf3fab847cea92144c086fafd9bd6e9
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_entry.4 sha256:1d07c204e8286bcdfc6376bebf51206a78309bb9ba0a8dabf86c63bc698b41dc
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.6 sha256:3527d066d895621e4a9af70f5660b27f66fd90ee456ff0685450cc1f1e0cec41
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.7 sha256:73fd04ae750f7bd0e517900e39d77045b4f2a8e9812588fa760b732be87702d6
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_entry.5 sha256:c843dc67e9519566b43c18fe53992430dcbb9f85c1e1b34de46f3971e060b69e
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96
+intro i hi
+rw [h89, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h89, Makoto.Seq.len_update] at hi
+exact h79 i hi
+
+-- @goal literal::format#s52.spec_wf.8 sha256:70e22661127649fa8120296b41fd4e3b0b0ed1448fd4043a262a839ac6ed6e91
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.9 sha256:4abc043b9b62b48594fd3b2b62c811311d46052aa0344105c9b80c52a145ed3a
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.10 sha256:fb0b74ecc88343fda2e68415dda4977b47651e8b17dd7ce122397315b812f822
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.11 sha256:cac2f12b5c88455160475b53e52d3b5b343deaaf6f689d017342b0ff07cfd6e3
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j b5_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+omega
+
+-- @goal literal::format#s52.spec_wf.12 sha256:aa5ea63694d84849060d2fe353e1c03ac7fb083f12b5df4f6a0d275930129a86
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.13 sha256:dcadc551d1ccddddf9d8715d7f043404cd400576a07851e16255c5cd049e1fb2
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.14 sha256:85fe9346468df41e65f58a09a9f8dfae05f4ad4184d52511519d3eb3c9995324
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_preserved.1 sha256:4618362fe1dde8cf1086716e143dfcbde87110dc02d94a878f82cb3691f67e79
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.15 sha256:7f6cfa91f56a29e9254536bd813ba39e259ff90f220081dd003dba3ec5da7d8a
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.16 sha256:8c91aa722d16711e974251e5386ebc9efe1999b405228ea6f76746b70513ddd8
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_preserved.2 sha256:3169a4d2da6834cfe5a7e370a6015ea55f4f5ed94bcd4a9c965e3fed0ff76355
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 t36_0 t37_0 t38_0 t39_0 x5_out t40_0 t41_0 x2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123
+intro i hi
+rw [h115, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h97 i hi
+
+-- @goal literal::format#s52.spec_wf.17 sha256:c7597713af73249c6e2a8c31e655b350c4813c3f0eadfb93b0cff9143b98dfaa
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_preserved.3 sha256:4279ea0393457c46b4efc2c5edbac69f390e3f3ff7135c6fa4233fe8858e3d7e
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 t36_0 t37_0 t38_0 t39_0 x5_out t40_0 t41_0 x2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124
+rw [h115, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h98
+
+-- @goal literal::format#s52.spec_wf.18 sha256:826712465d7797f52f24f11a654358190f84d7578d1593971b6859df015fb933
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.19 sha256:c7c83d45d5c3c395513335a07ae1b871ea77428434ac4ef3ce7a9ad07fcbc7b8
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_preserved.4 sha256:21eefb2dcaf87a052460c6149a1e902df8c551f62c878ca9aea354d2dcb72632
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 t36_0 t37_0 t38_0 t39_0 x5_out t40_0 t41_0 x2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125
+intro i hi
+rw [h115]
+by_cases last : i = x1_j
+· rw [show x0_start + i = t37_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega), h113, show t38_0 = i by omega]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h99 i (by omega)
+
+-- @goal literal::format#s52.spec_wf.20 sha256:e1de27c1cf4ca20dced89e53c17ebe521f183992952258de106557c59d08dc6f
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.spec_wf.21 sha256:f3cbbaaf6db27b5237d5129a8480539a2e24120bdca6b211e0eb842823673b0e
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s52.invariant_preserved.5 sha256:27f226c4ea366b65bccc45469aca2cec1972a07fb1e4fbc62692ee51bba7b812
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 t36_0 t37_0 t38_0 t39_0 x5_out t40_0 t41_0 x2_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126
+intro i hi
+rw [h115, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h115, Makoto.Seq.len_update] at hi
+exact h100 i hi
+
+-- @goal literal::format#s52.termination.1 sha256:9f087cf49bca89aaafefdbd9ff18bf8458ad3382028a4a9114c4695fb10a8bbc
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s55.overflow.1 sha256:353fdaf91608ec3d418b0e7e222509f5aa09861f67aa1c0b6d28a0add88f7f5e
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s56.bounds.1 sha256:67623db9c33b06de71cbee9cc91ef34fe3a3ef86dfb1715359f17f20acc5275f
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 t36_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+omega
+
+-- @goal literal::format#s57.bounds.1 sha256:e9081f7e804215a67153f3670a69d3cab6e276212860cf51719b620b7420040c
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s61.overflow.1 sha256:e48a0e206b40294db762a1ecc6fdf8b7589e2851126ce102a137a46395fcb898
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s63.precondition.1 sha256:cf6694d285e914feed10af3e63880a064e0d12d859c1a1962016a432a061cf87
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+omega
+
+-- @goal literal::format#s65.bounds.1 sha256:d245cc4172d7af75c02b4ce1236acf9e8821b532a5d16b8271ae2049f77dfea5
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+omega
+
+-- @goal literal::format#s68.invariant_entry.1 sha256:8c19d6c3741f06af093176195ed6b251739386e72882003504a4f65da4b48bc0
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.1 sha256:1fa8b9123cd977031ab6e225aab10911a10f1308b0757328883d03fe34e44e78
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.2 sha256:c042c280e839fb62d9343384e6c8fea0f7bb7fb6b7a75b76854afa63321b6855
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.2 sha256:05371209cc87e7b731d568ac005132985dd17d545b0851ab66e82765bec4b977
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117
+intro i hi
+rw [h113, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h97 i hi
+
+-- @goal literal::format#s68.spec_wf.3 sha256:baf7e031e0b64212d790e0200d881d046c767c3ec10ef13cdb1a8f4651d8dc24
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.4 sha256:fb482f27f9e5e156c2a32f6b2c1f6522f5548c9f95102fb7f5c459b6b2402d9f
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.3 sha256:28714afe0de4dcf7769a49cd4cbdcfed0eb4d01aa967c2483db97e9be15c482c
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118
+rw [h113, Makoto.Seq.get_update_miss _ _ (by omega), ← h110, Makoto.Seq.get_update_hit _ _ (by omega) (by omega)]
+exact ⟨h98,rfl⟩
+
+-- @goal literal::format#s68.spec_wf.5 sha256:23f1cb178358738d20f3e3eab6323a94a7b60a5f28bde244ea6f4788477f1895
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.6 sha256:cde28089bcb29876962fa71985125e94ad4cf9b581f6be93667759a933b2f7a7
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.4 sha256:3ee4a867553528b3bd4f7af4dc132b836f4ce3da2a3ab7ef766de19c00a55e26
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119
+have done : x1_j = Makoto.Seq.len x0_body := by grind only
+intro i hi
+rw [h113, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h99 i (by omega)
+
+-- @goal literal::format#s68.spec_wf.7 sha256:542d6f01da8923d0e0108fa9d3f8a07d20f25b33a1a6f5e0f04db28a732d9abe
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.8 sha256:7fa860f02f12ae7a2ae481112d838b1aaeeee2983d75a5713fd9e48e2c00acf6
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.5 sha256:45a187761630c18ce97026a723d0994c309ebac715d02da154dc60b49acd405f
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120
+intro i hi
+rw [h113, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h113, Makoto.Seq.len_update] at hi
+exact h100 i hi
+
+-- @goal literal::format#s68.spec_wf.9 sha256:f677622f813625fbd493ab697793b9e0e7563e3f387389a6a23892d597b0eb54
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.6 sha256:a8afbe423041220eeea57c24455f0e77f8843ff43fe5356b3e33db0db0355335
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121
+rw [h108,h107]
+rw [h106, h113]
+congr 1
+apply Makoto.Seq.ext
+· rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega),
+      Makoto.Seq.len_subrange _ (by omega) (by omega) (by rw [Makoto.Seq.len_update]; omega)]
+· intro i lo hi
+  rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+  rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_update_miss _ _ (by omega)]
+
+-- @goal literal::format#s68.spec_wf.10 sha256:74d16268d99acb662628da6ed228c0d25c223a8de5e8a2f63c1dc358d6a50a87
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.11 sha256:9ae4c2bde4a4f30682e90249cdc33c83c91e4e76ba47f6bd9e0e8f2d1c15b17a
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_entry.7 sha256:d170e2e270f29a2076453ee55527a0bd2718545731acf4e5311f2b777a4cb26b
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.12 sha256:3b31d0437c9af58195328906878ee9e40af338803c41c73ba3e504c1159e1a6e
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k b7_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.13 sha256:1218f8a60aeb03a185773602294387e53a28bcb562624c6ac1fe84c42084d33d
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.14 sha256:5c0c9f4f8be7a529cb4f3bd0216a85be165060bf307d8eb46df1b6ab48a5a0c4
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.15 sha256:fbe5a50741f5ffd66820903cab713f6fa53376039cb7bfd8d19a780064b711fa
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.16 sha256:fad4ce8681440b168bed669e5361bd43e29e9beda32ca2145f1dc0493ba33a4b
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k b8_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.17 sha256:3d1132773743202995ad5fcaa49a4fa3738e36733bd320fb2b67f15f7d1505b2
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.18 sha256:eeeac9e689f3333ecbd61920e8d2be3f032ad9072f8f2bc91ad56510b5acd319
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.19 sha256:c86cec255d5a4ebc6dacbdfeb863d7b3372836ed9f71c42b639972b110f53e60
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.20 sha256:fc0c52fa91d8bf890683697e86ab0799c8f4fa447b68a0aaa7a087fbcd595a2b
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.21 sha256:8fc3bc91bc00a20c975dbb1cce7700a28de48d62e2119f8932a9f3f60624195f
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k b10_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+omega
+
+-- @goal literal::format#s68.spec_wf.22 sha256:2ee861b8f940d2d7b8734e74514de7d993a1ca8c8393ed86ef87199b143b4a20
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_preserved.1 sha256:300a621e8f7dfbf9ff098b6b878e496d864c74716b8f055787014384bddd3bfa
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.23 sha256:45d6c64efece1ebac3fb38e44b3aa39aecef25880030ecf44e631fb9a2cd7e9e
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k b7_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.spec_wf.24 sha256:53c14275c20acdf92bc5e79e0bbef89e701e42afa1bc23a751da73518108d8bc
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_preserved.2 sha256:cba3348abec4dfd36418a30a6ccaf403670f2d41236934e1bc3a5f8122aed35a
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147
+intro i hi
+rw [h139, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h121 i hi
+
+-- @goal literal::format#s68.spec_wf.25 sha256:29afaccb0609d52fa88eecf21ad144bee005a71fa04455e122fea4efffe65166
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.spec_wf.26 sha256:06b4a304803f773fa0463d87b883d69cef4ed3804404b0ebde5601967e69c02c
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.invariant_preserved.3 sha256:00b325990d82610bd40d2ba0b6afc1082b95c517f50570ce113b18dc85045698
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148
+rw [h139, Makoto.Seq.get_update_miss _ _ (by omega), Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h122
+
+-- @goal literal::format#s68.spec_wf.27 sha256:e0232d65b2bec2a946e5729a12ef203c9c4cf6ded57c25fe9be42c66cd9a8226
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k b8_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.spec_wf.28 sha256:c9404993af91ebcec829bd76220573915f8ba56d23607211abf4f1bce4832fa1
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_preserved.4 sha256:7fa6ef88dcaa1672184e9a33bc53870d346c5a04a5f5af96607b7719b551c59a
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149
+intro i hi
+rw [h139, Makoto.Seq.get_update_miss _ _ (by omega)]
+exact h123 i hi
+
+-- @goal literal::format#s68.spec_wf.29 sha256:6518d2ae5e9abc8ac8a5156b1d24f6e18272ca0a8c5f8372314cc128483f53f0
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.spec_wf.30 sha256:04d432dd37bdcd68d0b2d97126715cbca847de6e12f3ec10386563812afb3aad
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_preserved.5 sha256:0e9d092e18fd2b283ebd2a11dc6b095f509cc651a1316366dec766e3e94a3f6a
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150
+intro i hi
+rw [h139, Makoto.Seq.get_update_miss _ _ (by omega)]
+rw [h139, Makoto.Seq.len_update] at hi
+exact h124 i hi
+
+-- @goal literal::format#s68.spec_wf.31 sha256:bb14b9e04355491cd2cd47fd999b24a9bdf90735771cb6d6a81367b5d094a71f
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150 h151
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.invariant_preserved.6 sha256:a9c9791c90b01764bab118e767452072ba1dc7b2a1fbab96bdb6efb3537350a1
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150 h151
+rw [h125, h139]
+congr 1
+apply Makoto.Seq.ext
+· rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega),
+      Makoto.Seq.len_subrange _ (by omega) (by omega) (by rw [Makoto.Seq.len_update]; omega)]
+· intro i lo hi
+  rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+  rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_update_miss _ _ (by omega)]
+
+-- @goal literal::format#s68.spec_wf.32 sha256:96c93c7981cfe2cbb0feeaff393e397aaf2e93e8163d0b1f935183b6396f206b
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k b10_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150 h151 h152 h153
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+rw [h139, Makoto.Seq.len_update]
+omega
+
+-- @goal literal::format#s68.spec_wf.33 sha256:424d106b7cf8ece2a6ee468512aea8b7b68e25721e2c7761f107422e794961e6
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s68.invariant_preserved.7 sha256:4995192ef379d985a0cac0d683139496eee327d8f8ceee435aa3f9bf403967bf
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 t47_0 cr73 t48_0 x8_out t49_0 t50_0 x2_k h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132 h133 h134 h135 h136 h137 h138 h139 h140 h141 h142 h143 h144 h145 h146 h147 h148 h149 h150 h151 h152
+intro i hi
+rw [h139]
+by_cases last : i = x1_k
+· rw [show x0_end + 1 + i = t47_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega), h138, h137, last]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h126 i (by omega)
+
+-- @goal literal::format#s68.termination.1 sha256:1b640427500724e6cb30b3465eb06050655ed4839918f203886ebc7b8e028bfc
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s70.overflow.1 sha256:d425824f5975c95b3c3ca24e4faa29d68b3c66a8b1c25ccb3d16196cc098550e
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s71.overflow.1 sha256:32250030758b6641c7e4be7b3253698ed4d13d0aacfd2e89351d0c6b88e18b57
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s72.bounds.1 sha256:11f63135c5eec4baf3eb25d6449a1508b46fb1915da4722009fef04f0d54c954
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t45_0 t46_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+have bound : x1_k < 4 := by grind only
+omega
+
+-- @goal literal::format#s73.precondition.1 sha256:1811b11467b70ce4ef747b2cb6f4283277b097e2801054b66671df7945ad3871
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s76.overflow.1 sha256:6fbb4ea45c4c7537b5de8cda009086a657b0283624a246300135a0c31eeefeed
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s78.overflow.1 sha256:86df2232daa27644f347681307c6ba1186cbeefe0c501543e676a7f44e0c0b93
+intros
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+first | omega | grind
+
+-- @goal literal::format#s80.postcondition.1 sha256:6fb4876d85e2254ea9476a396455d98741a6cb694eafabc53bc137b0719ca2b1
+intro x0_out x0_tag x0_body t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t2_1 t2_2 t7_0 t8_0 t9_0 t10_0 t11_0 t12_0 t13_0 t7_1 t7_2 t15_0 cr22 t16_0 t17_0 t18_0 t19_0 cr27 t20_0 t21_0 t18_1 t18_2 t23_0 x0_start t24_0 x0_end x0_i x1_out x1_i t25_0 t26_0 t32_0 t33_0 x3_out x0_j x4_out x1_j t34_0 t35_0 cr63 t42_0 x0_crc t43_0 x6_out x0_k x7_out x1_k t44_0 t51_0 t52_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 h114 h115 h116 h117 h118 h119 h120 h121 h122 h123 h124 h125 h126 h127 h128 h129 h130 h131 h132
+have cap : Makoto.Seq.len x0_tag + Makoto.Seq.len x0_body + 6 ≤ Makoto.Seq.len x0_out := by
+  have outer : t2_2 = false := by grind only
+  have inner : t1_0 = false := by grind only
+  have a := h15 inner
+  have b := h31 outer
+  rw [h9 inner, h13 inner, h11 inner] at a
+  rw [h21 outer, h29 outer, h27 outer, h25 outer, h23 outer] at b
+  grind only
+have tagSize := congrArg Makoto.Seq.len h89
+rw [Makoto.Seq.len_update] at tagSize
+have bodySize := congrArg Makoto.Seq.len h113
+rw [Makoto.Seq.len_update] at bodySize
+have digits : x1_k = 4 := by grind only
+have ok : MakotoPkg.m_literal.sf_can_format (Makoto.Seq.len x7_out) x0_tag x0_body := by
+  unfold MakotoPkg.m_literal.sf_can_format
+  grind only
+subst t52_0
+dsimp only
+rw [h129, show x0_end + 5 - 5 = x0_end by omega]
+refine ⟨⟨⟨⟨⟨⟨⟨⟨ok, by omega⟩, by omega⟩, ?_⟩, h122.1⟩, ?_⟩, h122.2⟩, ?_⟩, ?_⟩
+· apply Makoto.Seq.ext
+  · rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+    omega
+  · intro i lo hi
+    rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+    rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add]
+    exact h121 i (by omega)
+· apply Makoto.Seq.ext
+  · rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+    omega
+  · intro i lo hi
+    rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+    rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+        show Makoto.Seq.len x0_tag + 1 = x0_start by omega]
+    exact h123 i (by omega)
+· intro i hi
+  rw [show x0_end + 5 - 4 = x0_end + 1 by omega, ← h125]
+  exact h126 i (by omega)
+· apply Makoto.Seq.ext
+  · rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega),
+        Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+  · intro i lo hi
+    rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+    rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+        Makoto.Seq.get_subrange _ (by omega) lo (by omega)]
+    exact h124 _ (by omega)

@@ -1,0 +1,6 @@
+-- @goal frame::@example7#d.example.1 sha256:eb0c4f5ee5e7c3677572bbe9f453f3874c804c0e9be385e01a3b038015de4155
+simp only [Makoto.Seq.forall_cells]
+decide +kernel
+
+-- @goal frame::@example7#d.example.2 sha256:ae50f1cd411413a53e3e4d3c2a95420b76adcda05350fef26d289d9c150a8e30
+simp [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_metadata, Makoto.Seq.len]

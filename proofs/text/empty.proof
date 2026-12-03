@@ -1,0 +1,4 @@
+-- @goal text::empty#s2.postcondition.1 sha256:0dace8647e065abcc3128dba97560b1e13a99a9c20211f7ef9d50bed5fa6da7e
+intros
+subst_vars
+rfl

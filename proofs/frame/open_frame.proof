@@ -1,0 +1,113 @@
+-- @goal frame::open_frame#d.spec_wf.1 sha256:bf61071aa88c3984be767e71cae760d3113b213bcfa97a0ea0f6edc0ca5a6dc5
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s8.postcondition.1 sha256:2e183f3d133a53b82e735f829f932766277194a5b08b47d521a96a119467c2bc
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s13.postcondition.1 sha256:f8b5d860d82028138e232a3eec193434fc29fa2caa373c282e9cd20db4c6e269
+intros
+expose_names
+subst_vars
+cases t5_0 with
+| some _ => contradiction
+| none =>
+  dsimp only at h16 ⊢
+  intro accepted
+  unfold MakotoPkg.m_frame.sf_valid at accepted
+  exact accepted.1 (.inr h16)
+
+-- @goal frame::open_frame#s25.overflow.1 sha256:a2153743021c97c9a306efaf2271846cf1d061f8fcd020cf6ef234a440cc8fef
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s31.postcondition.1 sha256:e905f7cd5273b64509dceed559d75a2d3746e8c2a629ab76f37a3b93b385862f
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s33.invariant_entry.1 sha256:ebb17b01c9f6e4cdf123df90c9005ffe5cd07c549caccdd1bacfca4bc929ae8f
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s33.invariant_entry.2 sha256:8b5b167de516eff3caf74f6dd1b8fff6f507cb6b94e7b82169576265e72b157a
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s33.invariant_preserved.1 sha256:b441cfc3dba16368196f304ea20711b3173eed279c2bdea09e2f63dfaadb4a48
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s33.invariant_preserved.2 sha256:c8d6ae2edb228221868c0979a8c369795afe24dd6adebd6011abeaf89f997f35
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s33.termination.1 sha256:c6ed2c53a7bc217df9ecdc187c44b9c43b9adfac4a375d3c67a46a90737f85e7
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s35.bounds.1 sha256:8ec2720343602cca85ecbcbca8ebf78ca520ef6e1ebc0b9af108c9a3a824c413
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s40.postcondition.1 sha256:ced8d15d58c2fd3d8313a846ba7dd5a2bc8f04a71f9389ba90f3f546b8e50adc
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+dsimp only
+intro good
+unfold MakotoPkg.m_frame.sf_valid at good
+have pad := (good.2 good.1).1.2
+rw [← h16.1.1.2] at pad
+exact (of_decide_eq_true h62.symm) (pad.2 t18_0 ⟨h53.1, of_decide_eq_true h55.symm⟩)
+
+-- @goal frame::open_frame#s42.overflow.1 sha256:0d94758238cf820ec467ef034ed30149cb48bf9e81818ad15a7374be3d4a24f2
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s45.precondition.1 sha256:3445c4321a4e9a90867cc4d56494028e0ca619756da70c7355c2edd36754256a
+intros
+first | omega | grind
+
+-- @goal frame::open_frame#s49.postcondition.1 sha256:27ac1999cd3a0c205e0ccfc848268057588461b8c8a50368423b2705fc75dfe8
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]
+
+-- @goal frame::open_frame#s52.postcondition.1 sha256:61416fadc9d278afe3cc7f51ba9faae8fe530b94588b8909959028b3540f74a9
+intros
+expose_names
+subst_vars
+have chosen : t5_0 = some x0_header := by rw [h21 h18]; exact h19 h18
+subst t5_0
+dsimp only at h16
+grind [MakotoPkg.m_frame.sf_valid, MakotoPkg.m_frame.sf_padded]

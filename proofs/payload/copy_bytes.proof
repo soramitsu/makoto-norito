@@ -1,0 +1,116 @@
+-- @goal payload::copy_bytes#d.spec_wf.1 sha256:12cafbed3ea3be5b4b5f087a2aeacac95ef46aaa8ca33d6f05dcfb85d3190665
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_entry.1 sha256:660af79e06e7762a7bdd8d6ea18dcb1a56a66d497d8236a7a1c19ccd058f17ad
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_entry.2 sha256:41a9721a14373c95f78534a4adbf044f991a2f7db0d1d9652960cb3df2048963
+intros
+subst_vars
+simp [MakotoPkg.m_payload.sf_wrote]
+omega
+
+-- @goal payload::copy_bytes#s1.spec_wf.1 sha256:7a61235a792fe18d762ca18d5e80907aefbccc9ee100ebc7dbbe3c956495acf2
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.spec_wf.2 sha256:7c5a3ec3d999b4f53fd6dc4791608ba0347a442c5478f755a39591cae6f4d445
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_entry.3 sha256:dafb0988e40fa2f6f5a8424bddd5cbfef449cf3bcbfe6ef3f9807f74dd2eb332
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.spec_wf.3 sha256:b9b068b18e18f8e7697d98ee4740bf25c786d40cf30f1deb5036b02fa051ee64
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.spec_wf.4 sha256:a9fdd7609bfcaacedb3621afc16823a7c4f025f22370c6732855cdce45c2ee90
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_preserved.1 sha256:9d4f5937ad5314e99068df6e8215a91eea080fc5c1a91e73c9840531d48c2a92
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_preserved.2 sha256:c1821dd138713f387b3c2dd4507eac26c7872cc95dcce2750d34ffe1d09100d1
+intro _ _ _ _ _ i _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ preserved _
+intro _ _ cmp guard _ _ _ _ _ _ _ _ _ _
+intro update
+intros
+rw [cmp] at guard
+simp at guard
+rw [update]
+refine ⟨?_, ?_⟩
+· rw [Makoto.Seq.len_update]
+  omega
+· intro j bounds outside
+  rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact preserved.2 j bounds (by omega)
+
+-- @goal payload::copy_bytes#s1.spec_wf.5 sha256:ff5981bda28c2dfb971f9a6891946b5aa610bd8667cdca85df3c74bd17e30272
+intros
+unfold MakotoPkg.m_payload.sf_wrote at *
+omega
+
+-- @goal payload::copy_bytes#s1.spec_wf.6 sha256:d1eadcea821da6cabb2582b654ebbc204bc0f9d4cc5448e6a426199dfac098cf
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s1.invariant_preserved.3 sha256:432b812e9e4f9c7902e6a0b2a5ca1434d9fe00acc3b5c1947c9a4ca318c8f574
+intro _ _ _ _ _ i _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ copied
+intro _ _ cmp guard offset _ pos _ _ index _ _ byte _
+intro update _ _ _ _ _ _ _ _ preserved
+intro j bounds
+rw [update, pos, offset, byte, index]
+by_cases last : j = i
+· subst j
+  rw [Makoto.Seq.get_update_hit _ _ (by omega) (by omega)]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact copied j (by omega)
+
+-- @goal payload::copy_bytes#s1.termination.1 sha256:ef2534b5b7a7bc4cff2731c49a28ed397db699f0c1cdb6e30e654d2df0a13bc3
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s4.overflow.1 sha256:12bf7885dc28a56bd69da22a1ad7164cbdc57ffe037eef2311126165e2074cda
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s5.bounds.1 sha256:2f7bc64f6a773223bfff10f5318b7954aaf6f95c25c3e6c915a5867c1875e627
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s6.bounds.1 sha256:150b2b8a2b4cef5a824a725343be9f98d1cbeead6a96f61c14c833e3db4afda7
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s10.overflow.1 sha256:8804e05dadbf8814225dd5f6e5931265f0391dc004a25c0d9333cca964d1cbb7
+intros
+first | omega | (subst_vars; simp_all <;> omega)
+
+-- @goal payload::copy_bytes#s12.postcondition.1 sha256:5519b63c0fa2d378d0e84b4c0dc26fdfb15f416cf5490e3af5a1acbaeab7523a
+intro _ _ bytes _ _ i _ _ _ _ _ _ _ _
+intro _ _ _ _ preserved _ _ _ cmp guard
+rw [cmp] at guard
+simp at guard
+rw [← show i = Makoto.Seq.len bytes by omega]
+exact preserved
+
+-- @goal payload::copy_bytes#s12.postcondition.2 sha256:72f7f0fc465e5831ada60349590540592f64451ccbafd6c4cd97a7d1c22daa35
+intro _ _ _ _ _ i _ _ _ _ _ _ _ _
+intro _ _ _ _ _ copied _ _ cmp guard
+rw [cmp] at guard
+simp at guard
+apply Makoto.Seq.ext
+· rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+  omega
+· intro j lo hi
+  rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+  rw [Makoto.Seq.get_subrange _ (by omega) lo hi]
+  exact copied j (by omega)

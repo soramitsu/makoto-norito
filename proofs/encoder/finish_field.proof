@@ -1,0 +1,43 @@
+-- @goal encoder::finish_field#s2.postcondition.1 sha256:d7bcde7adbe61c281adfe7e552eac54883bbc171e726979485dcb4a83b8745fe
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s2.postcondition.2 sha256:03396dd66fbfc8f240bf3c6a81e69f002a0b9c0d683358dfaedffd3168c75317
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s2.postcondition.3 sha256:6ee503050ad7e12de17217caa86b34d444513ca9403cc732ec1bce1dcebe9eb0
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s8.postcondition.1 sha256:63f92bb74a3efb94e578445cf5d70a7ba329eb396dec7aa3a2eb83417dc5a4de
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s8.postcondition.2 sha256:2bdb036686cd6632073b1b74a576ea4fa15a7750e2ed0c604c46e76e2bb16827
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s8.postcondition.3 sha256:5ea81ab99832a4eedc6d212d6e5b405a2de961f83e4ff01d29e39f07e10b633d
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s17.postcondition.1 sha256:cbd9ffe901b93e607556a9d79a7119aa8b08fce9203977d7e8c60df5d33fd77a
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::finish_field#s17.postcondition.2 sha256:d1ef94aa9bdf29c3b8c10ea978acd7728b8e04f757d38ba7edf239dfa681e9f5
+intros x0_w x0_out x0_mark t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 cr12
+cases cr12 <;> intros <;> subst_vars <;> simp_all <;> grind
+
+-- @goal encoder::finish_field#s17.postcondition.3 sha256:a763a8be60bc02204053e7052e628adbe66205c0023928dcc0cc5b4930543a9c
+intros
+subst_vars
+simp_all

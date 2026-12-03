@@ -1,0 +1,59 @@
+-- @goal payload::read_signed#d.spec_wf.1 sha256:0cb84ba172f2bb0fb95434936fa42e03d7f23af3318a858a38ca8a1f56aa7389
+intros
+omega
+
+-- @goal payload::read_signed#s5.overflow.1 sha256:dda683c346ae2e1c961b80f1fc11134b9e33e4620895c443c38b2200fcaa33de
+intros
+omega
+
+-- @goal payload::read_signed#s8.overflow.1 sha256:b5ba581486de483f18f1cbed048025ee6a47ad42818365cad4687402dccae6b3
+intros
+omega
+
+-- @goal payload::read_signed#s11.overflow.1 sha256:b830904c8d1720281cf7cb7b7e76fab21f7cee37c34a780cfa29b6839f72547c
+intros
+omega
+
+-- @goal payload::read_signed#s19.postcondition.1 sha256:82198391a690aee6ef43353503e39815d7fb7b26c8cda28c48e5c0eb6323e7fd
+intro x0_data x0_at x0_end x0_width cr0 t0_0 x0_word t3_0 t4_0 t2_0 t5_0 t6_0 t2_1 t7_0 t8_0 t2_2 t9_0 t2_3 t2_4 x0_value t10_0 t11_0 t1_0 t1_1 t1_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49
+subst t0_0
+cases cr0 with
+| none =>
+  have ret := (h49 rfl).trans (h46 rfl)
+  subst ret
+  exact h6
+| some word =>
+  have eq := Option.some.inj (h9 rfl)
+  subst x0_word
+  have limits := h5 word rfl
+  dsimp only at h6
+  have ret := (h48 rfl).trans (h44 rfl)
+  subst ret
+  dsimp only
+  rw [h42 rfl,h40 rfl]
+  dsimp only
+  have width := h6.1.1.1.2
+  refine ⟨⟨⟨by omega,width⟩,by omega⟩,?_⟩
+  unfold MakotoPkg.m_payload.sf_signed_word
+  rcases width with ((rfl | rfl) | rfl) | rfl
+  · have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap1] at h6
+    simp_all <;> split <;> omega
+  · have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap2] at h6
+    simp_all <;> split <;> omega
+  · have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap4] at h6
+    simp_all <;> split <;> omega
+  · have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+      ukehi_fold MakotoPkg.m_payload.sf_capacity
+      decide +kernel
+    rw [cap8] at h6
+    simp_all <;> split <;> omega
+

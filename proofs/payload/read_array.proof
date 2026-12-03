@@ -1,0 +1,348 @@
+-- @goal payload::read_array#d.spec_wf.1 sha256:4e6bbd277a7653802029ad7df1a6dcdb322daf2157d6b22030b525f7c9163720
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#d.spec_wf.2 sha256:8861b6ad747c37a67418e0d8b64d7f19ce9b2b5e92eb4c690ae46e4c0a65ba42
+intro x0_data x0_at x0_end x0_layout x0_out r0 x1_out b0_n b5_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+unfold MakotoPkg.m_payload.sf_array_headers at *
+cases x0_layout <;> simp only [MakotoPkg.m_payload.sf_stride_of] at * <;> omega
+
+-- @goal payload::read_array#s11.overflow.1 sha256:f74f95bce7bb4ce14bd49517939a9f46ae25ac0a467ec1abe28d44467959b664
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s12.div_zero.1 sha256:e9789023422ad4f70a6e42518ede08c8111555d73ce5970b8e8e54d58bf2fd6f
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s17.postcondition.1 sha256:5f3170a5806235005c8ce285a494ca60a96b00634a56780dc133a7cd547b0454
+intro x0_data x0_at x0_end x0_layout x0_out cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t3_1 t3_2 t5_0 t6_0 t7_0 t8_0 t9_0 t5_1 t5_2 t10_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33
+have stride : MakotoPkg.m_payload.sf_stride_of x0_layout = x0_stride := by rw [h8,h7,h6]; rfl
+have choices : x0_stride = 9 ∨ x0_stride = 2 ∨ x0_stride = 1 := by
+  rw [← stride]
+  cases x0_layout <;> decide
+subst h32
+dsimp only
+refine ⟨rfl, Or.inl ?_⟩
+rw [stride]
+by_cases past : x0_end > Makoto.Seq.len x0_data
+· exact Or.inl past
+right
+have bad : x0_at > x0_end ∨ Makoto.Seq.len x0_out > (x0_end - x0_at) / x0_stride := by grind
+rcases choices with rfl | rfl | rfl <;> omega
+
+-- @goal payload::read_array#s19.overflow.1 sha256:c0c1931e10d5650a45c18181278f9ff90267392f181cad8cb032ac25b61924ef
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s20.overflow.1 sha256:5c86a7d09bdf12985670f837c363432d920ea5a8e8d50d2cf27b1703d5737aa9
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_entry.1 sha256:b1c21e993f1211331ae50edf0bbe9962b196a5c9cc9ed76c6efd368c71e97416
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.spec_wf.1 sha256:08a58fb4bad90432c11f264d3ecf1b7fdeacd222f39bea75c531c1bf4eda47c1
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_entry.2 sha256:aa0f77e9674bc2fc96318786151796ee18186251872031b0ff1e581a14c7d379
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.spec_wf.2 sha256:17d2ffe596d8fcc3ef4e61b7757faad0720d281b9d0a1894c275bdf9384b817f
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_entry.3 sha256:3e1bb28e5d6a11fecbbb1bd26b57ce58a2b80470a0bf4f60dc3ec85dd0d91fda
+intro _ _ _ layout
+intros
+cases layout <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_array_headers]
+
+-- @goal payload::read_array#s24.spec_wf.3 sha256:640026b7b8d5cd6940dd5b72cda43ffccef5ec0831bde47a80df3ae0a3e72a10
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.spec_wf.4 sha256:35c4617cb88ec04afb5aca6eefc43919e08a3e621bc4e7a216cba277bcf26313
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_preserved.1 sha256:5adeab91596e498fcc19763706ed07cbc590755333219dc79720c6598403b3cc
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.spec_wf.5 sha256:5783d697d4095a77331d9f9a81089a18e9c43fe7c158d2061d53819a2bbf41e4
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_preserved.2 sha256:40ca2421fc75f506715050e9ddee4f6eda9d739d3da64ecd24f49126181f04fb
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.spec_wf.6 sha256:0f55d77751e0d55c2fc0dd8a7737a97145b80613cd3f08f5a3f3079331ea3ae8
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s24.invariant_preserved.3 sha256:04a7b31aadc4ab1cb17c0351e582643d5f4ee5d8ce9ac762205b7e7711d16888
+intro x0_data x0_at x0_end x0_layout x0_out cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t3_1 t3_2 t5_0 t6_0 t7_0 t8_0 t9_0 t5_1 t5_2 x0_count t11_0 x0_finish x0_pos t12_0 x1_pos t13_0 t14_0 cr27 t15_0 t16_0 t18_0 t19_0 x2_pos h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63
+have stride : MakotoPkg.m_payload.sf_stride_of x0_layout = x0_stride := by rw [h8,h7,h6]; rfl
+have choices : x0_stride = 9 ∨ x0_stride = 2 ∨ x0_stride = 1 := by
+  rw [← stride]
+  cases x0_layout <;> decide
+have large : 1 < x0_stride := by grind
+have choices' : x0_stride = 9 ∨ x0_stride = 2 := by omega
+have forward : x1_pos < x0_finish := by grind
+have aligned : x0_at + (x1_pos - x0_at) / x0_stride * x0_stride = x1_pos := by
+  rcases choices' with rfl | rfl <;> omega
+have bound : x0_end ≤ Makoto.Seq.len x0_data := by grind
+have next : cr27 = 1 := by grind
+unfold MakotoPkg.m_payload.sf_array_headers
+refine ⟨?_,Or.inr ?_⟩
+· rcases choices' with rfl | rfl <;> omega
+intro j hj
+by_cases earlier : j < (x1_pos-x0_at)/x0_stride
+· exact (h45.2.resolve_left (by omega)) j (by omega)
+· have last : j = (x1_pos-x0_at)/x0_stride := by rcases choices' with rfl | rfl <;> omega
+  rw [last,aligned,← h48,← h51,next]
+
+-- @goal payload::read_array#s24.termination.1 sha256:ae89f43d45b9e7ca70e5e5402ede2a7c298c1fffea43240ba57eea93d50888e7
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s26.overflow.1 sha256:17831a54c7787a0b634a6d9fa0a238c1202c31c5f918bfd848d0204c467f68d1
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s27.precondition.1 sha256:8d80c51e8fc5f2ae3daac80ce6b616254d78129961377833139adf4940455387
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s31.postcondition.1 sha256:121079adf27f350942985080cebbda6c546d8dd274f8325410a2b3c3b553300c
+intro x0_data x0_at x0_end x0_layout x0_out cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t3_1 t3_2 t5_0 t6_0 t7_0 t8_0 t9_0 t5_1 t5_2 x0_count t11_0 x0_finish x0_pos t12_0 x1_pos t13_0 t14_0 cr27 t15_0 t16_0 t17_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57
+have stride : MakotoPkg.m_payload.sf_stride_of x0_layout = x0_stride := by rw [h8,h7,h6]; rfl
+have choices : x0_stride = 9 ∨ x0_stride = 2 ∨ x0_stride = 1 := by
+  rw [← stride]
+  cases x0_layout <;> decide
+have large : 1 < x0_stride := by grind
+have choices' : x0_stride = 9 ∨ x0_stride = 2 := by omega
+have forward : x1_pos < x0_finish := by grind
+have aligned : x0_at + (x1_pos - x0_at) / x0_stride * x0_stride = x1_pos := by
+  rcases choices' with rfl | rfl <;> omega
+have bad : cr27 ≠ 1 := by grind
+subst h56
+dsimp only
+refine ⟨rfl, Or.inr ?_⟩
+rw [stride]
+intro headers
+apply bad
+rw [h51,h48,← aligned]
+exact (headers.2.resolve_left (by omega)) _ (by rcases choices' with rfl | rfl <;> omega)
+
+-- @goal payload::read_array#s33.overflow.1 sha256:ac1548ea185ba4c84ee82f9cb240b9c5c89d348dbb2c0d222bbeff4cbc640253
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.invariant_entry.1 sha256:ef5cdf78e230d32892dcdc38fdf69699c87623612d7bec1885faba972dd86e62
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.spec_wf.1 sha256:a4e66b6004996c95c0f4672f94f03f32b566267f1f86a49af8ca61e1fe82a4e8
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.spec_wf.2 sha256:7b718d1b30676a3b91779dd3fec6c26892736a0d5590a895b5f7109d6943571d
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.invariant_entry.2 sha256:23433e92d2ac9e5ed8dc664bf21d69fe6853af11d6e4dfda8023e13eb685843d
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.spec_wf.3 sha256:e56541f570feca2be827eeec9768155e4a9efcbda4d77c6cfa15a44c80c4f72e
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.spec_wf.4 sha256:11d520df039e38acc8814275a96d92879cd0c76ada6b3eb3449d3267ac73c456
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.invariant_preserved.1 sha256:7b890835462e7bcee42bf9308896ea48e12eb854b4eef60836b301bde81c0eaa
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.spec_wf.5 sha256:0c11e535335e1805b12de08853ae4982644a45c409819622dafd6594c71f1d68
+intro x0_data x0_at x0_end x0_layout x0_out cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t3_1 t3_2 t5_0 t6_0 t7_0 t8_0 t9_0 t5_1 t5_2 x0_count t11_0 x0_finish x0_pos t12_0 x1_pos t13_0 x3_pos x0_i x1_out x1_i t20_0 t21_0 t22_0 t23_0 t24_0 t25_0 t26_0 t27_0 x2_out t28_0 t29_0 x2_i b10_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84
+rw [h75, Makoto.Seq.len_update]
+omega
+
+-- @goal payload::read_array#s36.spec_wf.6 sha256:4beaa7c2d7dff395f61ae64cdacb18632e48d973cc9851aef883625d81311f3a
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s36.invariant_preserved.2 sha256:c997d2f7b7e0fe5c36b8221a19d43caf5e76fb625f4a262c30b05d04f6866dfd
+intro _ _ _ layout
+intros
+cases layout <;> subst_vars <;> grind [Makoto.Seq.get_update_hit, Makoto.Seq.get_update_miss]
+
+-- @goal payload::read_array#s36.termination.1 sha256:967dc9b8792ac825a4a20e5d9d08e6f0ea7a997f710775b2a452218fbf094645
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s38.bounds.1 sha256:c2d256e92e5538935bcde71a8cee5993763c6a222c79f85d2581f0a877dcf578
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s39.overflow.1 sha256:5af83da1528419fcfe6dfecae6620e70d12f28d45ddc90971b804b9c173757a9
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s40.overflow.1 sha256:ec6a7ba275b5ebd37941aa23ed4439c92192cef6dd011aa6b03ac1db5d4c6475
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s41.overflow.1 sha256:1f0388f32febed5fe09731ffd1fa6630552c8b667ee243fda87755daaac4d235
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s42.overflow.1 sha256:a3b239db883c2337c29991fd56084f16ff9de5fa4862e631ef89468a60d10430
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s43.bounds.1 sha256:bca67980d85dbb12c34621eed738db9c3e571c75ab4b505ee55df2abe4f61453
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s47.overflow.1 sha256:04e661a83bbc87c796f442645302f1b0244b5cee05718578d8f8123b8599aa62
+intro _ _ _ layout
+intros
+first
+| omega
+| cases layout <;> simp_all <;> omega
+
+-- @goal payload::read_array#s50.postcondition.1 sha256:904f37c18838ad0520563b31510f27641e0feabf8900b7aa10ea359cf06a2040
+intro x0_data x0_at x0_end x0_layout x0_out cr0 t0_0 x0_stride t1_0 t2_0 t3_0 t4_0 t3_1 t3_2 t5_0 t6_0 t7_0 t8_0 t9_0 t5_1 t5_2 x0_count t11_0 x0_finish x0_pos t12_0 x1_pos t13_0 x3_pos x0_i x1_out x1_i t20_0 t30_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60
+have stride : MakotoPkg.m_payload.sf_stride_of x0_layout = x0_stride := by rw [h8,h7,h6]; rfl
+have choices : x0_stride = 9 ∨ x0_stride = 2 ∨ x0_stride = 1 := by
+  rw [← stride]
+  cases x0_layout <;> decide
+have last : x1_i = x0_count := by grind
+have bound : x0_at ≤ x0_end ∧ x0_end ≤ Makoto.Seq.len x0_data ∧
+    x0_count ≤ (x0_end - x0_at)/x0_stride := by grind
+subst h59
+dsimp only
+rw [stride,h54,← h32]
+refine ⟨⟨?_,?_⟩, fun j hj => h56 j (by omega)⟩
+· rcases choices with rfl | rfl | rfl <;> omega
+by_cases flat : x0_stride = 1
+· exact ⟨by rw [flat] at bound ⊢; omega,Or.inl flat⟩
+have active : t12_0 = true := by rw [h40]; exact decide_eq_true (by omega)
+have stop := h43 active
+have done := h46 active
+have exit := h47 active
+have reached : x1_pos = x0_finish := by grind
+have total : (x1_pos-x0_at)/x0_stride = x0_count := by rcases choices with rfl | rfl | rfl <;> omega
+rw [← total]
+exact h45 active

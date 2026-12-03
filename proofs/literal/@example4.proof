@@ -1,0 +1,7 @@
+-- @goal literal::@example4#d.example.1 sha256:f42cba858687bb87f77eca6bbbed0f295f4d5973084b697ed0ef9895ea74561b
+simp only [Makoto.Seq.forall_cells]
+decide +kernel
+
+-- @goal literal::@example4#d.example.2 sha256:dde1eb0837586a9cbcf102d529cc58dd39529cb9f0743ba14cb8b17e0a43467c
+intro h
+exact (by decide : ([1] : List Int) ≠ [0]) h.1

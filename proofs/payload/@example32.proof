@@ -1,0 +1,7 @@
+-- @goal payload::@example32#d.example.1 sha256:1f22ddc527831a318bc899eea03ded02ca7bf636b1c4629fbf65044da9c361d8
+intros
+ukehi_compute
+
+-- @goal payload::@example32#d.example.2 sha256:b94370d98c7b4044c33c9026358e6de21d070d0a2b9c5f55d032ce387fba6c02
+intros
+ukehi_compute

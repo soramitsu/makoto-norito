@@ -1,0 +1,129 @@
+-- @goal collections::open_entries#s5.overflow.1 sha256:794320b03866df3b596a39fdec466a4b5722a3d9864d6cde6ae36071bc222fb1
+intros
+omega
+
+-- @goal collections::open_entries#s10.overflow.1 sha256:4573fb4718830326df380f950cf50c2f2346ff45cfb05bb8a8691839e34c0b8e
+intros
+subst_vars
+grind
+
+-- @goal collections::open_entries#s11.div_zero.1 sha256:a23bef29edd9942c9950d81f078149a3cbdb76380afd9867310e0d68b1f7e0bb
+intros
+subst_vars
+grind
+
+-- @goal collections::open_entries#s12.overflow.1 sha256:7f1600d80d33330a72c59782e4ab91b5996173f68eba38fa646255e2c080df55
+intros
+omega
+
+-- @goal collections::open_entries#s26.postcondition.1 sha256:d55bb7de69accfbac1d8cb090bc1d5b3a9f2a4b6532db46503e22d6604f22ac6
+have one : MakotoPkg.m_payload.sf_groups 0 = 1 := by
+  rw [MakotoPkg.m_payload.sf_groups]
+  simp
+intro data start stop layout map result choice count _ _ _ _ _ _
+intro stride _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ read tag _ found _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro ret
+intros
+have width : stride = (if map = true then 2 else 1) *
+    (if layout = MakotoPkg.m_payload.T_Layout.v_Fixed then 8 else 1) := by
+  grind
+have rejected : count.f_value > (stop - count.f_next) / stride ∨
+    (count.f_value = 0 ∧ count.f_next ≠ stop) := by grind
+have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+    MakotoPkg.m_payload.sf_prefix data start a compact v →
+    MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+  intro data start a b v w compact hp hq
+  unfold MakotoPkg.m_payload.sf_prefix at hp hq
+  by_cases c : compact = true
+  · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+        (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+        (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+          MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+      intro i x h
+      rw [MakotoPkg.m_payload.sf_var_bytes] at h
+      split at h <;> try contradiction
+      split at h <;> try contradiction
+      split at h
+      · exact Or.inl ⟨by omega, h⟩
+      · split at h
+        · exact Or.inr ⟨by omega, by assumption, h⟩
+        · contradiction
+    have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+        MakotoPkg.m_payload.sf_var_bytes data i x →
+        MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+      intro k
+      induction k with
+      | zero => intros; omega
+      | succ k ih =>
+        intro i x y hx hk px py
+        rcases digit i x px with xs | ⟨xb, xe, xp⟩
+        · have := digit i y py
+          omega
+        rcases digit i y py with ys | ⟨yb, ye, yp⟩
+        · omega
+        have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+        omega
+    have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+      (hp.2.1 c).2 (hq.2.1 c).2
+    exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+  · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+subst tag
+subst found
+rw [ret]
+unfold MakotoPkg.m_collections.sf_opened
+rintro ⟨n, _, room⟩
+unfold MakotoPkg.m_collections.sf_room MakotoPkg.m_payload.sf_candidate at room
+split at room
+· rename_i accepted
+  have eq := uniquePrefix _ _ _ _ _ _ _ accepted.2.2 read.2
+  rw [eq.2, eq.1] at room
+  clear uniquePrefix
+  rw [width] at rejected
+  cases map <;> by_cases fixed : layout = MakotoPkg.m_payload.T_Layout.v_Fixed <;>
+    simp only [fixed, if_true, if_false, Bool.false_eq_true, Int.one_mul] at room rejected <;> omega
+· omega
+
+-- @goal collections::open_entries#s32.postcondition.1 sha256:e12aa5e6971509680aa893ddcae7d5228a6599f2c3b8a511d7566a903002eb97
+have one : MakotoPkg.m_payload.sf_groups 0 = 1 := by
+  rw [MakotoPkg.m_payload.sf_groups]
+  simp
+intro data start stop layout map result choice count _ _ _ _ _ _
+intro stride _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ read
+intro tag _ found _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ pos _ left _ entry _ valid _ invalid
+intro _ successRet failureRet
+intros
+subst choice
+cases result with
+| none =>
+  rw [failureRet rfl, invalid rfl]
+  unfold MakotoPkg.m_collections.sf_opened
+  rintro ⟨n, _, room⟩
+  unfold MakotoPkg.m_collections.sf_room MakotoPkg.m_payload.sf_candidate at room
+  split at room
+  · rename_i accepted
+    rcases accepted with ⟨⟨⟨hs, hn⟩, hend, bound⟩, ok⟩
+    exact read ⟨⟨hs, by omega, bound⟩, n, by omega, hend, ok⟩
+  · omega
+| some word =>
+  have same := Option.some.inj (found rfl)
+  subst word
+  rw [successRet rfl, valid rfl, entry rfl, pos rfl, left rfl]
+  have admitted : count.f_value ≤ (stop - count.f_next) / stride ∧
+      (count.f_value ≠ 0 ∨ count.f_next = stop) := by grind
+  have width : stride = (if map = true then 2 else 1) *
+      (if layout = MakotoPkg.m_payload.T_Layout.v_Fixed then 8 else 1) := by grind
+  rw [width] at admitted
+  simp only [MakotoPkg.m_collections.sf_opened, MakotoPkg.m_collections.sf_room]
+  have hp := read.2
+  have bounds := read.1
+  have range := hp.1
+  cases map <;> by_cases fixed : layout = MakotoPkg.m_payload.T_Layout.v_Fixed <;>
+    simp only [fixed, if_true, if_false, Bool.false_eq_true, Int.one_mul] at admitted ⊢ <;> grind

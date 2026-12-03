@@ -1,0 +1,8 @@
+-- @goal payload::@example28#d.example.1 sha256:b03feda2c7a0f600d053c4634653836e6da1d969a97c7894933fe0d6aa6a6523
+intros
+ukehi_compute
+
+-- @goal payload::@example28#d.example.2 sha256:0eafd09a19396b474e96bc3de89991e3b52762cdbb751f827b240d09245de928
+dsimp only
+simp [MakotoPkg.m_payload.sf_prefix, Makoto.toBool, Makoto.Seq.len, Makoto.Seq.get,
+  MakotoPkg.m_payload.sf_groups.eq_1, MakotoPkg.m_payload.sf_var_bytes.eq_1, MakotoPkg.m_payload.sf_wrote] <;> grind

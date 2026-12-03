@@ -1,0 +1,62 @@
+-- @goal frame::invalid_output_is_atomic#s7.assert.1 sha256:ede692faf26d54cb87fd3d79d68504d77df5c7123234eca9e2864dc02f0c54e9
+intros
+expose_names
+subst_vars
+cases x0_full with
+| none => rfl
+| some n =>
+  dsimp only at h13
+  have bound := h13.1.1.1.1.1.1.1.1.1.1
+  rw [h12] at bound
+  change 42 ≤ n ∧ n ≤ 41 at bound
+  omega
+
+-- @goal frame::invalid_output_is_atomic#s11.assert.1 sha256:94e1f98a261189962abcdd7936bded089a22edce0966a915a9497b3a93be2ee8
+intros
+expose_names
+subst_vars
+cases x0_short with
+| none => rfl
+| some n =>
+  dsimp only at h23
+  have size := h23.1.1.1.1.1.1.1.1.1.2
+  change (15 : Int) = 16 at size
+  omega
+
+-- @goal frame::invalid_output_is_atomic#s15.assert.1 sha256:c0880b90f778135cefc0d4bcd956caadc4ae51932107ba15b98de14f1d66bbe6
+intros
+expose_names
+subst_vars
+cases x0_beyond with
+| none => rfl
+| some n =>
+  dsimp only at h33
+  have size := h33.1.1.1.1.1.1.1.1.2
+  change (3 : Int) ≤ 2 at size
+  omega
+
+-- @goal frame::invalid_output_is_atomic#s19.assert.1 sha256:0ca8e135502db274a2d30339e58a22f8e2df55a262c659b544723bd6902555d9
+intros
+expose_names
+subst_vars
+cases x0_align with
+| none => rfl
+| some n =>
+  dsimp only at h43
+  have size := h43.1.1.1.1.1.1.2
+  change n = 0 at size
+  have bound := h43.1.1.1.1.1.1.1.1.1.1
+  omega
+
+-- @goal frame::invalid_output_is_atomic#s20.spec_wf.1 sha256:a4f80af5019a6a65604b42463f62c220fdbf482c3c68a582fa43b6ad4a9bb446
+intros
+assumption
+
+-- @goal frame::invalid_output_is_atomic#s20.assert.1 sha256:c3fa7ea6ced0c4a993aa5d0feaaac153b1177128ef2017db458c4e5b131058c0
+intros
+expose_names
+subst_vars
+dsimp only at h13 h23 h33 h43
+rw [h43.1, h33.1, h23.1, h13.1]
+apply Makoto.Seq.get_replicate
+all_goals omega

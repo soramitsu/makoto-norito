@@ -1,0 +1,9 @@
+-- @goal encoder::advance#s14.postcondition.1 sha256:759639e17a9ad52f5372114115e013bc0e5043bc032f5316fa8f7ae1ac1dc572
+intros
+subst_vars
+grind
+
+-- @goal encoder::advance#s14.postcondition.2 sha256:06f2a234800587e07acef2c4934a3d9ec5aefc6a91c6afacef5cfdab12d760c5
+intros
+subst_vars
+grind

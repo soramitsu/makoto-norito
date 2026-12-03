@@ -1,0 +1,15 @@
+-- @goal payload::low_groups#d.spec_wf.1 sha256:c852f263970a70d0ac6ea3a4dde449ff2475319e0a7d717627c3240900cc52e1
+intros
+omega
+
+-- @goal payload::low_groups#d.spec_wf.2 sha256:4720740c71851d44d24080d08b55399e3ebeafc1249f014465bcef284ffd599f
+intros
+omega
+
+-- @goal payload::low_groups#d.spec_wf.3 sha256:77c01391e68338fe60be420f461bc7e1395c2e696d58fc5e60d97dc57c5abc09
+intros
+omega
+
+-- @goal payload::low_groups#d.termination.1 sha256:40f404b4e1c5d0320c9e5243b75b8d07a651cff9e24570077b36b6aaf6523108
+intros
+omega

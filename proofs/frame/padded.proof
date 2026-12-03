@@ -1,0 +1,3 @@
+-- @goal frame::padded#d.spec_wf.1 sha256:f733b42b1d148acf75cce64703473a01d76646a1b243088f0e5fd1399d49c0de
+intros
+first | omega | grind

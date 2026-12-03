@@ -1,0 +1,23 @@
+-- @goal payload::var_bytes#d.spec_wf.1 sha256:e7c1cad8fa3754036b6a7ca41179c85a350e087748885bc98d92975cb014bef9
+intros
+omega
+
+-- @goal payload::var_bytes#d.spec_wf.2 sha256:d1c4e89cb2a8d3ae0a298db45c06232799ba7f61217bc6a254f812ad861a38b8
+intros
+omega
+
+-- @goal payload::var_bytes#d.spec_wf.3 sha256:aa0ec6a32d32cf356499f2cb22f3809569c7fa1661e07b61da21686a1497ad5c
+intros
+omega
+
+-- @goal payload::var_bytes#d.spec_wf.4 sha256:b90f5c62013e5eacaec32e0eabf7e2e4f3c7e582fe5aeeca2a29b2843e67d794
+intros
+omega
+
+-- @goal payload::var_bytes#d.spec_wf.5 sha256:2ad1c9f330ec738aa9202c0ec6985a345b2c87e318c8d1885babeb003d0c63da
+intros
+omega
+
+-- @goal payload::var_bytes#d.termination.1 sha256:bd279c84dfa3397d2d4b1356de02be871aa67a334574f7ca5cd55913741ced47
+intros
+omega

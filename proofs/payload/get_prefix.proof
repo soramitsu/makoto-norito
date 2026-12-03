@@ -1,0 +1,548 @@
+-- @goal payload::get_prefix#s3.postcondition.1 sha256:4366997a2ff9c67c5462ddd1430fd1c4c2316ff8a9b643109ffe2e8e2926e6cf
+intro _ _ _ compact _ word ret _ _ _ _ _ _ read
+intro tag
+intros
+have fixed : compact = false := by grind
+subst compact
+subst ret
+cases word with
+| none =>
+  rintro ⟨bounds, width, _, fits, _, encoded⟩
+  have valid : MakotoPkg.m_payload.sf_word_width 8 := by
+    unfold MakotoPkg.m_payload.sf_word_width
+    decide
+  have pos := (encoded.2.2 (by decide)).1
+  simp only at read
+  rcases read with (bad | bad) | bad
+  · exact bad valid
+  · omega
+  · omega
+| some value =>
+  grind [MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::get_prefix#s12.postcondition.1 sha256:53aac988b85172d000b978328702d089a77cbd3afd80416c393f54b83a2713a3
+intros
+subst_vars
+grind [MakotoPkg.m_payload.sf_has_prefix]
+
+-- @goal payload::get_prefix#s16.invariant_entry.1 sha256:66863ded33b17d5e6b18bf7888b0122d2c396b6510800e55a7935a3d84de813b
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_entry.2 sha256:2152e789cc926dbadf633ac4619ddb205a7df6c62181900a6bd81a935310d0c2
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_entry.3 sha256:646640768e983b6bc65cb8d4c81858847af2a74717c8e7a1bc8895068df8afe7
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.spec_wf.1 sha256:7bf4d378f5c213f90dd0085c21bc5ab26fa81b33f4fddedd71c1e0cb950e61a1
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_entry.4 sha256:6adde798bd7a6615e6b3e8092102554817aee283be9de5f93631169fac856b4e
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_digits]
+split
+· simp
+· exfalso
+  apply ‹¬_›
+  exact ⟨by grind, by grind⟩
+
+-- @goal payload::get_prefix#s16.spec_wf.2 sha256:d40d8660b2b6d8531463ceeaaf2d2dff62709c8d3041e04180fa972ef5988b93
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_entry.5 sha256:81eced869f3bf27b1b19a1eef3d1a94fc5aac233a04ae2f6a81e4c1fb45b3a36
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_capacity]
+simp
+
+-- @goal payload::get_prefix#s16.spec_wf.3 sha256:cbd404f015272936bc80110094abdba40873450237a37ca6998e16d20bdfa6eb
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.spec_wf.4 sha256:a9727792d9d67a56f4680c49829540379c29339d75dfa8d488b81e3cf62f9552
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_preserved.1 sha256:2c8770feeee2bc884eecf16bbb78229a9c2c0daa343509852669037c0fc5624f
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_preserved.2 sha256:ba96d9ffee64228a82a0d21cc47e26148f22a6175d29231ad91d7c1ba6469197
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_preserved.3 sha256:1dfb24bf985edf6c7c20aeb45ec977c7413c733b01cf6f23d7e53f276e3931da
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.spec_wf.5 sha256:b9ea7678a2fcd1c7109fa35cb66492d8c17b97188c05ba72ee1878962e2278fa
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_preserved.4 sha256:df2980a48b48b98dc4bf827704b5595a9ff148487080467b5ac9df76bf5607bd
+intro x0_data x0_at x0_end x0_varint t0_0 t2_0 t3_0 t4_0 t5_0 t4_1 t4_2 x0_pos x0_shift x0_value x1_pos x1_shift x1_value t7_0 t8_0 x0_byte t9_0 x0_group t10_0 t12_0 t11_0 t11_1 t11_2 t14_0 t15_0 t16_0 x2_value t17_0 t18_0 x2_pos t19_0 t26_0 t27_0 x2_shift h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73
+have mask := Makoto.Word.band_low_mask 8 7 x0_byte (by decide)
+change Makoto.band 8 false x0_byte 127 = x0_byte % 128 at mask
+have size : 0 ≤ x0_group ∧ x0_group < 128 := by omega
+have power : MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) = 2 ^ x1_shift.toNat := by
+  have ranges : x1_pos-x0_at = 0 ∨ x1_pos-x0_at = 1 ∨ x1_pos-x0_at = 2 ∨ x1_pos-x0_at = 3 ∨ x1_pos-x0_at = 4 ∨ x1_pos-x0_at = 5 ∨ x1_pos-x0_at = 6 ∨ x1_pos-x0_at = 7 ∨ x1_pos-x0_at = 8 ∨ x1_pos-x0_at = 9 := by omega
+  rw [h26]
+  rcases ranges with h|h|h|h|h|h|h|h|h|h <;> rw [h] <;>
+    simp [MakotoPkg.m_payload.sf_capacity]
+have shift : Makoto.pow2 x1_shift = 2 ^ x1_shift.toNat := by
+  unfold Makoto.pow2
+  simp
+have joined : x2_value = x1_value + x0_group * MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) := by
+  rw [h55,h53,h51,h49,shift,power,Makoto.Word.bor_comm,Int.add_comm]
+  apply Makoto.Word.bor_shifted_fields
+  · omega
+  · omega
+  · change x1_value < 18446744073709551616
+    omega
+  · omega
+  · change x0_group * 2 ^ x1_shift.toNat < 18446744073709551616
+    rw [← shift,← h51]
+    omega
+have step : x2_pos = x1_pos + 1 := by omega
+have continuation : 128 ≤ x0_byte := by grind
+have extend : ∀ n : Nat, ∀ a v : Int,
+    0 ≤ a → a + n < Makoto.Seq.len x0_data → 0 ≤ v →
+    v < MakotoPkg.m_payload.sf_capacity 128 n →
+    MakotoPkg.m_payload.sf_digits x0_data a n 128 128 v →
+    Makoto.Seq.get x0_data (a+n) = 128+x0_group →
+    MakotoPkg.m_payload.sf_digits x0_data a (n+1) 128 128 (v+x0_group*MakotoPkg.m_payload.sf_capacity 128 n) := by
+  intro n
+  induction n with
+  | zero =>
+    intro a v ha room lo hi _ last
+    have unit : MakotoPkg.m_payload.sf_capacity 128 (0 : Nat) = 1 := by
+      rw [MakotoPkg.m_payload.sf_capacity]
+      simp
+    rw [unit] at hi ⊢
+    rw [show v = 0 by omega,Int.zero_add,Int.mul_one]
+    simp only [Int.natCast_zero, Int.add_zero] at last room ⊢
+    rw [MakotoPkg.m_payload.sf_digits,dif_pos ⟨h1.2.2,by omega⟩,dif_neg (by omega),dif_pos (by omega)]
+    rw [MakotoPkg.m_payload.sf_digits,dif_pos ⟨h1.2.2,by omega⟩,dif_pos (by omega)]
+    trivial
+  | succ n ih =>
+    intro a v ha room lo hi ds last
+    have scale : MakotoPkg.m_payload.sf_capacity 128 (n.succ : Int) =
+        128 * MakotoPkg.m_payload.sf_capacity 128 n := by
+      rw [MakotoPkg.m_payload.sf_capacity,dif_pos (by omega),dif_neg (by omega),Int.natCast_succ,Int.add_sub_cancel]
+    rw [scale] at hi ⊢
+    rw [MakotoPkg.m_payload.sf_digits,dif_pos ⟨h1.2.2,by omega⟩,dif_neg (by omega)] at ds
+    split at ds
+    · rename_i digit
+      rw [Int.natCast_succ,Int.add_sub_cancel] at ds
+      have more := ih (a+1) (v/128) (by omega) (by omega) (by omega) (by omega) ds
+        (by rw [show a+1+n = a+(n.succ : Int) by omega]; exact last)
+      rw [← Int.mul_assoc,Int.mul_comm x0_group,Int.mul_assoc]
+      rw [MakotoPkg.m_payload.sf_digits,dif_pos ⟨h1.2.2,by omega⟩,dif_neg (by omega),dif_pos (by omega)]
+      rw [show ((n.succ : Int)+1)-1 = (n : Int)+1 by omega,
+          show (v + 128 * (x0_group * MakotoPkg.m_payload.sf_capacity 128 n)) / 128 =
+            v/128 + x0_group * MakotoPkg.m_payload.sf_capacity 128 n by omega]
+      exact more
+    · contradiction
+have append := extend (x1_pos-x0_at).toNat
+rw [Int.toNat_of_nonneg (by omega)] at append
+have result := append x0_at x1_value (by omega) (by omega) (by omega) h29 h28
+  (by rw [show x0_at + (x1_pos-x0_at) = x1_pos by omega,← h32,← h35]; omega)
+rw [joined,show x2_pos-x0_at = x1_pos-x0_at+1 by omega]
+exact result
+
+-- @goal payload::get_prefix#s16.spec_wf.6 sha256:8d116df5b5702764d91ff2a5220d6b5b767d42c95153b7b38a457d6bfbbe5f3f
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s16.invariant_preserved.5 sha256:c4a70fac3e1e2615453354c7679966a626cb5c2ada8ba18100f071f3741b65b2
+intro x0_data x0_at x0_end x0_varint t0_0 t2_0 t3_0 t4_0 t5_0 t4_1 t4_2 x0_pos x0_shift x0_value x1_pos x1_shift x1_value t7_0 t8_0 x0_byte t9_0 x0_group t10_0 t12_0 t11_0 t11_1 t11_2 t14_0 t15_0 t16_0 x2_value t17_0 t18_0 x2_pos t19_0 t26_0 t27_0 x2_shift h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74
+have mask := Makoto.Word.band_low_mask 8 7 x0_byte (by decide)
+change Makoto.band 8 false x0_byte 127 = x0_byte % 128 at mask
+have size : 0 ≤ x0_group ∧ x0_group < 128 := by omega
+have power : MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) = 2 ^ x1_shift.toNat := by
+  have ranges : x1_pos-x0_at = 0 ∨ x1_pos-x0_at = 1 ∨ x1_pos-x0_at = 2 ∨ x1_pos-x0_at = 3 ∨ x1_pos-x0_at = 4 ∨ x1_pos-x0_at = 5 ∨ x1_pos-x0_at = 6 ∨ x1_pos-x0_at = 7 ∨ x1_pos-x0_at = 8 ∨ x1_pos-x0_at = 9 := by omega
+  rw [h26]
+  rcases ranges with h|h|h|h|h|h|h|h|h|h <;> rw [h] <;>
+    simp [MakotoPkg.m_payload.sf_capacity]
+have shift : Makoto.pow2 x1_shift = 2 ^ x1_shift.toNat := by
+  unfold Makoto.pow2
+  simp
+have joined : x2_value = x1_value + x0_group * MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) := by
+  rw [h55,h53,h51,h49,shift,power,Makoto.Word.bor_comm,Int.add_comm]
+  apply Makoto.Word.bor_shifted_fields
+  · omega
+  · omega
+  · change x1_value < 18446744073709551616
+    omega
+  · omega
+  · change x0_group * 2 ^ x1_shift.toNat < 18446744073709551616
+    rw [← shift,← h51]
+    omega
+have step : x2_pos = x1_pos + 1 := by omega
+have nonneg : 0 ≤ MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) := by omega
+have top := Int.mul_le_mul_of_nonneg_right (show x0_group ≤ 127 by omega) nonneg
+rw [show x2_pos - x0_at = x1_pos - x0_at + 1 by omega,
+    MakotoPkg.m_payload.sf_capacity,dif_pos (by omega),dif_neg (by omega),Int.add_sub_cancel]
+omega
+
+-- @goal payload::get_prefix#s16.termination.1 sha256:f4fc07b312dc7284034cc07600f3a7bfc905e3d63735cc938e9fe00463180833
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s18.bounds.1 sha256:9d24fd950a46f748a2c4f452d4efe142cb0b7626daba476b4f86268f72d284c9
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s21.overflow.1 sha256:2098882dd1d89377ac3a173d6d298fe4daad64ee4d1956c5366b1d8bd0e19a66
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s29.postcondition.1 sha256:d2b43422966220827c1fbcafccaea46f1db4d3547955c926be83e34d7b0734fa
+intro data start stop compact _ _ _ _ _ _ _ _ _ _
+intro pos shift seen _ _ byte _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ bounds offset _ digits
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ ret
+intros
+have isCompact : compact = true := by grind
+subst compact
+subst ret
+rintro ⟨_, width, _, fits, ⟨limit, _⟩, encoded⟩
+let v := MakotoPkg.m_payload.sf_low_groups data start width
+have canonical : MakotoPkg.m_payload.sf_prefix data start (start + width) true v := encoded
+have chain := canonical.2.1 rfl
+have hv := canonical.1.2
+have residual : ∀ (n : Nat) (a v seen : Int),
+    MakotoPkg.m_payload.sf_digits data a n 128 128 seen →
+    MakotoPkg.m_payload.sf_var_bytes data a v → 0 ≤ v →
+    (n : Int) < MakotoPkg.m_payload.sf_groups v ∧
+    (∃ w : Int, 0 ≤ w ∧ (n = 0 → w = v) ∧ (0 < n → 0 < w) ∧
+      (∀ k : Int, v < 128 ^ n * k → w < k) ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a + n) w) := by
+  intro n
+  induction n with
+  | zero =>
+    intro a v seen _ chain hv
+    have positive : ∀ x : Int, 0 ≤ x → 1 ≤ MakotoPkg.m_payload.sf_groups x := by
+      intro x
+      induction x using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+        rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)] <;> split <;> omega
+    have := positive v hv
+    refine ⟨by omega, v, hv, by simp, by omega, ?_, ?_⟩
+    · intro k lt
+      simpa using lt
+    · simpa using chain
+  | succ n ih =>
+    intro a v seen ds chain hv
+    rw [MakotoPkg.m_payload.sf_digits] at ds
+    split at ds <;> try contradiction
+    rw [dif_neg (by omega)] at ds
+    split at ds <;> try contradiction
+    rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+    split at chain <;> try contradiction
+    split at chain <;> try contradiction
+    split at chain
+    · omega
+    · split at chain <;> try contradiction
+      obtain ⟨more, w, hw, unchanged, nonzero, bound, tail⟩ :=
+        ih (a + 1) (v / 128) (seen / 128) (by simpa using ds) chain (by omega)
+      rw [MakotoPkg.m_payload.sf_groups, dif_pos hv, dif_neg (by omega)]
+      refine ⟨by omega, w, hw, by omega, ?_, ?_, ?_⟩
+      · by_cases h : n = 0
+        · have := unchanged h
+          omega
+        · exact fun _ => nonzero (by omega)
+      · intro k lt
+        rw [Int.pow_succ, Int.mul_comm _ 128, Int.mul_assoc] at lt
+        exact bound k (by omega)
+      · rw [show a + (n.succ : Int) = a + 1 + n by omega]
+        exact tail
+obtain ⟨more, w, hw, _, positive, bound, tail⟩ :=
+  residual (pos - start).toNat start v seen
+    (by simpa [Int.toNat_of_nonneg (show 0 ≤ pos - start by omega)] using digits)
+    chain.2 hv
+have seenByte : Makoto.Seq.get data pos = byte := by grind
+rw [show start + ((pos - start).toNat : Int) = pos by omega,
+    MakotoPkg.m_payload.sf_var_bytes] at tail
+split at tail <;> try contradiction
+split at tail <;> try contradiction
+have last : shift = 63 ∧ byte ≠ 1 := by grind
+have nine : (pos - start).toNat = 9 := by omega
+rw [nine] at positive bound
+have lt : v ≤ 18446744073709551615 := limit
+have := bound 2 (by omega)
+have := positive (by decide)
+split at tail <;> omega
+
+-- @goal payload::get_prefix#s31.shift.1 sha256:7b6f76ff944471292e666548849191eabb9ca6816b3db375152e8e76c7034226
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s31.overflow.1 sha256:877e6afbdfb55961e4eac5b17c337437fa7e2fe7b9cd66d70c0c609611f7204f
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ shift _ _ _ byte _ group _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ offset
+intros
+have mask := Makoto.Word.band_low_mask 8 7 byte (by decide)
+change Makoto.band 8 false byte 127 = byte % 128 at mask
+have bounded : group < 128 := by omega
+by_cases last : shift = 63
+· have one : group = 1 := by grind
+  rw [last, one]
+  decide
+· have cases : shift = 0 ∨ shift = 7 ∨ shift = 14 ∨ shift = 21 ∨ shift = 28 ∨
+      shift = 35 ∨ shift = 42 ∨ shift = 49 ∨ shift = 56 := by omega
+  rcases cases with h|h|h|h|h|h|h|h|h <;> rw [h] <;> simp [Makoto.pow2] <;> omega
+
+-- @goal payload::get_prefix#s35.overflow.1 sha256:393386b1217b49ce2ca86b89c1bf7e0e992645a6c4af01459b3e31ccfcf00b40
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s46.postcondition.1 sha256:343f9a8d66364c772902c5508c63f9e2ea1d61e3422aed816c54277af15221ab
+intro data start stop compact _ _ _ _ _ _ _ _ _ _
+intro pos shift seen _ _ byte _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ bounds offset _ digits _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ ret
+intros
+have isCompact : compact = true := by grind
+subst compact
+subst ret
+rintro ⟨_, width, _, fits, ⟨limit, _⟩, encoded⟩
+let v := MakotoPkg.m_payload.sf_low_groups data start width
+have canonical : MakotoPkg.m_payload.sf_prefix data start (start + width) true v := encoded
+have chain := canonical.2.1 rfl
+have hv := canonical.1.2
+have residual : ∀ (n : Nat) (a v seen : Int),
+    MakotoPkg.m_payload.sf_digits data a n 128 128 seen →
+    MakotoPkg.m_payload.sf_var_bytes data a v → 0 ≤ v →
+    (n : Int) < MakotoPkg.m_payload.sf_groups v ∧
+    (∃ w : Int, 0 ≤ w ∧ (n = 0 → w = v) ∧ (0 < n → 0 < w) ∧
+      (∀ k : Int, v < 128 ^ n * k → w < k) ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a + n) w) := by
+  intro n
+  induction n with
+  | zero =>
+    intro a v seen _ chain hv
+    have positive : ∀ x : Int, 0 ≤ x → 1 ≤ MakotoPkg.m_payload.sf_groups x := by
+      intro x
+      induction x using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+        rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)] <;> split <;> omega
+    have := positive v hv
+    refine ⟨by omega, v, hv, by simp, by omega, ?_, ?_⟩
+    · intro k lt
+      simpa using lt
+    · simpa using chain
+  | succ n ih =>
+    intro a v seen ds chain hv
+    rw [MakotoPkg.m_payload.sf_digits] at ds
+    split at ds <;> try contradiction
+    rw [dif_neg (by omega)] at ds
+    split at ds <;> try contradiction
+    rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+    split at chain <;> try contradiction
+    split at chain <;> try contradiction
+    split at chain
+    · omega
+    · split at chain <;> try contradiction
+      obtain ⟨more, w, hw, unchanged, nonzero, bound, tail⟩ :=
+        ih (a + 1) (v / 128) (seen / 128) (by simpa using ds) chain (by omega)
+      rw [MakotoPkg.m_payload.sf_groups, dif_pos hv, dif_neg (by omega)]
+      refine ⟨by omega, w, hw, by omega, ?_, ?_, ?_⟩
+      · by_cases h : n = 0
+        · have := unchanged h
+          omega
+        · exact fun _ => nonzero (by omega)
+      · intro k lt
+        rw [Int.pow_succ, Int.mul_comm _ 128, Int.mul_assoc] at lt
+        exact bound k (by omega)
+      · rw [show a + (n.succ : Int) = a + 1 + n by omega]
+        exact tail
+obtain ⟨more, w, hw, _, positive, bound, tail⟩ :=
+  residual (pos - start).toNat start v seen
+    (by simpa [Int.toNat_of_nonneg (show 0 ≤ pos - start by omega)] using digits)
+    chain.2 hv
+have seenByte : Makoto.Seq.get data pos = byte := by grind
+rw [show start + ((pos - start).toNat : Int) = pos by omega,
+    MakotoPkg.m_payload.sf_var_bytes] at tail
+split at tail <;> try contradiction
+split at tail <;> try contradiction
+have last : shift ≠ 0 ∧ byte < 128 ∧ Makoto.band 8 false byte 127 = 0 := by grind
+have mask := Makoto.Word.band_low_mask 8 7 byte (by decide)
+change Makoto.band 8 false byte 127 = byte % 128 at mask
+have := positive (by omega)
+split at tail
+· omega
+· split at tail <;> omega
+
+-- @goal payload::get_prefix#s49.postcondition.1 sha256:4c21ef7ca257408f8d413e30af563dad7514b93991e80654dee2aaff02892993
+intro x0_data x0_at x0_end x0_varint t0_0 t2_0 t3_0 t4_0 t5_0 t4_1 t4_2 x0_pos x0_shift x0_value x1_pos x1_shift x1_value t7_0 t8_0 x0_byte t9_0 x0_group t10_0 t12_0 t11_0 t11_1 t11_2 t14_0 t15_0 t16_0 x2_value t17_0 t18_0 x2_pos t19_0 t20_0 t22_0 t21_0 t21_1 t21_2 t24_0 t25_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76
+have mask := Makoto.Word.band_low_mask 8 7 x0_byte (by decide)
+change Makoto.band 8 false x0_byte 127 = x0_byte % 128 at mask
+have size : 0 ≤ x0_group ∧ x0_group < 128 := by omega
+have power : MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) = 2 ^ x1_shift.toNat := by
+  have ranges : x1_pos-x0_at = 0 ∨ x1_pos-x0_at = 1 ∨ x1_pos-x0_at = 2 ∨ x1_pos-x0_at = 3 ∨ x1_pos-x0_at = 4 ∨ x1_pos-x0_at = 5 ∨ x1_pos-x0_at = 6 ∨ x1_pos-x0_at = 7 ∨ x1_pos-x0_at = 8 ∨ x1_pos-x0_at = 9 := by omega
+  rw [h26]
+  rcases ranges with h|h|h|h|h|h|h|h|h|h <;> rw [h] <;>
+    simp [MakotoPkg.m_payload.sf_capacity]
+have shift : Makoto.pow2 x1_shift = 2 ^ x1_shift.toNat := by
+  unfold Makoto.pow2
+  simp
+have joined : x2_value = x1_value + x0_group * MakotoPkg.m_payload.sf_capacity 128 (x1_pos-x0_at) := by
+  rw [h55,h53,h51,h49,shift,power,Makoto.Word.bor_comm,Int.add_comm]
+  apply Makoto.Word.bor_shifted_fields
+  · omega
+  · omega
+  · change x1_value < 18446744073709551616
+    omega
+  · omega
+  · change x0_group * 2 ^ x1_shift.toNat < 18446744073709551616
+    rw [← shift,← h51]
+    omega
+have step : x2_pos = x1_pos + 1 := by omega
+have finalByte : x0_byte < 128 := by grind
+have minimal : 0 < (x1_pos-x0_at).toNat → 0 < x0_group := by grind
+have extend : ∀ n : Nat, ∀ a v : Int,
+    0 ≤ a → a + n < Makoto.Seq.len x0_data → 0 ≤ v →
+    v < MakotoPkg.m_payload.sf_capacity 128 n →
+    MakotoPkg.m_payload.sf_digits x0_data a n 128 128 v →
+    Makoto.Seq.get x0_data (a+n) = x0_group →
+    (0 < n → 0 < x0_group) →
+    let value := v+x0_group*MakotoPkg.m_payload.sf_capacity 128 n
+    MakotoPkg.m_payload.sf_groups value = n+1 ∧ MakotoPkg.m_payload.sf_var_bytes x0_data a value := by
+  intro n
+  induction n with
+  | zero =>
+    intro a v ha room lo hi _ last
+    have unit : MakotoPkg.m_payload.sf_capacity 128 (0 : Nat) = 1 := by
+      rw [MakotoPkg.m_payload.sf_capacity]
+      simp
+    rw [unit] at hi ⊢
+    rw [show v = 0 by omega,Int.zero_add,Int.mul_one]
+    simp only [Int.natCast_zero, Int.add_zero] at last room ⊢
+    intro _
+    rw [MakotoPkg.m_payload.sf_groups,dif_pos (by omega),dif_pos (by omega),
+      MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨h1.2.2,by omega⟩]
+    simp [ha,room,last,size.2]
+  | succ n ih =>
+    intro a v ha room lo hi ds last
+    have scale : MakotoPkg.m_payload.sf_capacity 128 (n.succ : Int) =
+        128 * MakotoPkg.m_payload.sf_capacity 128 n := by
+      rw [MakotoPkg.m_payload.sf_capacity,dif_pos (by omega),dif_neg (by omega),Int.natCast_succ,Int.add_sub_cancel]
+    rw [scale] at hi ⊢
+    rw [MakotoPkg.m_payload.sf_digits,dif_pos ⟨h1.2.2,by omega⟩,dif_neg (by omega)] at ds
+    split at ds
+    · rename_i digit
+      rw [Int.natCast_succ,Int.add_sub_cancel] at ds
+      have more := ih (a+1) (v/128) (by omega) (by omega) (by omega) (by omega) ds
+        (by rw [show a+1+n = a+(n.succ : Int) by omega]; exact last)
+      rw [← Int.mul_assoc,Int.mul_comm x0_group,Int.mul_assoc]
+      intro pos
+      have nonzero := pos (by omega)
+      specialize more (by omega)
+      have scalePos : 0 < MakotoPkg.m_payload.sf_capacity 128 n := by omega
+      have high := Int.mul_pos nonzero scalePos
+      dsimp only at more ⊢
+      rw [MakotoPkg.m_payload.sf_groups,dif_pos (by omega),dif_neg (by omega),
+          MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨h1.2.2,by omega⟩]
+      have div : (v + 128 * (x0_group * MakotoPkg.m_payload.sf_capacity 128 n)) / 128 =
+          v/128 + x0_group * MakotoPkg.m_payload.sf_capacity 128 n := by omega
+      rw [div,more.1]
+      refine ⟨by omega,?_⟩
+      rw [dif_pos (by dsimp; split <;> omega),dif_neg (by omega),dif_pos (by omega)]
+      exact more.2
+    · contradiction
+have append := extend (x1_pos-x0_at).toNat
+rw [Int.toNat_of_nonneg (by omega)] at append
+have result := append x0_at x1_value (by omega) (by omega) (by omega) h29 h28
+  (by rw [show x0_at + (x1_pos-x0_at) = x1_pos by omega,← h32,← h35]; omega)
+specialize result minimal
+have compact : x0_varint = true := by grind
+have fits : x2_pos ≤ x0_end ∧ x0_end ≤ Makoto.Seq.len x0_data := by grind
+subst h75
+subst h73
+dsimp only
+rw [joined] at h56 ⊢
+refine ⟨by omega,by omega,fun _ => ⟨by omega,result.2⟩,fun bad => False.elim (bad compact)⟩
+
+-- @goal payload::get_prefix#s51.overflow.1 sha256:6faf166da5d31fa5fc33869555d0174c9d74dd6884d5c1932460d6778a6fa4bb
+intros
+first | omega | grind
+
+-- @goal payload::get_prefix#s54.postcondition.1 sha256:94ff851cd6fa5d6b66b0c387e0a3fbb37e41860c31b02f50ba7577e3c083b8ac
+intro data start stop compact _ _ _ _ _ _ _ _ _ _
+intro pos shift seen _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ bounds offset _ digits _ _ _ ret
+intros
+have isCompact : compact = true := by grind
+subst compact
+subst ret
+rintro ⟨_, width, _, fits, ⟨limit, _⟩, encoded⟩
+let v := MakotoPkg.m_payload.sf_low_groups data start width
+have canonical : MakotoPkg.m_payload.sf_prefix data start (start + width) true v := encoded
+have chain := canonical.2.1 rfl
+have hv := canonical.1.2
+have residual : ∀ (n : Nat) (a v seen : Int),
+    MakotoPkg.m_payload.sf_digits data a n 128 128 seen →
+    MakotoPkg.m_payload.sf_var_bytes data a v → 0 ≤ v →
+    (n : Int) < MakotoPkg.m_payload.sf_groups v ∧
+    (∃ w : Int, 0 ≤ w ∧ (n = 0 → w = v) ∧ (0 < n → 0 < w) ∧
+      (∀ k : Int, v < 128 ^ n * k → w < k) ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a + n) w) := by
+  intro n
+  induction n with
+  | zero =>
+    intro a v seen _ chain hv
+    have positive : ∀ x : Int, 0 ≤ x → 1 ≤ MakotoPkg.m_payload.sf_groups x := by
+      intro x
+      induction x using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+        rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)] <;> split <;> omega
+    have := positive v hv
+    refine ⟨by omega, v, hv, by simp, by omega, ?_, ?_⟩
+    · intro k lt
+      simpa using lt
+    · simpa using chain
+  | succ n ih =>
+    intro a v seen ds chain hv
+    rw [MakotoPkg.m_payload.sf_digits] at ds
+    split at ds <;> try contradiction
+    rw [dif_neg (by omega)] at ds
+    split at ds <;> try contradiction
+    rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+    split at chain <;> try contradiction
+    split at chain <;> try contradiction
+    split at chain
+    · omega
+    · split at chain <;> try contradiction
+      obtain ⟨more, w, hw, unchanged, nonzero, bound, tail⟩ :=
+        ih (a + 1) (v / 128) (seen / 128) (by simpa using ds) chain (by omega)
+      rw [MakotoPkg.m_payload.sf_groups, dif_pos hv, dif_neg (by omega)]
+      refine ⟨by omega, w, hw, by omega, ?_, ?_, ?_⟩
+      · by_cases h : n = 0
+        · have := unchanged h
+          omega
+        · exact fun _ => nonzero (by omega)
+      · intro k lt
+        rw [Int.pow_succ, Int.mul_comm _ 128, Int.mul_assoc] at lt
+        exact bound k (by omega)
+      · rw [show a + (n.succ : Int) = a + 1 + n by omega]
+        exact tail
+obtain ⟨more, w, hw, _, positive, bound, tail⟩ :=
+  residual (pos - start).toNat start v seen
+    (by simpa [Int.toNat_of_nonneg (show 0 ≤ pos - start by omega)] using digits)
+    chain.2 hv
+have size := chain.1
+grind

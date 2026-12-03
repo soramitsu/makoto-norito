@@ -1,0 +1,11 @@
+-- @goal payload::groups#d.spec_wf.1 sha256:bbd97ca97466d441a767e5e7c4e73aac6d008f0537eb88a26b439941b91ac56d
+intros
+omega
+
+-- @goal payload::groups#d.spec_wf.2 sha256:a179a80c39475068deed93700fe24a5bccc506c8bbc635f537805127d3606b47
+intros
+omega
+
+-- @goal payload::groups#d.termination.1 sha256:d0c3a19f836211cae37d1cbfdde86279fb0fce2f9d1974b793d1029612fdf082
+intros
+omega

@@ -1,0 +1,31 @@
+-- @goal encoder::write_bool#d.spec_wf.1 sha256:3b83fb27b8a032d82084e3446d68a023c459ade07df1810ab6d929ff2eeee132
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::write_bool#s2.postcondition.1 sha256:431854e786017afb22d2af3ecbfb78fa41f00abc932d3d62669c5f4bb614fd69
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::write_bool#s2.postcondition.2 sha256:88d651624a659ab1a84356f00ca59f7c9da48dbf72a9146a152dbbb00d172c11
+intros
+subst_vars
+simp_all
+
+-- @goal encoder::write_bool#s2.postcondition.3 sha256:2ee44ca107eff8864d90a9988a1b88d3c32ff1382a1dbc5b8cc17a34660e66b2
+intros
+subst_vars
+simp_all [MakotoPkg.m_encoder.sf_write_state]
+
+-- @goal encoder::write_bool#s7.postcondition.1 sha256:a2c6931554b4a2559b9dbfb785aeef6f50c6892983a041726447af212c77e48d
+intros x0_w x0_out x0_value t0_0 t1_0 cr4
+cases cr4 <;> intros <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal encoder::write_bool#s7.postcondition.2 sha256:022c2956a9c7b8647e172bd44d9583f5249439e9e5f193ea36bbe9fcba865964
+intros x0_w x0_out x0_value t0_0 t1_0 cr4
+cases cr4 <;> intros <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal encoder::write_bool#s7.postcondition.3 sha256:9f563c71e552894c7102d338e88474e9ab3da42732ceffc7a901a3cfdf9fa8ab
+intros x0_w x0_out x0_value t0_0 t1_0 cr4
+cases cr4 <;> intros <;> subst_vars <;> grind [MakotoPkg.m_encoder.sf_write_state, MakotoPkg.m_payload.sf_wrote]

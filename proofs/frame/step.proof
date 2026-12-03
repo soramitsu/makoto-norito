@@ -1,0 +1,11 @@
+-- @goal frame::step#d.spec_wf.1 sha256:720617b77be659a4b6e691956ad39fcd26b14aef6c5ed0bb943a16d0de86371d
+intros
+omega
+
+-- @goal frame::step#d.refinement.1 sha256:bc7ced98cc1a5b8255c6576ecf8bb13dba547e140fda808b20c149e323852e83
+intros
+have bound : ∀ x : Int, 0 ≤ MakotoPkg.m_frame.sf_nibble x ∧ MakotoPkg.m_frame.sf_nibble x ≤ 18446744073709551615 := by
+  intro x
+  unfold MakotoPkg.m_frame.sf_nibble
+  exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩
+grind

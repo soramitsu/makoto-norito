@@ -1,0 +1,247 @@
+-- @goal collections::next_entry#s9.postcondition.1 sha256:8f7636938ed4818bc97e19e937a0104f2bce2fc9979469980b5959581a549d71
+intros
+subst_vars
+grind
+
+-- @goal collections::next_entry#s17.postcondition.1 sha256:868251d0fc789a28bc7c92eede90083f7671a8a703bf9a25671e3e1bbc76c28c
+have child : ∀ (data : List Int) (it : MakotoPkg.m_collections.T_Entries)
+    (start n : Int), 0 ≤ MakotoPkg.m_collections.sf_child_end data it start n →
+    0 ≤ start ∧
+    MakotoPkg.m_payload.sf_has_prefix data start it.f_end
+      (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed)) 18446744073709551615 true ∧
+    MakotoPkg.m_payload.sf_prefix data start
+      (start + n) (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed))
+      (MakotoPkg.m_collections.sf_child_end data it start n - (start + n)) := by
+  intro data it start n h
+  unfold MakotoPkg.m_collections.sf_child_end at h ⊢
+  split at h
+  · omega
+  · rename_i valid
+    rw [if_neg valid]
+    unfold MakotoPkg.m_payload.sf_candidate at valid ⊢
+    split at valid
+    · rename_i accepted
+      rw [if_pos accepted]
+      rcases accepted with ⟨⟨⟨hs, hn⟩, hend, bound⟩, ok⟩
+      refine ⟨hs, ⟨⟨hs, by omega, bound⟩, n, by omega, hend, ok⟩, ?_⟩
+      rw [Int.add_comm (start + n), Int.add_sub_cancel]
+      exact ok.2
+    · omega
+intro data it _ _ _ _ _ _ _ _ _ _ word _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro a _ b _ c _ read tag noneFound ret
+intros
+subst ret
+refine ⟨rfl, Or.inr ?_⟩
+rintro ⟨n, _, m, _, accepted⟩
+have first := (child data it _ m accepted.1).1
+have existsPrefix := (child data it it.f_pos n first).2.1
+rw [tag] at noneFound
+cases word
+· simp only [a, b, c] at read
+  exact read existsPrefix
+· contradiction
+
+-- @goal collections::next_entry#s29.postcondition.1 sha256:badaacf12b776891e98c3f49a46c64aab6bba91993a51c8f8e873e26db32be17
+have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+    MakotoPkg.m_payload.sf_prefix data start a compact v →
+    MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+  intro data start a b v w compact hp hq
+  unfold MakotoPkg.m_payload.sf_prefix at hp hq
+  by_cases c : compact = true
+  · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+        (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+        (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+          MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+      intro i x h
+      rw [MakotoPkg.m_payload.sf_var_bytes] at h
+      split at h <;> try contradiction
+      split at h <;> try contradiction
+      split at h
+      · exact Or.inl ⟨by omega, h⟩
+      · split at h
+        · exact Or.inr ⟨by omega, by assumption, h⟩
+        · contradiction
+    have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+        MakotoPkg.m_payload.sf_var_bytes data i x →
+        MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+      intro k
+      induction k with
+      | zero => intros; omega
+      | succ k ih =>
+        intro i x y hx hk px py
+        rcases digit i x px with xs | ⟨xb, xe, xp⟩
+        · have := digit i y py
+          omega
+        rcases digit i y py with ys | ⟨yb, ye, yp⟩
+        · omega
+        have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+        omega
+    have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+      (hp.2.1 c).2 (hq.2.1 c).2
+    exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+  · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+have child : ∀ (data : List Int) (it : MakotoPkg.m_collections.T_Entries)
+    (start n : Int), 0 ≤ MakotoPkg.m_collections.sf_child_end data it start n →
+    0 ≤ start ∧
+    MakotoPkg.m_payload.sf_has_prefix data start it.f_end
+      (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed)) 18446744073709551615 true ∧
+    MakotoPkg.m_payload.sf_prefix data start
+      (start + n) (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed))
+      (MakotoPkg.m_collections.sf_child_end data it start n - (start + n)) := by
+  intro data it start n h
+  unfold MakotoPkg.m_collections.sf_child_end at h ⊢
+  split at h
+  · omega
+  · rename_i valid
+    rw [if_neg valid]
+    unfold MakotoPkg.m_payload.sf_candidate at valid ⊢
+    split at valid
+    · rename_i accepted
+      rw [if_pos accepted]
+      rcases accepted with ⟨⟨⟨hs, hn⟩, hend, bound⟩, ok⟩
+      refine ⟨hs, ⟨⟨hs, by omega, bound⟩, n, by omega, hend, ok⟩, ?_⟩
+      rw [Int.add_comm (start + n), Int.add_sub_cancel]
+      exact ok.2
+    · omega
+intro data it _ _ _ _ _ _ _ _ _ _ _ _
+intro field _ key _ _ _ _ _ value _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ a
+intro _ b _ c _ firstRead tag found someKey _ keyField _ keyEq _
+intro d _ e _ f _ secondRead tag2 _ someValue _ stop _ final
+intro arg neg bad ret
+intros
+subst ret
+refine ⟨rfl, Or.inr ?_⟩
+rintro ⟨n, _, m, _, accepted⟩
+have isKey := someKey found
+subst tag
+subst isKey
+simp only [a, b, c] at firstRead
+subst tag2
+subst someValue
+simp only [d, e, f] at secondRead
+have first := (child data it _ m accepted.1).1
+have hp := (child data it it.f_pos n first).2.2
+have eq := uniquePrefix _ _ _ _ _ _ _ hp firstRead.2
+have pos : MakotoPkg.m_collections.sf_child_end data it it.f_pos n = key.f_end := by
+  rw [keyEq, keyField found]
+  omega
+rw [pos] at accepted
+have hq := (child data it key.f_end m accepted.1).2.2
+have eq2 := uniquePrefix _ _ _ _ _ _ _ hq secondRead.2
+have pos2 : MakotoPkg.m_collections.sf_child_end data it key.f_end m = value.f_end := by omega
+rw [pos2, ← stop] at accepted
+rw [neg, arg, final.mpr accepted] at bad
+contradiction
+
+-- @goal collections::next_entry#s33.overflow.1 sha256:f4c505ad53afd001c0fb7205f73ac2a7885aa5dd343f165358fb391925d80787
+intros
+subst_vars
+grind
+
+-- @goal collections::next_entry#s38.postcondition.1 sha256:44e3f97d282e115d4abda74448c584def8dd1ef4a664360f3afba79795bed784
+intro data it _ _ _ _ _ _ _ _ _ _ _ _
+intro field _ key _ _ _ word choice value _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ a _ b _ c _
+intro firstRead tag found someKey _ keyField _ keyEq _ d _ e _ f
+intro _ secondRead tag2 _ foundValue _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ pair _ yes _ no _
+intro _ same retSome retNone
+intros
+have isKey := someKey found
+subst tag
+subst isKey
+simp only [a, b, c] at firstRead
+subst choice
+cases word with
+| none =>
+  have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+      MakotoPkg.m_payload.sf_prefix data start a compact v →
+      MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+    intro data start a b v w compact hp hq
+    unfold MakotoPkg.m_payload.sf_prefix at hp hq
+    by_cases c : compact = true
+    · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+          (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+          (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+            MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+        intro i x h
+        rw [MakotoPkg.m_payload.sf_var_bytes] at h
+        split at h <;> try contradiction
+        split at h <;> try contradiction
+        split at h
+        · exact Or.inl ⟨by omega, h⟩
+        · split at h
+          · exact Or.inr ⟨by omega, by assumption, h⟩
+          · contradiction
+      have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+          MakotoPkg.m_payload.sf_var_bytes data i x →
+          MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+        intro k
+        induction k with
+        | zero => intros; omega
+        | succ k ih =>
+          intro i x y hx hk px py
+          rcases digit i x px with xs | ⟨xb, xe, xp⟩
+          · have := digit i y py
+            omega
+          rcases digit i y py with ys | ⟨yb, ye, yp⟩
+          · omega
+          have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+          omega
+      have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+        (hp.2.1 c).2 (hq.2.1 c).2
+      exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+    · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+  have child : ∀ (data : List Int) (it : MakotoPkg.m_collections.T_Entries)
+      (start n : Int), 0 ≤ MakotoPkg.m_collections.sf_child_end data it start n →
+      0 ≤ start ∧
+      MakotoPkg.m_payload.sf_has_prefix data start it.f_end
+        (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed)) 18446744073709551615 true ∧
+      MakotoPkg.m_payload.sf_prefix data start
+        (start + n) (Makoto.toBool (it.f_layout ≠ MakotoPkg.m_payload.T_Layout.v_Fixed))
+        (MakotoPkg.m_collections.sf_child_end data it start n - (start + n)) := by
+    intro data it start n h
+    unfold MakotoPkg.m_collections.sf_child_end at h ⊢
+    split at h
+    · omega
+    · rename_i valid
+      rw [if_neg valid]
+      unfold MakotoPkg.m_payload.sf_candidate at valid ⊢
+      split at valid
+      · rename_i accepted
+        rw [if_pos accepted]
+        rcases accepted with ⟨⟨⟨hs, hn⟩, hend, bound⟩, ok⟩
+        refine ⟨hs, ⟨⟨hs, by omega, bound⟩, n, by omega, hend, ok⟩, ?_⟩
+        rw [Int.add_comm (start + n), Int.add_sub_cancel]
+        exact ok.2
+      · omega
+  have ret := retNone rfl
+  subst ret
+  have empty := no rfl
+  subst empty
+  refine ⟨same rfl, Or.inr ?_⟩
+  rintro ⟨n, _, m, _, accepted⟩
+  rw [same rfl] at accepted
+  have first := (child data it _ m accepted.1).1
+  have hp := (child data it it.f_pos n first).2.2
+  have eq := uniquePrefix _ _ _ _ _ _ _ hp firstRead.2
+  have pos : MakotoPkg.m_collections.sf_child_end data it it.f_pos n = key.f_end := by
+    rw [keyEq, keyField found]
+    omega
+  rw [pos] at accepted
+  simp only [d, e, f] at secondRead
+  exact secondRead (child data it key.f_end m accepted.1).2.1
+| some span =>
+  have ret := retSome rfl
+  subst ret
+  have full := yes rfl
+  subst full
+  have entry := pair rfl
+  subst entry
+  have eq := Option.some.inj (foundValue rfl)
+  subst span
+  simp only [d, e, f] at secondRead
+  grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child]

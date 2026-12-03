@@ -1,0 +1,164 @@
+-- @goal literal::literal_spelling_and_invalid_text#s17.assert.1 sha256:83fc8fc6d69294db1d87f9a47e23e4753b37c82fdf77256c7fd5fb2fbb664fb0
+intro x0_tag x0_good x0_lower x0_signed x0_empty x0_invalid x0_k cr7 t0_0 x0_ok cr9 t1_0 x0_a cr11 t2_0 x0_b cr13 t3_0 x0_c cr15 t4_0 x0_d h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39
+let tick := fun s : Int =>
+  let shifted := (s * 2) % 65536
+  if Makoto.band 16 false s 32768 ≠ 0 then Makoto.bxor 16 false shifted 4129 else shifted
+let run := fun (seed : Int) (n : Nat) => Nat.rec (motive := fun _ => Int) seed (fun _ s => tick s) n
+have bits : ∀ seed : Int, 0 ≤ seed ∧ seed ≤ 65535 → ∀ n : Nat,
+    MakotoPkg.m_literal.sf_bits seed n = run seed n := by
+  intro seed valid n
+  induction n with
+  | zero =>
+    rw [MakotoPkg.m_literal.sf_bits, dif_pos ⟨valid, by omega⟩, dif_pos (by decide)]
+    rfl
+  | succ n ih =>
+    rw [MakotoPkg.m_literal.sf_bits, dif_pos ⟨valid, by omega⟩, dif_neg (by omega)]
+    dsimp only
+    rw [show (↑(n+1 : Nat) : Int) - 1 = n by omega, ih]
+    rfl
+let step := fun s b : Int => run (Makoto.bxor 16 false s (b * 256)) 8
+have checksum : ∀ xs : List Int,
+    (∀ i : Int, 0 ≤ i → i < Makoto.Seq.len xs → 0 ≤ Makoto.Seq.get xs i ∧ Makoto.Seq.get xs i ≤ 255) →
+    MakotoPkg.m_literal.sf_crc xs = xs.foldl step 65535 := by
+  intro xs
+  rw [← List.reverse_reverse xs]
+  generalize xs.reverse = rev
+  induction rev with
+  | nil =>
+    intro valid
+    rw [MakotoPkg.m_literal.sf_crc, dif_pos valid, dif_pos (by decide)]
+    rfl
+  | cons b rev ih =>
+    rw [List.reverse_cons]
+    intro valid
+    let ys := rev.reverse
+    have len := Makoto.Seq.len_push ys b
+    have nonneg := Makoto.Seq.len_nonneg ys
+    have prior : Makoto.Seq.subrange (Makoto.Seq.push ys b) 0 (Makoto.Seq.len ys) = ys := by
+      simp [Makoto.Seq.subrange, Makoto.Seq.push, Makoto.Seq.len]
+    have bounded : ∀ i : Int, 0 ≤ i → i < Makoto.Seq.len ys → 0 ≤ Makoto.Seq.get ys i ∧ Makoto.Seq.get ys i ≤ 255 := by
+      intro i lo hi
+      rw [← Makoto.Seq.get_push_prefix ys b hi]
+      exact valid i lo (by change i < Makoto.Seq.len (Makoto.Seq.push ys b); omega)
+    rw [List.foldl_append, MakotoPkg.m_literal.sf_crc, dif_pos valid]
+    rw [dif_neg (by change Makoto.Seq.len (Makoto.Seq.push ys b) ≠ 0; omega)]
+    dsimp only
+    rw [show Makoto.Seq.len (rev.reverse ++ [b]) - 1 = Makoto.Seq.len ys by rw [show rev.reverse ++ [b] = Makoto.Seq.push ys b from rfl, len]; omega]
+    rw [show rev.reverse ++ [b] = Makoto.Seq.push ys b from rfl, prior, Makoto.Seq.get_push_last, ih bounded]
+    exact bits _ ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩ 8
+have crc : MakotoPkg.m_literal.sf_crc [120,58,54] = 510 := by
+  rw [checksum _ (by ukehi_finite)]
+  decide +kernel
+have valid : MakotoPkg.m_simdutf8.sf_accepts [120, 58, 54, 35, 48, 49, 70, 69] 0 3 := by
+  refine ⟨by decide, ?_⟩
+  iterate 3
+    rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide⟩, dif_neg (by decide)]
+    dsimp only
+    rw [dif_pos (by decide)]
+  rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide⟩, dif_pos (by decide)]
+  trivial
+have matched : MakotoPkg.m_literal.sf_matches_literal [120] [(120 : Int), 58, 54, 35, 48, 49, 70, 69] := by
+  unfold MakotoPkg.m_literal.sf_matches_literal
+  refine ⟨⟨⟨⟨⟨by decide, by decide⟩, by decide⟩, rfl⟩, valid⟩, ?_⟩
+  rw [show Makoto.Seq.subrange [(120 : Int), 58, 54, 35, 48, 49, 70, 69] 0 (Makoto.Seq.len [(120 : Int), 58, 54, 35, 48, 49, 70, 69] - 5) = [120,58,54] from rfl, crc]
+  ukehi_finite
+rw [h18,h17]
+rw [h1,h3] at h16
+cases cr7 with
+| none => exact False.elim (h16 matched)
+| some s =>
+  obtain ⟨⟨⟨_, start⟩, _⟩, stop⟩ := h16
+  change s.f_start = 2 at start
+  change s.f_end + 5 = 8 at stop
+  cases s
+  simp only at start stop
+  congr <;> omega
+
+-- @goal literal::literal_spelling_and_invalid_text#s18.assert.1 sha256:83cec971b4e3478b435282a4b2e8fffc5b89972412ee743124cc63e5e03aadca
+intro x0_tag x0_good x0_lower x0_signed x0_empty x0_invalid x0_k cr7 t0_0 x0_ok cr9 t1_0 x0_a cr11 t2_0 x0_b cr13 t3_0 x0_c cr15 t4_0 x0_d h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40
+let tick := fun s : Int =>
+  let shifted := (s * 2) % 65536
+  if Makoto.band 16 false s 32768 ≠ 0 then Makoto.bxor 16 false shifted 4129 else shifted
+let run := fun (seed : Int) (n : Nat) => Nat.rec (motive := fun _ => Int) seed (fun _ s => tick s) n
+have bits : ∀ seed : Int, 0 ≤ seed ∧ seed ≤ 65535 → ∀ n : Nat,
+    MakotoPkg.m_literal.sf_bits seed n = run seed n := by
+  intro seed valid n
+  induction n with
+  | zero =>
+    rw [MakotoPkg.m_literal.sf_bits, dif_pos ⟨valid, by omega⟩, dif_pos (by decide)]
+    rfl
+  | succ n ih =>
+    rw [MakotoPkg.m_literal.sf_bits, dif_pos ⟨valid, by omega⟩, dif_neg (by omega)]
+    dsimp only
+    rw [show (↑(n+1 : Nat) : Int) - 1 = n by omega, ih]
+    rfl
+let step := fun s b : Int => run (Makoto.bxor 16 false s (b * 256)) 8
+have checksum : ∀ xs : List Int,
+    (∀ i : Int, 0 ≤ i → i < Makoto.Seq.len xs → 0 ≤ Makoto.Seq.get xs i ∧ Makoto.Seq.get xs i ≤ 255) →
+    MakotoPkg.m_literal.sf_crc xs = xs.foldl step 65535 := by
+  intro xs
+  rw [← List.reverse_reverse xs]
+  generalize xs.reverse = rev
+  induction rev with
+  | nil =>
+    intro valid
+    rw [MakotoPkg.m_literal.sf_crc, dif_pos valid, dif_pos (by decide)]
+    rfl
+  | cons b rev ih =>
+    rw [List.reverse_cons]
+    intro valid
+    let ys := rev.reverse
+    have len := Makoto.Seq.len_push ys b
+    have nonneg := Makoto.Seq.len_nonneg ys
+    have prior : Makoto.Seq.subrange (Makoto.Seq.push ys b) 0 (Makoto.Seq.len ys) = ys := by
+      simp [Makoto.Seq.subrange, Makoto.Seq.push, Makoto.Seq.len]
+    have bounded : ∀ i : Int, 0 ≤ i → i < Makoto.Seq.len ys → 0 ≤ Makoto.Seq.get ys i ∧ Makoto.Seq.get ys i ≤ 255 := by
+      intro i lo hi
+      rw [← Makoto.Seq.get_push_prefix ys b hi]
+      exact valid i lo (by change i < Makoto.Seq.len (Makoto.Seq.push ys b); omega)
+    rw [List.foldl_append, MakotoPkg.m_literal.sf_crc, dif_pos valid]
+    rw [dif_neg (by change Makoto.Seq.len (Makoto.Seq.push ys b) ≠ 0; omega)]
+    dsimp only
+    rw [show Makoto.Seq.len (rev.reverse ++ [b]) - 1 = Makoto.Seq.len ys by rw [show rev.reverse ++ [b] = Makoto.Seq.push ys b from rfl, len]; omega]
+    rw [show rev.reverse ++ [b] = Makoto.Seq.push ys b from rfl, prior, Makoto.Seq.get_push_last, ih bounded]
+    exact bits _ ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩ 8
+have crc : MakotoPkg.m_literal.sf_crc [120,58,54] = 510 := by
+  rw [checksum _ (by ukehi_finite)]
+  decide +kernel
+have invalid : ¬ MakotoPkg.m_simdutf8.sf_accepts [107, 58, 255, 35, 53, 51, 65, 56] 0 3 := by
+  intro accepted
+  have walk := accepted.2
+  iterate 2
+    rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide⟩, dif_neg (by decide)] at walk
+    dsimp only at walk
+    rw [dif_pos (by decide)] at walk
+  rw [MakotoPkg.m_simdutf8.sf_walk, dif_pos ⟨by ukehi_finite, by decide⟩, dif_neg (by decide)] at walk
+  dsimp only at walk
+  rw [dif_neg (by decide), dif_neg (by decide), dif_pos (by rw [dif_neg (by decide)]; decide)] at walk
+  exact walk
+rw [h23,h22,h28,h27,h33,h32,h38,h37]
+rw [h1,h5] at h21
+rw [h1,h7] at h26
+rw [h1,h9] at h31
+rw [h13,h11] at h36
+refine ⟨⟨⟨?_,?_⟩,?_⟩,?_⟩
+· cases cr9 with
+  | none => rfl
+  | some s =>
+    have wrong := h21.1.1.1.2 2 (by decide)
+    change (102 : Int) = MakotoPkg.m_literal.sf_hex_digit (MakotoPkg.m_literal.sf_crc [120,58,54]) 2 at wrong
+    rw [crc] at wrong
+    exact False.elim ((by decide : (102 : Int) ≠ MakotoPkg.m_literal.sf_hex_digit 510 2) wrong)
+· cases cr11 with
+  | none => rfl
+  | some s =>
+    have wrong := h26.1.1.1.2 0 (by decide)
+    change (43 : Int) = MakotoPkg.m_literal.sf_hex_digit (MakotoPkg.m_literal.sf_crc [120,58,54]) 0 at wrong
+    rw [crc] at wrong
+    exact False.elim ((by decide : (43 : Int) ≠ MakotoPkg.m_literal.sf_hex_digit 510 0) wrong)
+· cases cr13 with
+  | none => rfl
+  | some s => exact False.elim ((by decide : ¬ (1 : Int) + 1 < 7 - 5) h31.1.1.1.1.1.1.1.1)
+· cases cr15 with
+  | none => rfl
+  | some s => exact False.elim (invalid h36.1.1.1.1.2)

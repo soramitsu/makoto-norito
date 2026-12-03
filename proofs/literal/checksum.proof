@@ -1,0 +1,9 @@
+-- @goal literal::checksum#s1.precondition.1 sha256:a81250153c416784dbb9193dc68af050c8a6a28d1446223a9138ebb94b495cfb
+intros
+first | omega | grind
+
+-- @goal literal::checksum#s2.postcondition.1 sha256:2af9ba283c5fda2ae44c4635804fff6616ee0b14c5465a096731b2ba9e3b70d8
+intro x0_prefix t0_0 cr1 t1_0 h1 h2 h3 h4 h5 h6
+have full : Makoto.Seq.subrange x0_prefix 0 (Makoto.Seq.len x0_prefix) = x0_prefix := by
+  simp [Makoto.Seq.subrange, Makoto.Seq.len]
+grind

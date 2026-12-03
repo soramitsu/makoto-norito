@@ -1,0 +1,26 @@
+-- @goal payload::read_word#d.spec_wf.1 sha256:068b70566683ad43c1477026331fe4dfcae054b51c5943d047a40c6ed7c3ec1d
+intros
+omega
+
+-- @goal payload::read_word#d.spec_wf.2 sha256:0e87d1ecaf1c079e534fca8976be26e29ec479d52d65ff65f0f5f0cacb9d93c9
+intros
+omega
+
+-- @goal payload::read_word#s14.postcondition.1 sha256:beb04f51f5115c434bfd3ef34ac4a8d1a48342dbace2d1043c45b02e79189a4c
+intros
+subst_vars
+grind
+
+-- @goal payload::read_word#s15.precondition.1 sha256:c523df485bc5c1ca83960e82bc1150b5e328d49c5f3a4048b69514c41751dde3
+intros
+grind [MakotoPkg.m_payload.sf_word_width]
+
+-- @goal payload::read_word#s16.overflow.1 sha256:111099dfa35ba8ba40c9b48a8c6a51508bd2c2aecc57a6d56345dc8b0e2efc18
+intros
+subst_vars
+grind
+
+-- @goal payload::read_word#s19.postcondition.1 sha256:abc92e93f18f4eb12b92064141beeafcdadbfe699e74559a1f6f36740f86594e
+intros
+subst_vars
+grind

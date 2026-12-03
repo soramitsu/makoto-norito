@@ -1,0 +1,4 @@
+-- @goal encoder::failed_writer#d.refinement.1 sha256:13aec2978620dbda512d2fc43c45bfb18d48168411a3b481fa888e9f372d58e3
+intros
+subst_vars
+simp_all

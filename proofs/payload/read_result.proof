@@ -1,0 +1,14 @@
+-- @goal payload::read_result#d.spec_wf.1 sha256:b786e16e3cf0601bc9eb2452daf337c84fd11c3cdf9b7ac6972b7cfac04ab9d2
+intros
+subst_vars
+omega
+
+-- @goal payload::read_result#d.spec_wf.2 sha256:3f1ed64e90d799475fb268b415a3c1adb3166e2a429506836a08eb94ee9df9d1
+intros
+subst_vars
+omega
+
+-- @goal payload::read_result#s1.postcondition.1 sha256:41d626238168b4778008fe97a3e5169ca0b8b371cae13eda147fc870bc8eff4e
+intros
+subst_vars
+split at * <;> simp_all [Makoto.toBool] <;> omega

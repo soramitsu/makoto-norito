@@ -1,0 +1,51 @@
+-- @goal literal::crc#d.spec_wf.1 sha256:8ede3a6811cc1adeb9dda5359765fda2ff149fa4ae4eb0c1ca070494b5613d53
+intro x0_data h1 h2
+have size := Makoto.Seq.len_nonneg x0_data
+omega
+
+-- @goal literal::crc#d.spec_wf.2 sha256:4a4a17b62e47bbbcc9612bba747686a59e12748f2b98d18ae8107c7eaa113b23
+intro x0_data h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_data
+omega
+
+-- @goal literal::crc#d.spec_wf.3 sha256:cd41519b55c08418b9294fa6a4a7a84ae197a3dc51f6b2c3ace2cb49b811ded2
+intro x0_data h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_data
+have last := h1 (Makoto.Seq.len x0_data - 1) (by omega) (by omega)
+omega
+
+-- @goal literal::crc#d.spec_wf.4 sha256:5039d446de1c766868ba9c424206b5cee31b68ac18548e5f89f858a855f55700
+intros
+first | omega | grind
+
+-- @goal literal::crc#d.spec_wf.5 sha256:45d2bb0a17114ed1a9a38a09cc73ac172cbbb5c9fdd785be8fb9110c11f84c87
+intro x0_data h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_data
+have last := h1 (Makoto.Seq.len x0_data - 1) (by omega) (by omega)
+omega
+
+-- @goal literal::crc#d.spec_wf.6 sha256:8b44b61a5961a0b690eeac0571154197cafc50abba9d8740b5c9b325dd7afecc
+intros
+first | omega | grind
+
+-- @goal literal::crc#d.termination.1 sha256:7146f57aa36d9418f318da93066de04a4364fb390fb37fc7d5a0c679c6ab2cdf
+intro x0_data h1 h2
+have size := Makoto.Seq.len_nonneg x0_data
+rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+omega
+
+-- @goal literal::crc#d.refinement.1 sha256:41cee880843e4d1fec36b9e970a1b214588bcb4652c356acf02fbdf1759bd1f9
+intros
+have range : ∀ x : Int, 0 ≤ MakotoPkg.m_literal.sf_bits x 8 ∧ MakotoPkg.m_literal.sf_bits x 8 ≤ 65535 := by
+  intro x
+  rw [MakotoPkg.m_literal.sf_bits]
+  split
+  · rw [dif_neg (by decide)]
+    dsimp only
+    split
+    · exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩
+    · omega
+  · omega
+split
+· omega
+· apply range

@@ -1,0 +1,259 @@
+-- @goal payload::backpatch_nested_derived_fields#s4.assert.1 sha256:054a1dc54451222267f64b89fdd55135d2f27e26513886f1a56c6fa4e650ffc5
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+cases cr2 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool]
+
+-- @goal payload::backpatch_nested_derived_fields#s9.assert.1 sha256:163acdff4964f4553aa973e1d738aa54010bb52158bdbf038a40ac62a0babd4b
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start x0_raw t2_0 cr7 cw7_0 x2_out t3_0 x0_inner h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
+clear h8
+have size : Makoto.Seq.len cw7_0 = 132 := by grind
+rw [h23,h22]
+cases cr7 with
+| none =>
+  dsimp only at h20
+  rw [h16,h15.1] at h20
+  simp [Makoto.toBool,MakotoPkg.m_payload.sf_field_size,MakotoPkg.m_payload.sf_groups.eq_1] at h20
+  omega
+| some next =>
+  have encoded := h20.2.1.2
+  rw [h16,h15.1] at encoded
+  have done := (encoded.2.1 (by simp [Makoto.toBool])).1
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at done
+  rw [show next = 129 by omega]
+
+-- @goal payload::backpatch_nested_derived_fields#s13.assert.1 sha256:673fc196829b44febbf36527e2db3bf6fb819d1ed3d39fd6d7a2de9b3d2b2de5
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start x0_raw t2_0 cr7 cw7_0 x2_out t3_0 x0_inner t4_0 cr11 cw11_0 x3_out t5_0 x0_outer h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34
+clear h8 h20
+have size : Makoto.Seq.len cw11_0 = 132 ∧ Makoto.Seq.len x2_out = 132 := by grind
+rw [h33,h32]
+cases cr11 with
+| none =>
+  dsimp only at h30
+  rw [h26] at h30
+  simp [Makoto.toBool,MakotoPkg.m_payload.sf_field_size,MakotoPkg.m_payload.sf_groups.eq_1] at h30
+  omega
+| some next =>
+  have encoded := h30.2.1.2
+  have count : Makoto.Seq.len (Makoto.Seq.subrange x2_out 1 129) = 128 :=
+    Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)
+  rw [h26] at encoded
+  simp [Makoto.toBool,count] at encoded
+  have done := (encoded.2.1 rfl).1
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at done
+  rw [show next = 130 by omega]
+
+-- @goal payload::backpatch_nested_derived_fields#s14.spec_wf.1 sha256:ad2a0a1484ed872165bc368f5ff4fded8b448779de262ce86cc794a038260f48
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h1 _ _ _ _ h6 _ _
+intro h9 _ _ _ _ _ _ _ _ _ h19 _ h21 _
+intro _ _ _ _ _ _ h29 _ h31
+intros
+rw [h31, h29, h21, h19, h9, h6, h1]
+decide +kernel
+
+-- @goal payload::backpatch_nested_derived_fields#s14.spec_wf.2 sha256:57f7afbe35dc1ee67462491d67335654aeaab45fff3e66011240ba085d3e5b60
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h1 _ _ _ _ h6 _ _
+intro h9 _ _ _ _ _ _ _ _ _ h19 _ h21 _
+intro _ _ _ _ _ _ h29 _ h31
+intros
+rw [h31, h29, h21, h19, h9, h6, h1]
+decide +kernel
+
+-- @goal payload::backpatch_nested_derived_fields#s14.spec_wf.3 sha256:bb992b316ea051d01f723dd9fa9be0cdff271bb8fa98c2f248c49ee3b21efa8a
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h1 _ _ _ _ h6 _ _
+intro h9 _ _ _ _ _ _ _ _ _ h19 _ h21 _
+intro _ _ _ _ _ _ h29 _ h31
+intros
+rw [h31, h29, h21, h19, h9, h6, h1]
+decide +kernel
+
+-- @goal payload::backpatch_nested_derived_fields#s14.spec_wf.4 sha256:c7a05696e26cc754ab024962d591a0e321aaf1f35f0ccd78a54b255c4560d7a4
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ h1 _ _ _ _ h6 _ _
+intro h9 _ _ _ _ _ _ _ _ _ h19 _ h21 _
+intro _ _ _ _ _ _ h29 _ h31
+intros
+rw [h31, h29, h21, h19, h9, h6, h1]
+decide +kernel
+
+-- @goal payload::backpatch_nested_derived_fields#s14.assert.1 sha256:9e55346e59e3ab2814d8051624a993d8ffd4209b1e8f7ccbbc621a2813792fc4
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start x0_raw t2_0 cr7 cw7_0 x2_out t3_0 x0_inner t4_0 cr11 cw11_0 x3_out t5_0 x0_outer h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+clear h8
+have digit : ∀ (data : List Int) (a v : Int),
+    MakotoPkg.m_payload.sf_var_bytes data a v →
+    (0 ≤ v ∧ v < 128 ∧ Makoto.Seq.get data a = v) ∨
+    (128 ≤ v ∧ Makoto.Seq.get data a = 128 + v % 128 ∧
+      MakotoPkg.m_payload.sf_var_bytes data (a+1) (v/128)) := by
+  intro data a v h
+  rw [MakotoPkg.m_payload.sf_var_bytes] at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h
+  · exact Or.inl ⟨by omega,by omega,h⟩
+  · split at h
+    · exact Or.inr ⟨by omega,by assumption,h⟩
+    · contradiction
+have inner := h22.symm.trans (h23.symm.trans h25)
+have outer := h32.symm.trans (h33.symm.trans h35)
+subst inner
+subst outer
+dsimp only at h20 h30
+have size : Makoto.Seq.len x2_out = 132 := by grind
+have count : Makoto.Seq.len (Makoto.Seq.subrange x2_out 1 129) = 128 :=
+  Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)
+have a := h20.2.1.2
+have b := h30.2.1.2
+have body := h20.2.2
+have moved := h30.2.2
+rw [h16,h15.1,← h21] at a
+rw [h15.1,← h21,h14] at body
+rw [h26,← h31] at b moved
+simp [Makoto.toBool,count] at b moved
+have chain := (b.2.1 rfl).2
+have innerChain := (a.2.1 (by simp [Makoto.toBool])).2
+have d0 := (digit _ _ _ chain).resolve_left (by omega)
+have byte0 : Makoto.Seq.get x3_out 0 = 128 := d0.2.1
+have byte1 : Makoto.Seq.get x3_out 1 = 1 := ((digit _ _ _ d0.2.2).resolve_right (by omega)).2.2
+have first : Makoto.Seq.get x2_out 1 = 127 := ((digit _ _ _ innerChain).resolve_right (by omega)).2.2
+have last : Makoto.Seq.get x2_out 128 = 42 := by
+  have read := congrArg (fun xs => Makoto.Seq.get xs 126) body
+  dsimp only at read
+  rw [Makoto.Seq.get_subrange _ (by omega) (by omega) (by omega)] at read
+  exact read
+have copied : ∀ i : Int, 0 ≤ i → i < 128 → Makoto.Seq.get x3_out (2+i) = Makoto.Seq.get x2_out (1+i) := by
+  intro i lo hi
+  have read := congrArg (fun xs => Makoto.Seq.get xs i) moved
+  dsimp only at read
+  rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_subrange _ (by omega) lo (by omega)] at read
+  exact read
+exact ⟨⟨⟨byte0,byte1⟩,(copied 0 (by decide) (by decide)).trans first⟩,
+  (copied 127 (by decide) (by decide)).trans last⟩
+
+-- @goal payload::backpatch_nested_derived_fields#s21.assert.1 sha256:e3c4d542eaa264227676cd3c555408edeb9834746cc9e1ae6c64292095910600
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start x0_raw t2_0 cr7 cw7_0 x2_out t3_0 x0_inner t4_0 cr11 cw11_0 x3_out t5_0 x0_outer t6_0 cr16 t7_0 x0_a t8_0 cr19 t9_0 x0_b h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48
+clear h8 h20 h30
+have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+    MakotoPkg.m_payload.sf_prefix data start a compact v →
+    MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+  intro data start a b v w compact hp hq
+  unfold MakotoPkg.m_payload.sf_prefix at hp hq
+  by_cases c : compact = true
+  · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+        (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+        (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+          MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+      intro i x h
+      rw [MakotoPkg.m_payload.sf_var_bytes] at h
+      split at h <;> try contradiction
+      split at h <;> try contradiction
+      split at h
+      · exact Or.inl ⟨by omega, h⟩
+      · split at h
+        · exact Or.inr ⟨by omega, by assumption, h⟩
+        · contradiction
+    have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+        MakotoPkg.m_payload.sf_var_bytes data i x →
+        MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+      intro k
+      induction k with
+      | zero => intros; omega
+      | succ k ih =>
+        intro i x y hx hk px py
+        rcases digit i x px with xs | ⟨xb, xe, xp⟩
+        · have := digit i y py
+          omega
+        rcases digit i y py with ys | ⟨yb, ye, yp⟩
+        · omega
+        have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+        omega
+    have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+      (hp.2.1 c).2 (hq.2.1 c).2
+    exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+  · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+have size : Makoto.Seq.len x3_out = 132 := by grind
+have wf := h28.2.2
+rw [← h31] at wf
+have byte0 := h36.1.1.1
+have byte1 := h36.1.1.2
+have byte2 := h36.1.2
+rw [h41,h40,h47,h46]
+constructor
+· have encoded : MakotoPkg.m_payload.sf_prefix x3_out 0 2 true 128 := by
+    refine ⟨by omega,fun _ => ⟨?_,?_⟩,fun bad => False.elim (bad rfl)⟩
+    · simp [MakotoPkg.m_payload.sf_groups.eq_1]
+    · rw [MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨wf,by omega⟩,dif_pos (by dsimp; omega),dif_neg (by omega),dif_pos (by exact byte0),
+          MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨wf,by omega⟩,dif_pos (by dsimp; omega),dif_pos (by omega)]
+      exact byte1
+  have low : MakotoPkg.m_payload.sf_low_groups x3_out 0 2 = 128 := by
+    iterate 2 rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_neg (by omega)]
+    rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_pos (by omega)]
+    simp [byte0,byte1]
+  have found : MakotoPkg.m_payload.sf_has_prefix x3_out 0 130 true 18446744073709551615 true := by
+    refine ⟨by omega,2,by decide,by decide,?_⟩
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp only [if_true,low]
+    exact ⟨⟨by decide,by decide⟩,encoded⟩
+  cases cr16 with
+  | none =>
+    dsimp only at h39
+    rw [h37] at h39
+    simp [Makoto.toBool] at h39
+    exact False.elim (h39 found)
+  | some span =>
+    dsimp only at h39
+    rw [h37] at h39
+    have actual := h39.2
+    simp [Makoto.toBool] at actual
+    have eq := uniquePrefix _ _ _ _ _ _ _ actual encoded
+    cases span
+    congr 2 <;> grind
+· have encoded : MakotoPkg.m_payload.sf_prefix x3_out 2 3 true 127 := by
+    refine ⟨by omega,fun _ => ⟨?_,?_⟩,fun bad => False.elim (bad rfl)⟩
+    · simp [MakotoPkg.m_payload.sf_groups.eq_1]
+    · rw [MakotoPkg.m_payload.sf_var_bytes,dif_pos ⟨wf,by omega⟩,dif_pos (by dsimp; omega),dif_pos (by omega)]
+      exact byte2
+  have low : MakotoPkg.m_payload.sf_low_groups x3_out 2 1 = 127 := by
+    iterate 1 rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_neg (by omega)]
+    rw [MakotoPkg.m_payload.sf_low_groups,dif_pos ⟨wf,by omega⟩,dif_pos (by omega)]
+    simp [byte2]
+  have found : MakotoPkg.m_payload.sf_has_prefix x3_out 2 130 true 18446744073709551615 true := by
+    refine ⟨by omega,1,by decide,by decide,?_⟩
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp only [if_true,low]
+    exact ⟨⟨by decide,by decide⟩,encoded⟩
+  cases cr19 with
+  | none =>
+    dsimp only at h45
+    rw [h43] at h45
+    simp [Makoto.toBool] at h45
+    exact False.elim (h45 found)
+  | some span =>
+    dsimp only at h45
+    rw [h43] at h45
+    have actual := h45.2
+    simp [Makoto.toBool] at actual
+    have eq := uniquePrefix _ _ _ _ _ _ _ actual encoded
+    cases span
+    congr 2 <;> grind
+
+
+-- @goal payload::backpatch_nested_derived_fields#s26.assert.1 sha256:037391cf83b162a5b92e983c98d90675ea01851f05a78b2bfaab93bd77bf51f5
+intro x0_out t0_0 cr2 cw2_0 x1_out t1_0 x0_start x0_raw t2_0 cr7 cw7_0 x2_out t3_0 x0_inner t4_0 cr11 cw11_0 x3_out t5_0 x0_outer t6_0 cr16 t7_0 x0_a t8_0 cr19 t9_0 x0_b x0_before t10_0 cr24 cw24_0 x4_out t11_0 x0_short h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60
+clear h8 h20 h30 h39 h45
+have size : Makoto.Seq.len cw24_0 = 132 ∧ Makoto.Seq.len x3_out = 132 := by grind
+rw [h59,h58,h57,h50]
+cases cr24 with
+| none => exact ⟨rfl,h56.1⟩
+| some next =>
+  have encoded := h56.2.1.2
+  have count : Makoto.Seq.len (Makoto.Seq.subrange x3_out 1 132) = 131 :=
+    Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)
+  rw [h52] at encoded
+  simp [Makoto.toBool,count] at encoded
+  have done := (encoded.2.1 rfl).1
+  have bound := encoded.1
+  have room := h56.1.1.1
+  simp [MakotoPkg.m_payload.sf_groups.eq_1] at done
+  omega

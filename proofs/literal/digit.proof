@@ -1,0 +1,48 @@
+-- @goal literal::digit#d.spec_wf.1 sha256:1264f8eaa518df399da36c724e87e746f6a4dcc6f6eb2b54a535a2cf2454b6f1
+intros
+first | omega | grind
+
+-- @goal literal::digit#s0.overflow.1 sha256:dfdad25035fab23bffd686cf80944e6f7d320321c593a57af891e232e2f693c2
+intros
+first | omega | grind
+
+-- @goal literal::digit#s1.overflow.1 sha256:6870006e27a6c0f1a1e22aeba98581c49c10936420be41bc5cd746771f6697c9
+intros
+first | omega | grind
+
+-- @goal literal::digit#s2.overflow.1 sha256:3005f9f143de0e27c554857ccf15b5b2f96897a584c660c509bb13f76106fcbb
+intros
+first | omega | grind
+
+-- @goal literal::digit#s3.shift.1 sha256:e439d5b1ef8528366570028942ddae39c2571ebf91ac68ee646c10d23e889827
+intros
+first | omega | grind
+
+-- @goal literal::digit#s5.overflow.1 sha256:de55e4d7da3243405b229c4b41dddd017aff590f8fa01aef894f434b2a81288a
+intros
+have mask : ∀ x : Int, Makoto.band 16 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 16 4 x (by decide)
+simp only [mask] at *
+grind
+
+-- @goal literal::digit#s8.overflow.1 sha256:8ca6cab2dfbf5ba5eaf53ba23deace21c69a65d66fb9be507bb809d093eadb46
+intros
+have mask : ∀ x : Int, Makoto.band 16 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 16 4 x (by decide)
+simp only [mask] at *
+grind
+
+-- @goal literal::digit#s9.overflow.1 sha256:5720c07b1d4cf1e4b1993fbe2a481dd25739d529ea1eba67224e2563eb5fcfcd
+intros
+have mask : ∀ x : Int, Makoto.band 16 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 16 4 x (by decide)
+simp only [mask] at *
+grind
+
+-- @goal literal::digit#s10.postcondition.1 sha256:763b88333f198e7a73f27f104dcd679cbda0a9a3b68dead14dcd80461c4aca9f
+intros
+have mask : ∀ x : Int, Makoto.band 16 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 16 4 x (by decide)
+unfold MakotoPkg.m_literal.sf_hex_digit
+simp only [mask] at *
+grind

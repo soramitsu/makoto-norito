@@ -1,0 +1,131 @@
+-- @goal payload::varint_width#d.spec_wf.1 sha256:6c88755fab604cb5381462f2ce2408171965027cf6d7520ec91418b24c0cc76e
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_entry.1 sha256:a4a1be5a1ca07e60b8857c0973afb2d2ae0f837ab81fa4534b89154e8a015628
+intros
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.1 sha256:b14d3e6142d7563e6483e99d9c367d4221e271bb2c09340dc18110014b97b282
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_entry.2 sha256:af506c0b80b90bdf539f6ff7c0c216a0379cbf7b98c1e8d6921a296831ac5e79
+have bounds : ∀ k : Nat, ∀ v : Int, 0 ≤ v → v < 128 ^ (k + 1) →
+    1 ≤ MakotoPkg.m_payload.sf_groups v ∧ MakotoPkg.m_payload.sf_groups v ≤ k + 1 := by
+  intro k
+  induction k with
+  | zero =>
+    intro v lo hi
+    rw [MakotoPkg.m_payload.sf_groups, dif_pos lo]
+    split <;> omega
+  | succ k ih =>
+    intro v lo hi
+    rw [MakotoPkg.m_payload.sf_groups, dif_pos lo]
+    split
+    · omega
+    · rw [Int.pow_succ] at hi
+      have := ih (v / 128) (by omega) (by omega)
+      omega
+intros _ v
+intros
+have := bounds 9 v (by omega) (by omega)
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.2 sha256:7e882d1cda982cb7806f7e75a48d612f362f232edc956e20635573d9021c35df
+intros
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.3 sha256:d6544a05e8ee50c34ae972d6cf2839b2aeb5ce51317ef4296669c88291c8df87
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_entry.3 sha256:37043588f6c02891d391ff270e21dd5c405c96333aee7a945a3177c800282b6b
+intros
+subst_vars
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.4 sha256:9914a4057180024ae81045869065f134c943e662f79e6cbf545b3bffd4b79693
+intros
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.5 sha256:62883f0ae30ba3bff69dffea51dce7e054ae0e71e88642e3907bb6d471718e1e
+intros
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.6 sha256:06ca85db22d6c87947b88b1bf23fa56360b8148b92e521a1fbc8db8bcfea07f7
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_preserved.1 sha256:0fc5b775fa35af7b624a700077283b9d2dca00e41e966d18be27a51283e418f7
+intros _ _ _ rest
+intros
+have guard : 128 ≤ rest := by grind
+have next : MakotoPkg.m_payload.sf_groups rest = 1 + MakotoPkg.m_payload.sf_groups (rest / 128) := by
+  rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)]
+  split <;> omega
+have positive : ∀ v : Int, 0 ≤ v → 1 ≤ MakotoPkg.m_payload.sf_groups v := by
+  intro v
+  induction v using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+    rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)] <;> split <;> grind
+have := positive (rest / 128) (by omega)
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.7 sha256:b0408e851a1a1047b010896c20bc8d7ae45a8cfba58e95d02897bf0ea591d930
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_preserved.2 sha256:d1ed32fdda72c1271e1afd8135766d5ca0d11cecfbc7ca5876217b3dbf0ae8c1
+intros _ _ _ rest
+intros
+have guard : 128 ≤ rest := by grind
+have next : MakotoPkg.m_payload.sf_groups rest = 1 + MakotoPkg.m_payload.sf_groups (rest / 128) := by
+  rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)]
+  split <;> omega
+have positive : ∀ v : Int, 0 ≤ v → 1 ≤ MakotoPkg.m_payload.sf_groups v := by
+  intro v
+  induction v using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+    rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)] <;> split <;> grind
+have := positive (rest / 128) (by omega)
+subst_vars
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.8 sha256:996acb740942a3d2176d723a9974d2eec9c5c8cf8435edbb5f2f25868ad20885
+intros
+omega
+
+-- @goal payload::varint_width#s2.spec_wf.9 sha256:81332c2d89601a4787cca0578157517c57e88101018a06bfed200e3b529f7f4a
+intros
+omega
+
+-- @goal payload::varint_width#s2.invariant_preserved.3 sha256:b7d6a1d0b6c33d815aa1e7a988868521b28897e14c3c7fce55455f358c570316
+intros _ _ _ rest
+intros
+have guard : 128 ≤ rest := by grind
+have next : MakotoPkg.m_payload.sf_groups rest = 1 + MakotoPkg.m_payload.sf_groups (rest / 128) := by
+  rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)]
+  split <;> omega
+subst_vars
+omega
+
+-- @goal payload::varint_width#s2.termination.1 sha256:33d6553a3d616d739a61c9054ea6486132096dcc7a6898d0938084ef66357dda
+intros
+subst_vars
+simp_all <;> omega
+
+-- @goal payload::varint_width#s4.shift.1 sha256:74e17205659b0414ef63dc420e68f10ab2ebb01b0f59bf288189032b291ef226
+intros
+omega
+
+-- @goal payload::varint_width#s7.overflow.1 sha256:03233d7d6254df722c03a3965a875f4c097577773780bc15c375aa61116e3d10
+intros
+omega
+
+-- @goal payload::varint_width#s9.postcondition.1 sha256:9d66ce11b3c79c2d0e299b5382ecec7464c1fec1b237514143929a47c4929fa7
+intros _ _ _ rest
+intros
+have guard : rest < 128 := by grind
+have last : MakotoPkg.m_payload.sf_groups rest = 1 := by
+  rw [MakotoPkg.m_payload.sf_groups, dif_pos (by omega)]
+  split <;> omega
+omega

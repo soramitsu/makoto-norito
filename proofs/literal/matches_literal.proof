@@ -1,0 +1,29 @@
+-- @goal literal::matches_literal#d.spec_wf.1 sha256:3b9e26b024a5d4031d5f8294c0f9cb3e8125d23a62a7ea4080bea547f60286c9
+intro x0_tag x0_candidate h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_tag
+omega
+
+-- @goal literal::matches_literal#d.spec_wf.2 sha256:dafdec4711e81e6859b7f745b739276371a09c9d8f0d030b6f47b698ae2f5656
+intro x0_tag x0_candidate h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_tag
+omega
+
+-- @goal literal::matches_literal#d.spec_wf.3 sha256:1c239ec45720d1250861fe43fd1c39569fe9ef90f2de269db0cf6d0edabf3ab1
+intro x0_tag x0_candidate h1 h2 h3
+have size := Makoto.Seq.len_nonneg x0_tag
+omega
+
+-- @goal literal::matches_literal#d.spec_wf.4 sha256:4add614ec78dd72e386b73fa6bb87bba6e175c06e766ba7def281cfa7deca12f
+intro x0_tag x0_candidate b1_i h1 h2 h3 h4
+have size := Makoto.Seq.len_nonneg x0_tag
+omega
+
+-- @goal literal::matches_literal#d.spec_wf.5 sha256:a92831335c0a45bdec5829aefc5d588c95bdf73fed3b0ef9c2c3c615c7096828
+intro x0_tag x0_candidate b1_i h1 h2 h3 h4
+have size := Makoto.Seq.len_nonneg x0_tag
+omega
+
+-- @goal literal::matches_literal#d.spec_wf.6 sha256:19e823ed9f5ce6c6769d3ab3ec82ce180af330317f60714415b9cdccec6aa468
+intro x0_tag x0_candidate b1_i h1 h2 h3 h4 h5
+have size := Makoto.Seq.len_nonneg x0_tag
+omega

@@ -1,0 +1,71 @@
+-- @goal payload::read_string#d.spec_wf.1 sha256:7f6a95e91f117ad41012260da8194cd1a4bae6398a0f90818a30c40f5f994bf2
+intros
+omega
+
+-- @goal payload::read_string#s10.postcondition.1 sha256:4a6bf0a461b457f5d22fba487a418fa3408dee2e865794c3fd029ac56e6ac63f
+intro x0_data x0_at x0_end x0_layout cr0 t0_0 x0_span t2_0 t3_0 cr4 t4_0 t5_0 t5_1 t5_2 t1_0 t1_1 t1_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34
+subst t0_0
+cases cr0
+· have ret := (h34 rfl).trans (h31 rfl)
+  subst ret
+  by_cases bad : x0_end > Makoto.Seq.len x0_data
+  · exact Or.inl bad
+  right
+  rintro ⟨n,hn,fit,accepted,_⟩
+  exact h5 ⟨by omega,n,hn,fit,accepted⟩
+· have eq := Option.some.inj (h8 rfl)
+  subst x0_span
+  have valid := h20 rfl
+  rw [h10 rfl,h12 rfl,← h21 rfl] at valid
+  have mid := (h33 rfl).trans (h29 rfl)
+  rcases h22 rfl with yes | no
+  · have ret := mid.trans ((h27 rfl yes).trans (h23 rfl yes))
+    subst ret
+    exact ⟨⟨h5.1,valid.mp yes⟩,h5.2⟩
+  · have ret := mid.trans ((h28 rfl no).trans (h25 rfl no))
+    subst ret
+    right
+    have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+        MakotoPkg.m_payload.sf_prefix data start a compact v →
+        MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+      intro data start a b v w compact hp hq
+      unfold MakotoPkg.m_payload.sf_prefix at hp hq
+      by_cases c : compact = true
+      · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+            (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+            (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+              MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+          intro i x h
+          rw [MakotoPkg.m_payload.sf_var_bytes] at h
+          split at h <;> try contradiction
+          split at h <;> try contradiction
+          split at h
+          · exact Or.inl ⟨by omega, h⟩
+          · split at h
+            · exact Or.inr ⟨by omega, by assumption, h⟩
+            · contradiction
+        have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+            MakotoPkg.m_payload.sf_var_bytes data i x →
+            MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+          intro k
+          induction k with
+          | zero => intros; omega
+          | succ k ih =>
+            intro i x y hx hk px py
+            rcases digit i x px with xs | ⟨xb, xe, xp⟩
+            · have := digit i y py
+              omega
+            rcases digit i y py with ys | ⟨yb, ye, yp⟩
+            · omega
+            have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+            omega
+        have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+          (hp.2.1 c).2 (hq.2.1 c).2
+        exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+      · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+    rintro ⟨n,_,_,⟨_,encoded⟩,text⟩
+    obtain ⟨sameStart,sameSize⟩ := uniquePrefix _ _ _ _ _ _ _ h5.2 encoded
+    rw [← sameStart,← sameSize,Int.add_comm,Int.sub_add_cancel] at text
+    have yes := valid.mpr text
+    rw [no] at yes
+    contradiction

@@ -1,0 +1,14 @@
+-- @goal payload::length_size#d.spec_wf.1 sha256:47f919cb40413bde52ce4c6ef86f936c5faccac1036fa4e05b4cbb39a0cdd7bd
+intros
+subst_vars
+omega
+
+-- @goal payload::length_size#s3.postcondition.1 sha256:cee2cfa01d54627df1db4b80dc12220da7476b3bbba577f151f8e633cee4d52d
+intros
+subst_vars
+omega
+
+-- @goal payload::length_size#s3.postcondition.2 sha256:0afc876c1cab82073cbdbf3ec0488531e9a66f66796798b1743dc7e4f57b2d32
+intros
+subst_vars
+simp_all <;> omega

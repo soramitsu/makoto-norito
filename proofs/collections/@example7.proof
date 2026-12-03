@@ -1,0 +1,7 @@
+-- @goal collections::@example7#d.example.1 sha256:b658c545157ed680bea3dd236027cbd9c3958721051f9a90b4fd757a5d4a3f72
+intros
+ukehi_compute
+
+-- @goal collections::@example7#d.example.2 sha256:b3b0bfb1f4ea8930903114b89f2419da58383dc817f00a480a385f43df86e523
+intros
+simp_all [MakotoPkg.m_collections.sf_empty] <;> omega

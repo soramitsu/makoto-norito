@@ -1,0 +1,179 @@
+-- @goal literal::prefix_crc#d.spec_wf.1 sha256:584886d3056adc70cd07fd604aa39fc1c268f172b6f6d6bf45293e9d9478c7ee
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.invariant_entry.1 sha256:e68271fbecfc4c2b0bf7980bbe372a84ad25bb420319d4523f9b824b33b457ac
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.spec_wf.1 sha256:07c23fae1e3de6a54552473c38538d7dde95edf2f2b9d75640f97ad783dbab2e
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.invariant_entry.2 sha256:34645e51014d33067aacc3c8288194e338e7deccf9568e12fa88199255f4d6e0
+intros
+subst_vars
+simp [Makoto.Seq.subrange]
+rw [MakotoPkg.m_literal.sf_crc]
+simp [Makoto.Seq.len]
+intros
+omega
+
+-- @goal literal::prefix_crc#s2.spec_wf.2 sha256:766b7e8126c852c7d9e43a1380d44061e3ce6b6c4de6d28f46820c85fa6973a9
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.invariant_preserved.1 sha256:ff26b8f48ec553e98990e249c455db2b16da8bed611fb05de60495306a5cfb26
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.spec_wf.3 sha256:1a2bda8ff124b7e7b1134c507cc806c2a517947db9b9f952865475f4030d10f1
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s2.invariant_preserved.2 sha256:35863c43a60c9710258d57b5d3a717a06c265f00cc72963e767846f672b1cfb9
+intro x0_prefix x0_end x0_crc x0_i x1_crc x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 x2_crc x0_bit x3_crc x1_bit t7_0 t14_0 t15_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43
+have last : x1_bit = 8 := by grind
+have size := Makoto.Seq.len_subrange x0_prefix (a := 0) (b := x2_i) (by omega) (by omega) (by omega)
+have bounds : ∀ i : Int, 0 ≤ i → i < Makoto.Seq.len (Makoto.Seq.subrange x0_prefix 0 x2_i) →
+    0 ≤ Makoto.Seq.get (Makoto.Seq.subrange x0_prefix 0 x2_i) i ∧ Makoto.Seq.get (Makoto.Seq.subrange x0_prefix 0 x2_i) i ≤ 255 := by
+  intro i lo hi
+  rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add]
+  exact h1.2.2 i lo (by omega)
+have shorter : Makoto.Seq.subrange (Makoto.Seq.subrange x0_prefix 0 x2_i) 0 x1_i = Makoto.Seq.subrange x0_prefix 0 x1_i := by
+  simp [Makoto.Seq.subrange, List.take_take, Nat.min_eq_left (show x1_i.toNat ≤ x2_i.toNat by omega)]
+rw [MakotoPkg.m_literal.sf_crc, dif_pos bounds, dif_neg (by omega)]
+dsimp only
+rw [show Makoto.Seq.len (Makoto.Seq.subrange x0_prefix 0 x2_i) - 1 = x1_i by omega, shorter,
+    Makoto.Seq.get_subrange _ (by omega) (by omega) (by omega), Int.zero_add, h34, last]
+
+-- @goal literal::prefix_crc#s2.termination.1 sha256:b670c40df104568f54e354237d40d53fce71aaf65a3850f8da8dcc3363b7351d
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s5.bounds.1 sha256:3a5baa56f484a3ac0cf8ce65d666559b5eca6ac048f40f02bec4c9b3d58cab0a
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s7.overflow.1 sha256:6ce64f1d511e8172b60bc4b11eae13f68c36d24b422a7579195487f26e817385
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s8.shift.1 sha256:5a257d5d34f36536089ddd7016baac69b6cbdb67077170b59130f2e907449269
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s8.overflow.1 sha256:7664e0a52528d7edf41fce7872edc82e5f163af4af4665759d29e96c30fe6ac6
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.invariant_entry.1 sha256:21944bb5f239211bf4a337fb41c9fa4fa3eec2899927ea419c468d87708099be
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.1 sha256:049f67d39b4f1f2b9a83e5682ee71cd4415794933679ea4a02a48cc138c14ac5
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.2 sha256:4a99b5ff2d2460de1208d8b983e99c2069efb43ef6f523f0b1ef22742f3c0b8c
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.3 sha256:7e1632f58dbb38b57a4be15994dab2fc88b3918a239fd4a66570c76922069b19
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.4 sha256:591b41d5bde949e0ae81f9f10db918fd225692f01cdde322115f42ec05bf5f41
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.5 sha256:5ae6e299537209b51aabdf7a25ba8d133d27f53b261c1735a2e8db600555f3ef
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.6 sha256:e80ffa60f137b3cdc76e3f9e392e6c6f400191cade6738ccfd7067edeee2f78d
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.invariant_entry.2 sha256:7b656e527f28d55cc8260beaad56c962f6ae3d989bc917569cd335c3f8b126d8
+intros
+subst_vars
+rw [MakotoPkg.m_literal.sf_bits]
+split <;> grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.7 sha256:45014eb8075a9e71c34040cf09635d0f1423adfe368d2b28083a03e7c3e4ebbd
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.8 sha256:7f34f565dcffaa027c50dee72dff9f153a32be94a5802207bb2c423786861bab
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.9 sha256:47dcfa94a2b91699f8f57815dc54773e0cccfff564dc890653022cb6f4bbb561
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.10 sha256:28ddf23992c11e93deac96f3bec2fde95076560da553875c82d52a37b5277585
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.11 sha256:8c063decf08ec5aa4304362901c7f3f10f8b8a3d7eac04fd5a4aedef1aba16ff
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.12 sha256:de924757fc463ead08f6b48228738264f052526b7d45c75952ced929d6666eeb
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.invariant_preserved.1 sha256:dc7ac1b27ed8a3824274fc9a3fe1d26179b38a327f719eb613b797a8194d5ef3
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.13 sha256:ed593938049010a8e4fba08978c2e01c06d2c6b5deff8585bf5ab48a3425e530
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.14 sha256:115816fad36d22dac305f7dd667b8e1e90cbad29ec2a8b91dfb3ce0185109c61
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.15 sha256:71137965ed0bef263fd66a18f0b12fd9f61f2e6670671ddec6e58ac152413571
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.16 sha256:b1f134843b166610646bf43913c7ad48d859acae5349662cc52426bc1606dc93
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.17 sha256:238aa4a2cce74d6989acad45fba8c870cab86b27f1df8339545aed68c2597c08
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.spec_wf.18 sha256:b3facc8cc3702aca78c3f57518d02bd6bb1716d0613040045c8d6d2ade2cbf5c
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s12.invariant_preserved.2 sha256:d02786cfb477222ffeb70c697670095615f1f4331e7111593884ab0a140c03a1
+intros
+rw [MakotoPkg.m_literal.sf_bits]
+split <;> grind
+
+-- @goal literal::prefix_crc#s12.termination.1 sha256:c6f522ba6108bf213e540f36a4e35aefbd36ff9789d5f4f5b71ca65fedfcf8a3
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s16.shift.1 sha256:c2e94470c086cac13212e0056014df1104975752ef6663e70ec7bf1016bea3be
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s23.overflow.1 sha256:adcee89813a5910093fa138e8029c1a2fac5f00e365a2eb9ba6737d7e7835a19
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s26.overflow.1 sha256:09cc55dcc62ee9d263030981d5750a11d7bbb4cdaed3280a52d3054827ff2eae
+intros
+first | omega | grind
+
+-- @goal literal::prefix_crc#s28.postcondition.1 sha256:85800710d11b2b646db00ade576ad5636e3bf7107edc50e64c8a2a8f116e91b1
+intros
+first | omega | grind

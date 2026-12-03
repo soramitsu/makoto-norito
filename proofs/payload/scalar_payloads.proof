@@ -1,0 +1,166 @@
+-- @goal payload::scalar_payloads#s3.assert.1 sha256:ee218b3d5d95dd921d5835c23642012da3085deea80dd496c5e336974b2be0ea
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+cases cr1 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool, MakotoPkg.m_payload.sf_word_width]
+
+-- @goal payload::scalar_payloads#s4.spec_wf.1 sha256:44fddb5c2e16c3b2587f62b3f5634f14af0046db18d9fbc92360f4e557a589dd
+intro _ _ _ _ _ _ h1 _ _ _ h5 _ h7
+intros
+rw [h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s4.spec_wf.2 sha256:3c920bc934d5d93977151f216ff916824bf1c89ddb77623413b8d0df845e40cc
+intro _ _ _ _ _ _ h1 _ _ _ h5 _ h7
+intros
+rw [h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s4.spec_wf.3 sha256:3f011831eb475bfd3c6ff6d2d8f66e7794c7ea4b3079cb558c3cac8734e35dd2
+intro _ _ _ _ _ _ h1 _ _ _ h5 _ h7
+intros
+rw [h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s4.spec_wf.4 sha256:770eb72c6e3e14702e6fc9b0efe9f7bf7b512b142ed2d4685ebb2bb5f2ce1885
+intro _ _ _ _ _ _ h1 _ _ _ h5 _ h7
+intros
+rw [h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s4.assert.1 sha256:f599bce72772a8425ad019568faa6242a949bb68a103e332335360a0853a2192
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+have ok := h8.symm.trans (h9.symm.trans h11)
+subst ok
+dsimp only at h6
+have read := h6.1.2
+have kept := h6.1.1.1.1.2
+rw [h7,kept 0 (by omega) (by omega),kept 3 (by omega) (by omega),h1]
+refine ⟨⟨⟨rfl,?_⟩,?_⟩,rfl⟩
+all_goals
+  iterate 2 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h4.2.2,by omega⟩,dif_neg (by omega)] at read
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h4.2.2,by omega⟩,dif_pos (by omega)] at read
+  simp at read
+  have b1 := h4.2.2 1 (by omega) (by omega)
+  have b2 := h4.2.2 2 (by omega) (by omega)
+  omega
+
+-- @goal payload::scalar_payloads#s7.assert.1 sha256:145ab49dd15bfc3ecb1ac9028455d2d64f1f0e1b4bd1309dbeb890a11a4dccc0
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17
+have ok := h8.symm.trans (h9.symm.trans h11)
+subst ok
+dsimp only at h6
+have length : 18 ≤ Makoto.Seq.len x1_wire := by grind
+rw [h16,h15]
+cases cr5 with
+| none =>
+  dsimp only at h14
+  rw [h7] at length h14
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h14
+  rw [h7] at h14
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::scalar_payloads#s12.assert.1 sha256:aa195795b97d18d3d8225f35846e52edd9fa248dc094aafe358091630715477f
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word cr8 cw8_0 x2_wire t2_0 x0_wide cr10 t3_0 x0_decoded h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
+clear h6 h14 h28
+cases cr8 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool]
+
+-- @goal payload::scalar_payloads#s13.assert.1 sha256:79027ee14fafd16088582245b215427a578e9d8853e348c477a937edb2ef87e3
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word cr8 cw8_0 x2_wire t2_0 x0_wide cr10 t3_0 x0_decoded h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32
+have ok := h24.symm.trans (h25.symm.trans h32)
+subst ok
+dsimp only at h22
+have length : 18 ≤ Makoto.Seq.len x2_wire := by grind
+rw [h30,h29]
+cases cr10 with
+| none =>
+  dsimp only at h28
+  rw [h23] at length h28
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h28
+  rw [h23] at h28
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::scalar_payloads#s14.spec_wf.1 sha256:e0bec36d0db67a5c319bdf94a82acd3bc1fff4b8ada2aa4f68e17565b4eb7aee
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h21 _ h23
+intros
+rw [h23, h21, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s14.spec_wf.2 sha256:6bc9412f22c5955b78bbcf356dfbae5dd807e7dc838b71b5605733db5d77f462
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h21 _ h23
+intros
+rw [h23, h21, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s14.spec_wf.3 sha256:0a4207165e99566cfbd57e2e4c4c4e601db7c993ee3b44f56a294ec38c775093
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h21 _ h23
+intros
+rw [h23, h21, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s14.spec_wf.4 sha256:275cbd084121abf6088ac18692c9fea088c740d9c7d8a376feafe774715d2f1b
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ h1 _ _ _ h5 _ h7 _ _ _ _
+intro _ _ _ _ _ _ _ _ _ h21 _ h23
+intros
+rw [h23, h21, h7, h5, h1]
+decide +kernel
+
+-- @goal payload::scalar_payloads#s14.assert.1 sha256:57d3419930c21bc2b4644803e1448f286cfb785b89ab9b912a8629c78ce8592a
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word cr8 cw8_0 x2_wire t2_0 x0_wide cr10 t3_0 x0_decoded h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33
+have ok := h24.symm.trans (h25.symm.trans h32)
+subst ok
+dsimp only at h22
+have low := h22.1.2
+have high := h22.2
+have size := h22.1.1.1.1
+rw [h23]
+iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h20.2.2,by omega⟩,dif_neg (by omega)] at low
+rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h20.2.2,by omega⟩,dif_pos (by omega)] at low
+simp at low
+have b1 := h20.2.2 1 (by omega) (by omega)
+have b2 := h20.2.2 2 (by omega) (by omega)
+have b3 := h20.2.2 3 (by omega) (by omega)
+have b4 := h20.2.2 4 (by omega) (by omega)
+have b5 := h20.2.2 5 (by omega) (by omega)
+have b6 := h20.2.2 6 (by omega) (by omega)
+have b7 := h20.2.2 7 (by omega) (by omega)
+have b8 := h20.2.2 8 (by omega) (by omega)
+iterate 8 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h20.2.2,by omega⟩,dif_neg (by omega)] at high
+rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨h20.2.2,by omega⟩,dif_pos (by omega)] at high
+simp at high
+have b9 := h20.2.2 9 (by omega) (by omega)
+have b10 := h20.2.2 10 (by omega) (by omega)
+have b11 := h20.2.2 11 (by omega) (by omega)
+have b12 := h20.2.2 12 (by omega) (by omega)
+have b13 := h20.2.2 13 (by omega) (by omega)
+have b14 := h20.2.2 14 (by omega) (by omega)
+have b15 := h20.2.2 15 (by omega) (by omega)
+have b16 := h20.2.2 16 (by omega) (by omega)
+omega
+
+-- @goal payload::scalar_payloads#s24.assert.1 sha256:08a12155ac0562d232f7b675880a49cd9173f1179fa2a3f6eb471fdd879ce16e
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word cr8 cw8_0 x2_wire t2_0 x0_wide cr10 t3_0 x0_decoded x0_before cr16 cw16_0 x3_wire t4_0 x0_overflow cr18 cw18_0 x4_wire t5_0 x0_short cr20 t6_0 x0_bad_width cr22 t7_0 x0_truncated h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62
+clear h6 h14 h22 h28 h54 h59
+have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+cases cr16 <;> cases cr18 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool, MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::scalar_payloads#s25.assert.1 sha256:2dcaa69970c787aebea8eb6ce0b5d5810ac27d3ae257a70f91d8595c332ff3ae
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_end cr5 t1_0 x0_word cr8 cw8_0 x2_wire t2_0 x0_wide cr10 t3_0 x0_decoded x0_before cr16 cw16_0 x3_wire t4_0 x0_overflow cr18 cw18_0 x4_wire t5_0 x0_short cr20 t6_0 x0_bad_width cr22 t7_0 x0_truncated h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63
+clear h6 h14 h22 h28 h40 h48
+cases cr20 <;> cases cr22 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool, MakotoPkg.m_payload.sf_word_width]

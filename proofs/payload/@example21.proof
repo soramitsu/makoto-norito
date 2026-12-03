@@ -1,0 +1,14 @@
+-- @goal payload::@example21#d.example.1 sha256:e9ee7d9208316b57bd908ed57839a2c9935c3941297cff89ea3e5db4fed8f4e3
+intros
+ukehi_compute
+
+-- @goal payload::@example21#d.example.2 sha256:48a4893e9d57a9bff76ed14b0e857112615551a80b70c9a36c70c4ae307818b2
+have read0 : MakotoPkg.m_payload.sf_le_value [65, 0, 0, 0] 0 4 = 65 := by
+  iterate 4 rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_neg (by decide +kernel)]
+  rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_pos (by decide +kernel)]
+  decide +kernel
+dsimp only
+rw [read0]
+unfold MakotoPkg.m_payload.sf_wrote
+simp only [Makoto.Seq.forall_cells_and]
+decide +kernel

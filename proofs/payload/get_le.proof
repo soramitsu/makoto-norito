@@ -1,0 +1,129 @@
+-- @goal payload::get_le#d.spec_wf.1 sha256:89a3bd9305ad6530aea1ec00478eed5e10bbeef82d8712e337056e65effd750b
+intros
+omega
+
+-- @goal payload::get_le#d.spec_wf.2 sha256:8bb55d6b9b8d8418202102bd907e7a3a22f928f10216fe41558f96d3aa723334
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_entry.1 sha256:a7b8efa6490483cac4c5234cfad52b675ba06dde2ea7753fa7d2fc77f940a6c6
+intros
+omega
+
+-- @goal payload::get_le#s2.spec_wf.1 sha256:4bb9e3d2f8b59170ae851059bcbd3482605e96e90c8c995937952d4b5969a4fe
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_entry.2 sha256:2826b20c6dd35b3825a5616b2779d2e7cbe95bbbae1700933f0af87239b1e001
+intros data a width _ _ wf
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨wf.2.2, by omega⟩]
+simp
+
+-- @goal payload::get_le#s2.spec_wf.2 sha256:0c8708b5748b1c1fe3b170140836bec605a574f86b9f4fb595d8b56c42f590a0
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_entry.3 sha256:d7ac2082295652859acf459229fabc11684720a1db0d1fbf7ca53873e07e1112
+intros
+subst_vars
+rw [MakotoPkg.m_payload.sf_capacity]
+simp
+
+-- @goal payload::get_le#s2.spec_wf.3 sha256:ea046e562e8a36f21f76a0a68212c449caf9be46af0143a185079e8bd054585e
+intros
+omega
+
+-- @goal payload::get_le#s2.spec_wf.4 sha256:c9363da5cd300320aa540fcfa7c45d0021408833be0f8c2b32f438d450c70de0
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_preserved.1 sha256:31822a64b753b5bc8e6c3152c0ac2ca55cf6e08b3fd8597b975b152bf4da1dea
+intros
+omega
+
+-- @goal payload::get_le#s2.spec_wf.5 sha256:8e64b21f06664f96bf45f6952121042c167431a6d0c876aef19f2f4e0abe689a
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_preserved.2 sha256:2d85d3c0298e8bea1dcab32e9d071eb9a2407e9ad469f1d6a6e2064a7444ce2a
+intros data a width _ _ hi i _ _ _ j shifted _ _ _ lo joined result wf
+intros
+have bound : MakotoPkg.m_payload.sf_capacity 256 (width - i) ≤ 72057594037927936 := by
+  have cases : width - i = 0 ∨ width - i = 1 ∨ width - i = 2 ∨ width - i = 3 ∨
+      width - i = 4 ∨ width - i = 5 ∨ width - i = 6 ∨ width - i = 7 := by omega
+  rcases cases with h|h|h|h|h|h|h|h <;> rw [h] <;> simp [MakotoPkg.m_payload.sf_capacity]
+have exactShift : shifted = hi * 256 := by
+  have small : (hi * 256) % 18446744073709551616 = hi * 256 :=
+    Int.emod_eq_of_lt (by omega) (by omega)
+  omega
+have combined : result = hi * 256 + lo := by
+  have merge := Makoto.Word.bor_shifted_fields 64 8 hi lo (by omega) (by omega) (by omega) (by omega) (by omega)
+  change Makoto.bor 64 false (hi * 256) lo = hi * 256 + lo at merge
+  rw [← exactShift] at merge
+  grind
+rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨wf.2.2, by omega⟩]
+split
+· omega
+· rw [show a + j + 1 = a + i by omega, show width - j - 1 = width - i by omega]
+  have eq : lo = Makoto.Seq.get data (a + j) := by grind
+  omega
+
+-- @goal payload::get_le#s2.spec_wf.6 sha256:7aff1987a77395d2dfa2be99397cd30247097efb3c858e04548946b3187b12e9
+intros
+omega
+
+-- @goal payload::get_le#s2.invariant_preserved.3 sha256:720bd9ca7102ddd17ee5bc63cbc1794049c5fcc4c3b521aa4117e6c429969117
+intros data a width _ _ hi i _ _ _ j shifted _ _ _ lo joined result wf
+intros
+have bound : MakotoPkg.m_payload.sf_capacity 256 (width - i) ≤ 72057594037927936 := by
+  have cases : width - i = 0 ∨ width - i = 1 ∨ width - i = 2 ∨ width - i = 3 ∨
+      width - i = 4 ∨ width - i = 5 ∨ width - i = 6 ∨ width - i = 7 := by omega
+  rcases cases with h|h|h|h|h|h|h|h <;> rw [h] <;> simp [MakotoPkg.m_payload.sf_capacity]
+have exactShift : shifted = hi * 256 := by
+  have small : (hi * 256) % 18446744073709551616 = hi * 256 :=
+    Int.emod_eq_of_lt (by omega) (by omega)
+  omega
+have combined : result = hi * 256 + lo := by
+  have merge := Makoto.Word.bor_shifted_fields 64 8 hi lo (by omega) (by omega) (by omega) (by omega) (by omega)
+  change Makoto.bor 64 false (hi * 256) lo = hi * 256 + lo at merge
+  rw [← exactShift] at merge
+  grind
+rw [MakotoPkg.m_payload.sf_capacity, dif_pos (by omega)]
+split
+· omega
+· rw [show width - j - 1 = width - i by omega]
+  omega
+
+-- @goal payload::get_le#s2.termination.1 sha256:9c356b309be1f63eb6ce20a3a5402dc02ae243acace201bfad360009963fb1cb
+intros
+omega
+
+-- @goal payload::get_le#s5.overflow.1 sha256:77c4631603bafb9f8e51a1e932876eab46e2906f3ea9ebc79f8fbcb6e56df46b
+intros
+grind
+
+-- @goal payload::get_le#s7.shift.1 sha256:c55bb98cf5c021838cbfb9c740d6bd831823d28e2759e93ef4f8e9ae3dc1e5e7
+intros
+omega
+
+-- @goal payload::get_le#s8.overflow.1 sha256:328bee36e4ff03b1d925dc854baaac5b9602d8b5ed410c80a2a91a9cfb0743e9
+intros
+omega
+
+-- @goal payload::get_le#s9.bounds.1 sha256:9d08e76dfe19e1734cf87ce6e26766af54bf41fc63b0d286fd4a46218a2fdb50
+intros
+omega
+
+-- @goal payload::get_le#s11.overflow.1 sha256:181c2556beefc441edaa8d192d460881a5d4945fdc86ceab84b53b9af360c789
+intros
+omega
+
+-- @goal payload::get_le#s14.postcondition.1 sha256:dd5f77923b8f15c6f5e8ab383d734653a0cea11d499095dc091f0ea4c5bfb94d
+intros
+grind
+
+-- @goal payload::get_le#s14.postcondition.2 sha256:6f81fbfd389b0a4c9db6f53814788c8b92aaae4540fd631ea61fa4516ff6a2ee
+intros
+grind

@@ -1,0 +1,129 @@
+-- @goal payload::put_tagged#d.spec_wf.1 sha256:60755719671e7eaa9778552791c74eb5c64db5cc85f26ede53ce7d4ddfa4e311
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_tagged#d.spec_wf.2 sha256:7ce297195f1ecbd34c4d6c35fab7e3c33b0d88bb1c5babd8edc298f486baf07e
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_tagged#s4.postcondition.1 sha256:0297d507111e270acda5c0c8184e34734265c4a159fa58b84ec9acef0beb06ca
+intro x0_out x0_at x0_layout x0_tag x0_bytes t0_0 t1_0 t2_0 h1 h2 h3 h4 h5 h6 h7 h8 h9
+have positive : ∀ x : Int, 0 ≤ x → 1 ≤ MakotoPkg.m_payload.sf_groups x := by
+  intro x
+  induction x using MakotoPkg.m_payload.sf_groups.induct <;> intros <;>
+    rw [MakotoPkg.m_payload.sf_groups,dif_pos (by omega)] <;> split <;> omega
+have past : x0_at ≥ Makoto.Seq.len x0_out := by grind
+have := positive _ h3.1
+subst h8
+dsimp only
+refine ⟨rfl,?_⟩
+unfold MakotoPkg.m_payload.sf_field_size
+split <;> omega
+
+-- @goal payload::put_tagged#s5.overflow.1 sha256:867b3ece90c8e60aa275250f459ffd1af2fdeb237ef1d1fb2007e781fe20eac5
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_tagged#s9.bounds.1 sha256:efdc31fa90d040f411c1f0fa65d07335af598287c753831ffd099f1522699afb
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_tagged#s16.postcondition.1 sha256:f96a62b34f918ffe3bf0f82542037db801b63fd0d47322a4c6114adba41889ce
+intro x0_out x0_at x0_layout x0_tag x0_bytes t0_0 t1_0 t3_0 cr6 cw6_0 x1_out t4_0 x0_field x0_next t6_0 t7_0 t7_1 t7_2 x2_out t5_0 t5_1 x3_out t5_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40
+subst t4_0
+subst x0_field
+subst x1_out
+subst t3_0
+cases cr6 with
+| none =>
+  have ret := (h40 rfl).trans (h35 rfl)
+  subst ret
+  dsimp only at h13 ⊢
+  grind
+| some next =>
+  have eq := Option.some.inj (h19 rfl)
+  subst x0_next
+  have ret := (h39 rfl).trans (h33 rfl)
+  subst ret
+  dsimp only at h13 ⊢
+  rw [h37 rfl]
+  have change := h31 rfl
+  rw [h21 rfl] at change
+  have room := h23 rfl
+  rw [h21 rfl] at room
+  have len : Makoto.Seq.len x2_out = Makoto.Seq.len cw6_0 := by rw [change,Makoto.Seq.len_update]
+  have initial := h13.1.1
+  have bounds := h13.2.1.1
+  let x0_start := next - Makoto.Seq.len x0_bytes
+  have same : ∀ i : Int, x0_at+1 ≤ i → Makoto.Seq.get x2_out i = Makoto.Seq.get cw6_0 i := by
+    intro i lo
+    rw [change,Makoto.Seq.get_update_miss _ _ (by omega)]
+  have oldBytes := h11.2.2
+  have newBytes := (h32 rfl).2.2
+  refine ⟨⟨⟨⟨by omega,fun i hi outside => ?_⟩,by omega⟩,?_⟩,?_⟩
+  · rw [change,Makoto.Seq.get_update_miss _ _ (by omega),h13.1.2 i hi (by omega)]
+  · rw [change,Makoto.Seq.get_update_hit _ _ (by omega) room]
+    grind
+  · unfold MakotoPkg.m_payload.sf_bytes_after_prefix
+    refine ⟨⟨by omega,?_⟩,?_⟩
+    · have encoded := h13.2.1.2
+      have fixed : ∀ n : Nat, ∀ i : Int, x0_at + 1 ≤ i → i + n ≤ x0_start →
+          MakotoPkg.m_payload.sf_le_value x2_out i n = MakotoPkg.m_payload.sf_le_value cw6_0 i n := by
+        intro n
+        induction n with
+        | zero =>
+          intro i lo hi
+          rw [MakotoPkg.m_payload.sf_le_value.eq_1 cw6_0, dif_pos ⟨oldBytes, by omega⟩,
+              MakotoPkg.m_payload.sf_le_value.eq_1 x2_out, dif_pos ⟨newBytes, by omega⟩]
+          simp
+        | succ n ih =>
+          intro i lo hi
+          rw [MakotoPkg.m_payload.sf_le_value.eq_1 cw6_0, dif_pos ⟨oldBytes, by omega⟩,
+              MakotoPkg.m_payload.sf_le_value.eq_1 x2_out, dif_pos ⟨newBytes, by omega⟩]
+          simp only [Int.natCast_succ, dif_neg (show (n : Int) + 1 ≠ 0 by omega), same i lo, Int.add_sub_cancel, ih (i+1) (by omega) (by omega)]
+      have compact : ∀ n : Nat, ∀ v : Int, 0 ≤ v → v.toNat ≤ n →
+          0 < MakotoPkg.m_payload.sf_groups v ∧
+          ∀ i : Int, x0_at + 1 ≤ i → i + MakotoPkg.m_payload.sf_groups v ≤ x0_start →
+            MakotoPkg.m_payload.sf_var_bytes cw6_0 i v → MakotoPkg.m_payload.sf_var_bytes x2_out i v := by
+        intro n
+        induction n using Nat.strongRecOn with
+        | ind n ih =>
+          intro v lo hi
+          rw [MakotoPkg.m_payload.sf_groups]
+          by_cases small : v < 128
+          · simp only [dif_pos lo, dif_pos small]
+            refine ⟨by omega, ?_⟩
+            intro i nonneg bound
+            rw [MakotoPkg.m_payload.sf_var_bytes.eq_1 cw6_0, dif_pos ⟨oldBytes, lo⟩,
+                MakotoPkg.m_payload.sf_var_bytes.eq_1 x2_out, dif_pos (And.intro newBytes lo)]
+            dsimp only
+            simp only [dif_pos (show 0 ≤ i by omega), dif_pos (show i < Makoto.Seq.len cw6_0 by omega),
+                       len, same i nonneg, dif_pos small]
+            exact id
+          · have rest := ih (v/128).toNat (by omega) (v/128) (by omega) (by omega)
+            simp only [dif_pos lo, dif_neg small]
+            refine ⟨by omega, ?_⟩
+            intro i nonneg bound
+            have tail := rest.2 (i+1) (by omega) (by omega)
+            rw [MakotoPkg.m_payload.sf_var_bytes.eq_1 cw6_0, dif_pos ⟨oldBytes, lo⟩,
+                MakotoPkg.m_payload.sf_var_bytes.eq_1 x2_out, dif_pos (And.intro newBytes lo)]
+            dsimp only
+            simp only [dif_pos (show 0 ≤ i by omega), dif_pos (show i < Makoto.Seq.len cw6_0 by omega),
+                       len, same i nonneg, dif_neg small]
+            split <;> first | exact id | exact tail
+      unfold MakotoPkg.m_payload.sf_prefix at encoded ⊢
+      refine ⟨by rw [len]; exact encoded.1,?_,?_⟩
+      · intro flag
+        obtain ⟨width,bytes⟩ := encoded.2.1 flag
+        exact ⟨width,(compact _ _ encoded.1.2 (Nat.le_refl _) |>.2) _ (by omega) (by omega) bytes⟩
+      · intro flag
+        obtain ⟨width,bytes⟩ := encoded.2.2 flag
+        exact ⟨width,(fixed 8 _ (by omega) (by omega)).trans bytes⟩
+    · have count := Makoto.Seq.len_subrange x2_out (show 0 ≤ next - Makoto.Seq.len x0_bytes by omega)
+        (show next - Makoto.Seq.len x0_bytes ≤ next by omega) (show next ≤ Makoto.Seq.len x2_out by omega)
+      have old := Makoto.Seq.len_subrange cw6_0 (show 0 ≤ next - Makoto.Seq.len x0_bytes by omega)
+        (show next - Makoto.Seq.len x0_bytes ≤ next by omega) (show next ≤ Makoto.Seq.len cw6_0 by omega)
+      exact Eq.trans (Makoto.Seq.ext (by omega) (by
+        intro i lo hi
+        rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+            Makoto.Seq.get_subrange _ (by omega) lo (by omega),same _ (by omega)])) h13.2.2

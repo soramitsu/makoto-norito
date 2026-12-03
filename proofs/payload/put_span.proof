@@ -1,0 +1,113 @@
+-- @goal payload::put_span#d.spec_wf.1 sha256:31e1f4261d420706e57323426837d6051fb387d01ad70d86749d7f0a8788961d
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s1.overflow.1 sha256:2c8e4b677313bb7cd37b58509edba345eac7ed7f16b6e1b05e1a745a3ce001ca
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s9.overflow.1 sha256:529c993f8eb9baf7905712b02c977705b594e443238000b5f7aad0bb026c6d5f
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s16.postcondition.1 sha256:8e28569137f3b7a1581107bd577d908e941bb7818a661c76c5622343ba2c2861
+intros
+subst_vars
+grind [MakotoPkg.m_payload.sf_field_size, Makoto.toBool]
+
+-- @goal payload::put_span#s17.overflow.1 sha256:3d571f81afa304799c998824aa3fc9de2007fed6e0d993387799d9a55ed1196e
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s21.precondition.1 sha256:25df3120a1dfd2c97b3a634bbe3adc78f71a4eb1f21f7e07dde9a3a11d97342a
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s22.overflow.1 sha256:3d2e3fa08514add774eedf8881f4be8229b4066a3f509a4f479da2161de977f4
+intros
+first | omega | grind [MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_prefix]
+
+-- @goal payload::put_span#s25.postcondition.1 sha256:6d863c9f6694f6a1f1cc885924e50160ca89699b5d2691ff75969baf2f8b8275
+intro x0_out x0_at x0_varint x0_bytes x0_size t0_0 cr2 t1_0 x0_prefix t2_0 cr5 t3_0 t4_0 t5_0 t6_0 t7_0 cr11 t8_0 t9_0 t5_1 t5_2 t11_0 cr18 cw18_0 x1_out t12_0 x0_header x0_start cw21_0 x2_out t14_0 t13_0 t13_1 x3_out t13_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59
+have ok : x0_header.isSome = true := by
+  cases cr18 <;> grind
+have hdr := (h39.symm.trans h40.symm).trans (h43 ok)
+subst hdr
+have initial := h37
+dsimp only at initial
+have saved := h47 ok
+rw [h38] at saved
+have len := h46 ok
+rw [h38] at len
+have limits := initial.1.1.1
+have room := saved.1
+have same : ∀ i : Int, 0 ≤ i → i < x0_start → Makoto.Seq.get cw21_0 i = Makoto.Seq.get cw18_0 i := by
+  intro i lo hi
+  exact saved.2 i ⟨lo, by omega⟩ (Or.inl hi)
+have oldBytes := h35.2.2
+have newBytes := (h45 ok).2.2
+have fixed : ∀ n : Nat, ∀ i : Int, 0 ≤ i → i + n ≤ x0_start →
+    MakotoPkg.m_payload.sf_le_value cw21_0 i n = MakotoPkg.m_payload.sf_le_value cw18_0 i n := by
+  intro n
+  induction n with
+  | zero =>
+    intro i lo hi
+    rw [MakotoPkg.m_payload.sf_le_value.eq_1 cw18_0, dif_pos ⟨oldBytes, by omega⟩,
+        MakotoPkg.m_payload.sf_le_value.eq_1 cw21_0, dif_pos ⟨newBytes, by omega⟩]
+    simp
+  | succ n ih =>
+    intro i lo hi
+    rw [MakotoPkg.m_payload.sf_le_value.eq_1 cw18_0, dif_pos ⟨oldBytes, by omega⟩,
+        MakotoPkg.m_payload.sf_le_value.eq_1 cw21_0, dif_pos ⟨newBytes, by omega⟩]
+    simp only [Int.natCast_succ, dif_neg (show (n : Int) + 1 ≠ 0 by omega), same i lo (by omega), Int.add_sub_cancel, ih (i+1) (by omega) (by omega)]
+have compact : ∀ n : Nat, ∀ v : Int, 0 ≤ v → v.toNat ≤ n →
+    0 < MakotoPkg.m_payload.sf_groups v ∧
+    ∀ i : Int, 0 ≤ i → i + MakotoPkg.m_payload.sf_groups v ≤ x0_start →
+      MakotoPkg.m_payload.sf_var_bytes cw18_0 i v → MakotoPkg.m_payload.sf_var_bytes cw21_0 i v := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro v lo hi
+    rw [MakotoPkg.m_payload.sf_groups]
+    by_cases small : v < 128
+    · simp only [dif_pos lo, dif_pos small]
+      refine ⟨by omega, ?_⟩
+      intro i nonneg bound
+      rw [MakotoPkg.m_payload.sf_var_bytes.eq_1 cw18_0, dif_pos ⟨oldBytes, lo⟩,
+          MakotoPkg.m_payload.sf_var_bytes.eq_1 cw21_0, dif_pos (And.intro newBytes lo)]
+      dsimp only
+      simp only [dif_pos nonneg, dif_pos (show i < Makoto.Seq.len cw18_0 by omega),
+                 len, same i nonneg (by omega), dif_pos small]
+      exact id
+    · have rest := ih (v/128).toNat (by omega) (v/128) (by omega) (by omega)
+      simp only [dif_pos lo, dif_neg small]
+      refine ⟨by omega, ?_⟩
+      intro i nonneg bound
+      have tail := rest.2 (i+1) (by omega) (by omega)
+      rw [MakotoPkg.m_payload.sf_var_bytes.eq_1 cw18_0, dif_pos ⟨oldBytes, lo⟩,
+          MakotoPkg.m_payload.sf_var_bytes.eq_1 cw21_0, dif_pos (And.intro newBytes lo)]
+      dsimp only
+      simp only [dif_pos nonneg, dif_pos (show i < Makoto.Seq.len cw18_0 by omega),
+                 len, same i nonneg (by omega), dif_neg small]
+      split <;> first | exact id | exact tail
+have encoded := initial.2
+unfold MakotoPkg.m_payload.sf_prefix at encoded
+have kept : MakotoPkg.m_payload.sf_prefix cw21_0 x0_at x0_start x0_varint t11_0 := by
+  unfold MakotoPkg.m_payload.sf_prefix
+  refine ⟨by rw [len]; exact encoded.1, ?_, ?_⟩
+  · intro flag
+    obtain ⟨width, bytes⟩ := encoded.2.1 flag
+    exact ⟨width, (compact t11_0.toNat t11_0 encoded.1.2 (by omega)).2 x0_at (by omega) (by omega) bytes⟩
+  · intro flag
+    obtain ⟨width, bytes⟩ := encoded.2.2 flag
+    exact ⟨width, (fixed 8 x0_at (by omega) (by omega)).trans bytes⟩
+have ret := (h58 ok).trans (h52 ok)
+subst ret
+dsimp only
+rw [h50 ok,h56 ok,h49 ok,h4]
+rw [h32,h4] at kept
+refine ⟨⟨by omega,fun i hi outside => ?_⟩,?_⟩
+· rw [saved.2 i (by omega) (by omega),initial.1.1.2 i hi (by omega)]
+· unfold MakotoPkg.m_payload.sf_bytes_after_prefix
+  rw [Int.add_sub_cancel]
+  exact ⟨⟨by omega,kept⟩,h48 ok⟩

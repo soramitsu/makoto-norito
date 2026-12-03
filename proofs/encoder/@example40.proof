@@ -1,0 +1,22 @@
+-- @goal encoder::@example40#d.example.1 sha256:9ed8e3ca42234e6b0c380117d5fb52e54282e40d3b460737ff73ef2f94a0142f
+have values : ∀ i : Int, 0 ≤ i → i < 65535 →
+    0 ≤ Makoto.Seq.get (List.replicate 65535 (0 : Int)) i ∧
+    Makoto.Seq.get (List.replicate 65535 (0 : Int)) i ≤ 255 := by
+  intro i lo hi
+  rw [Makoto.Seq.get_replicate _ _ lo hi]
+  omega
+simp only [MakotoPkg.m_text.sf_empty_value, Makoto.Seq.len_replicate]
+generalize List.replicate 65535 (0 : Int) = xs at *
+have single : ∀ byte : Int, 0 ≤ byte → byte ≤ 255 → ∀ i : Int, 0 ≤ i → i < 1 →
+    0 ≤ Makoto.Seq.get [byte] i ∧ Makoto.Seq.get [byte] i ≤ 255 := by
+  intro byte lo hi i a b
+  rw [show i = 0 by omega]
+  exact ⟨lo, hi⟩
+have zero := single 0 (by decide) (by decide)
+have one := single 1 (by decide) (by decide)
+simp [MakotoPkg.m_encoder.sf_failed_writer, Makoto.Seq.len_cons, Makoto.Seq.len_nil]
+grind
+
+-- @goal encoder::@example40#d.example.2 sha256:13cb1d04cc5e0917e046c39310b75234d4ea675585e5f2000fd8c419feb12b52
+intros
+simp_all [MakotoPkg.m_encoder.sf_failed_writer, MakotoPkg.m_encoder.sf_write_state] <;> omega

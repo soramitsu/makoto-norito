@@ -1,0 +1,4 @@
+-- @goal payload::read_length#s3.postcondition.1 sha256:e76d439f5a70478153594a27b5cbdee67ce4b343dc8da28d3545dd479c24b71b
+intros
+subst_vars
+split at * <;> simp_all [Makoto.toBool] <;> omega

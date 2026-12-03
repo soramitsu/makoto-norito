@@ -1,0 +1,24 @@
+-- @goal sha256::@example2#d.example.1 sha256:8e6217642ec8a12c37dc24f17d834af8322b417a3ea4c6cfd5b96f67c94e8790
+ukehi_finite
+
+-- @goal sha256::@example2#d.example.2 sha256:48ccad9dcb2608aa8ef96eec2b6128fa9dd029112d1614b644d875cb096ad5c3
+have domainHash : MakotoPkg.m_sha2.sf_appended MakotoPkg.m_sha2.sf_initial [110, 111, 114, 105, 116, 111, 58, 118, 49, 58, 116, 121, 112, 101, 45, 110, 97, 109, 101, 0] = ({ f_state := MakotoPkg.m_sha2.sf_initial.f_state, f_block := ([110, 111, 114, 105, 116, 111, 58, 118, 49, 58, 116, 121, 112, 101, 45, 110, 97, 109, 101] ++ List.replicate 45 0), f_bytes := 20 } : MakotoPkg.m_sha2.T_Sha256) := by
+  unfold MakotoPkg.m_sha2.sf_appended
+  ukehi_fold MakotoPkg.m_sha2.sf_absorb
+  decide +kernel
+rw [domainHash]
+have appended : MakotoPkg.m_sha2.sf_appended ({ f_state := MakotoPkg.m_sha2.sf_initial.f_state, f_block := ([110, 111, 114, 105, 116, 111, 58, 118, 49, 58, 116, 121, 112, 101, 45, 110, 97, 109, 101] ++ List.replicate 45 0), f_bytes := 20 } : MakotoPkg.m_sha2.T_Sha256) [117, 49, 54] = ({ f_state := MakotoPkg.m_sha2.sf_initial.f_state, f_block := ([110, 111, 114, 105, 116, 111, 58, 118, 49, 58, 116, 121, 112, 101, 45, 110, 97, 109, 101, 0, 117, 49, 54] ++ List.replicate 41 0), f_bytes := 23 } : MakotoPkg.m_sha2.T_Sha256) := by
+  unfold MakotoPkg.m_sha2.sf_appended
+  ukehi_fold MakotoPkg.m_sha2.sf_absorb
+  decide +kernel
+rw [appended]
+unfold MakotoPkg.m_sha2.sf_finished MakotoPkg.m_sha2.sf_final_words
+rw [if_neg (by decide +kernel), if_neg (by decide +kernel)]
+ukehi_fold MakotoPkg.m_sha2.sf_zeroed
+ukehi_fold MakotoPkg.m_sha2.sf_with_length
+unfold MakotoPkg.m_sha2.sf_compressed
+ukehi_fold MakotoPkg.m_sha2.sf_expand
+ukehi_fold MakotoPkg.m_sha2.sf_load_words
+ukehi_fold MakotoPkg.m_sha2.sf_rounds
+ukehi_fold MakotoPkg.m_sha2.sf_encoded
+decide +kernel

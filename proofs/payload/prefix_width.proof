@@ -1,0 +1,14 @@
+-- @goal payload::prefix_width#d.spec_wf.1 sha256:1ae0d8ba6c3ce33d27a6bcc992490d476fce5eb72125de8c48a86ee49d39e158
+intros
+subst_vars
+omega
+
+-- @goal payload::prefix_width#s4.postcondition.1 sha256:0200d51cbeda22c7f0c39da39e3d2c35975046789b187328e4630e557bf787a2
+intros
+subst_vars
+grind
+
+-- @goal payload::prefix_width#s4.postcondition.2 sha256:0adbf0a667bf658266b894428dc2fdababfcca9c772add8c08a690c7228bf752
+intros
+subst_vars
+split at * <;> simp_all <;> omega

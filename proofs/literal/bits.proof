@@ -1,0 +1,19 @@
+-- @goal literal::bits#d.spec_wf.1 sha256:bb2c2a37e5cf9f836a0483667bfa054ae29ec373687df8747a2fae2c279d7bfa
+intros
+first | omega | grind
+
+-- @goal literal::bits#d.spec_wf.2 sha256:c22146db9f190b4e0b0ba58f292eb872cf635d1e851492a3b9117ac88ea6a8bf
+intros
+first | omega | grind
+
+-- @goal literal::bits#d.termination.1 sha256:8eec713c2af2321a2fa1569800e6cd2c39510cd58b6930ca1ba8da080a7a0c0c
+intros
+first | omega | grind
+
+-- @goal literal::bits#d.refinement.1 sha256:b65b6bb3d9d26939e73fc8bca1f2a5916642bae65ff2b2910efa5dc9b320a865
+intros
+split
+· omega
+· split
+  · exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩
+  · omega

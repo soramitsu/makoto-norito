@@ -1,0 +1,96 @@
+-- @goal payload::digits_le#d.spec_wf.1 sha256:bae6656d0617be6b945d155e5b0201e79450fef4a969d3b5256e2abd05ddda58
+intros
+omega
+
+-- @goal payload::digits_le#d.spec_wf.2 sha256:ff01d29165e79fa96b5b36f0486cd400099fa28879148b24a924854cb9cb97e5
+intros
+omega
+
+-- @goal payload::digits_le#d.spec_wf.3 sha256:a6133478644e1789c0d7d04d1ee68c77aaeb175d0f36aa099bc7154bb8217add
+intros
+omega
+
+-- @goal payload::digits_le#s1.spec_wf.1 sha256:3058138207ca4e79d922b0c614e09ac95fce757a2a945ccf3686cc947dc91e41
+intros
+omega
+
+-- @goal payload::digits_le#s1.assert.1 sha256:5e9c2cd14ae933b86cfce9ef211d6ce08b1397c961fe202838ed9ec32dab1838
+intros
+rw [MakotoPkg.m_payload.sf_capacity]
+split <;> first | omega | split <;> omega
+
+-- @goal payload::digits_le#s2.spec_wf.1 sha256:ec68bd2b417fd90605c6a6fe38acb4908cbf8466f5eb60b82d090f69c5ef2134
+intros
+omega
+
+-- @goal payload::digits_le#s2.spec_wf.2 sha256:0499ed8dfbb41eadfa455ca21f882e6c5c5d90007cde967aab25e259946ad618
+intros
+omega
+
+-- @goal payload::digits_le#s2.assert.1 sha256:e0c225be159a8f648560d7e432ed59b61532f79c9217634c3d8644fb86162eeb
+intros
+rw [MakotoPkg.m_payload.sf_capacity]
+split <;> first | omega | split <;> omega
+
+-- @goal payload::digits_le#s3.spec_wf.1 sha256:020321067a5eb6c983f3c087ffcceee5f934cefa33cadaf94c982ae33b7b7458
+intros
+omega
+
+-- @goal payload::digits_le#s3.spec_wf.2 sha256:c5039d1f6184cf7d4d0d3db2ce0db0065eb4b11108547d60f11b201239cb5515
+intros
+omega
+
+-- @goal payload::digits_le#s3.assert.1 sha256:dd94663fbfaa9cc039e731a711ea3aca2b22cea89801a9401fde7215df826ae5
+intros data at₀ n value wf bounds range digits nonzero
+rw [MakotoPkg.m_payload.sf_digits] at digits
+intros
+split at digits
+· split at digits <;> first | assumption | contradiction | omega
+· contradiction
+
+-- @goal payload::digits_le#s4.spec_wf.1 sha256:c3dd850d93a9778117f279d43b23911ccc82077eec51b3ab08205ef4c84d6426
+intros
+omega
+
+-- @goal payload::digits_le#s4.spec_wf.2 sha256:d8d34c9cc851c1174aa698839fb498c134d15e1ea8d7e0972a83a803ce4c721b
+intros
+omega
+
+-- @goal payload::digits_le#s4.assert.1 sha256:591541d46991461aca3566bf375dd87a58dc5f121576074d922a691485b7a432
+intros data at₀ n value wf bounds range digits nonzero
+rw [MakotoPkg.m_payload.sf_digits] at digits
+intros
+split at digits
+· split at digits <;> first | assumption | contradiction | omega
+· contradiction
+
+-- @goal payload::digits_le#s5.spec_wf.1 sha256:288994568336766c8d83d0a56445041fe5dee3d2eb4613abaec1d5f21ac76bd7
+intros
+omega
+
+-- @goal payload::digits_le#s5.precondition.1 sha256:7576d26f92eea8738d0e307b76cef0d560c455e22765ce4f35ba2d991a36b290
+intros
+omega
+
+-- @goal payload::digits_le#s5.precondition.2 sha256:b77d080b5645f366f551050b0235ca4e44b96ddbd21b730725ca3571c3b76918
+intros
+omega
+
+-- @goal payload::digits_le#s5.precondition.3 sha256:4d4f1a3c72b7138f64d14f8b87d1432b959a2ff8fb8943d601e39fbea6fa7b4b
+intros
+assumption
+
+-- @goal payload::digits_le#s5.termination.1 sha256:aab16a11e393f741b618037c12c9136810f74a8f2eb1bd02f8518ba563a31c56
+intros
+omega
+
+-- @goal payload::digits_le#d.lemma.1 sha256:2765a75e4389e5f28caec2276f55bfabcf1a88c133f4bd4e1f439b3b5c1ea443
+intros data at₀ n value wf bounds range _ _ zero _ low _ ih
+rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨wf, bounds⟩]
+split
+· rename_i eq
+  specialize zero eq
+  omega
+· rename_i ne
+  rw [low ne, ih ne]
+  omega

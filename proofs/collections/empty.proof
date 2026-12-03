@@ -1,0 +1,4 @@
+-- @goal collections::empty#d.refinement.1 sha256:0ebfeb3b9050f6eda0aa812c6250cfca29833b63ddfb532491ca0f33e5b7f00f
+intros
+subst_vars
+simp_all

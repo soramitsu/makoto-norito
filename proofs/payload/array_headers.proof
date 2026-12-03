@@ -1,0 +1,6 @@
+-- @goal payload::array_headers#d.spec_wf.1 sha256:2e0ce868607d6a02fe575ef0f84f0e753ef23d9ca1176beb83fe8970db1c0cf5
+intro x0_data x0_at x0_count x0_stride b0_i h1 h2 h3 h4
+have nonneg := Int.mul_nonneg h4.1 (show 0 ≤ x0_stride by omega)
+have fits := Int.mul_le_mul_of_nonneg_right (show b0_i + 1 ≤ x0_count by omega) (show 0 ≤ x0_stride by omega)
+rw [Int.add_mul, Int.one_mul] at fits
+omega

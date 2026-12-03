@@ -1,0 +1,7 @@
+-- @goal collections::@example4#d.example.1 sha256:3257d14610d5b29505d411651d1045a99197fc2cf43fb1be2b8b9f835c7396e8
+intros
+ukehi_compute
+
+-- @goal collections::@example4#d.example.2 sha256:5982b8aa7b059ead9ff09f4ce9eda63fb3e6d5c25423d934379ed790aab0b4af
+intros
+ukehi_compute

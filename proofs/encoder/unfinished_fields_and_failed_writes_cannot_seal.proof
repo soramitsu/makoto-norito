@@ -1,0 +1,23 @@
+-- @goal encoder::unfinished_fields_and_failed_writes_cannot_seal#s10.assert.1 sha256:3228c1dceee635d3953ff1593b71986bb42aba07e73d16e3e1a727d0772b4520
+have aligned : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 8 = 40 := by decide +kernel
+have invalid : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 3 = 0 := by decide +kernel
+intros x0_archive x0_digest t0_0 cr3 t1_0 x0_w cr5 cw5_0 cw5_1 x1_archive x1_w t2_0 x0_outer x0_before_open cr8
+cases cr8 <;> intros <;> subst_vars <;> grind [Makoto.Seq.len_replicate, MakotoPkg.m_encoder.sf_write_state]
+
+-- @goal encoder::unfinished_fields_and_failed_writes_cannot_seal#s18.assert.1 sha256:18d1133737b54f23732e7402a66660ddc1f6c87074d3012beb38e0368753be37
+have aligned : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 8 = 40 := by decide +kernel
+have invalid : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 3 = 0 := by decide +kernel
+intros x0_archive x0_digest t0_0 cr3 t1_0 x0_w cr5 cw5_0 cw5_1 x1_archive x1_w t2_0 x0_outer x0_before_open cr8 cw8_0 x2_archive t3_0 x0_open cr11 cw11_0 cw11_1 x3_archive x2_w t4_0 x0_inner cw13_0 cw13_1 x4_archive x3_w cw14_0 cw14_1 x5_archive x4_w x0_before_malformed cr16
+cases cr16 <;> intros <;> subst_vars <;> grind [Makoto.Seq.len_replicate, MakotoPkg.m_encoder.sf_write_state]
+
+-- @goal encoder::unfinished_fields_and_failed_writes_cannot_seal#s27.assert.1 sha256:33240bc3e6aa73eecfd14c0e3c609fe2dd5befe38421a79f53ffd0ba39ea3133
+have aligned : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 8 = 40 := by decide +kernel
+have invalid : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 3 = 0 := by decide +kernel
+intros x0_archive x0_digest t0_0 cr3 t1_0 x0_w cr5 cw5_0 cw5_1 x1_archive x1_w t2_0 x0_outer x0_before_open cr8 cw8_0 x2_archive t3_0 x0_open cr11 cw11_0 cw11_1 x3_archive x2_w t4_0 x0_inner cw13_0 cw13_1 x4_archive x3_w cw14_0 cw14_1 x5_archive x4_w x0_before_malformed cr16 cw16_0 x6_archive t5_0 x0_malformed t6_0 cr20 t7_0 x0_full cw22_0 cw22_1 x7_archive x1_full cw23_0 cw23_1 x8_archive x2_full x0_before_failed cr25
+cases cr25 <;> intros <;> subst_vars <;> grind [Makoto.Seq.len_replicate, MakotoPkg.m_encoder.sf_write_state]
+
+-- @goal encoder::unfinished_fields_and_failed_writes_cannot_seal#s34.assert.1 sha256:132f9c8a437371fb269b54453004ece3e60ee2c9acf7ea28ff905165d5ba16fd
+have aligned : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Compact 8 = 40 := by decide +kernel
+have invalid : MakotoPkg.m_frame.sf_offset MakotoPkg.m_payload.T_Layout.v_Fixed 3 = 0 := by decide +kernel
+intros x0_archive x0_digest t0_0 cr3 t1_0 x0_w cr5 cw5_0 cw5_1 x1_archive x1_w t2_0 x0_outer x0_before_open cr8 cw8_0 x2_archive t3_0 x0_open cr11 cw11_0 cw11_1 x3_archive x2_w t4_0 x0_inner cw13_0 cw13_1 x4_archive x3_w cw14_0 cw14_1 x5_archive x4_w x0_before_malformed cr16 cw16_0 x6_archive t5_0 x0_malformed t6_0 cr20 t7_0 x0_full cw22_0 cw22_1 x7_archive x1_full cw23_0 cw23_1 x8_archive x2_full x0_before_failed cr25 cw25_0 x9_archive t8_0 x0_refused t9_0 cr29 t10_0 x0_invalid cw31_0 cw31_1 x10_archive x1_invalid cr32
+cases cr32 <;> intros <;> subst_vars <;> grind [Makoto.Seq.len_replicate, MakotoPkg.m_encoder.sf_write_state]

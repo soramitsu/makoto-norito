@@ -1,0 +1,107 @@
+-- @goal payload::write_signed#d.spec_wf.1 sha256:1e0ef5083f898b210470a478f713f9f57983d1feee81dc2487eb0083dc948322
+intros
+grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::write_signed#d.spec_wf.2 sha256:b258b752a28d8e14d31ae12b1ccb0ffc8842a2a1e340489dc7351d38e8dfcb06
+intros
+omega
+
+-- @goal payload::write_signed#d.spec_wf.3 sha256:07662154f03481818517107e6d0587b5ef15054cd35708fff810147e931f87ad
+intros
+omega
+
+-- @goal payload::write_signed#s1.overflow.1 sha256:97eb9d09f457e9bedf79ad2cf45a7ac3ad8ff57941dfe8972fcd0f5cc186c096
+intros
+omega
+
+-- @goal payload::write_signed#s5.overflow.1 sha256:3d117925649569257b3bd5f69f2d466671291dde023e7d8ba2f74961dc7fabb1
+intros
+omega
+
+-- @goal payload::write_signed#s10.postcondition.1 sha256:9fbe5fdce18a570f35c49664f1e2fdf27159da16e05734a7d5f283fa5f3a1ed8
+intro x0_out x0_at x0_width x0_value t1_0 t2_0 t3_0 t4_0 t5_0 t3_1 t3_2 t6_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
+have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+subst h18
+subst h5
+dsimp only
+rw [cap1]
+grind
+
+-- @goal payload::write_signed#s12.overflow.1 sha256:bab330fb1f492b3f2c661e668456ccc7f4347ebe1d316d2c2b1241dfbe979e6c
+intros
+omega
+
+-- @goal payload::write_signed#s13.overflow.1 sha256:e6ca082d394dc56d143b20c59ca7202a45658e0555977e4a8a56e7a19cf65482
+intros
+omega
+
+-- @goal payload::write_signed#s17.overflow.1 sha256:84ec2d19121cb37d396a9b280f774e79b4c6e9222a5de5a8ea18bf28f23330ac
+intros
+omega
+
+-- @goal payload::write_signed#s22.postcondition.1 sha256:ab57b3842b12844c0021e223560f15838c9929fed6bf9d057296e7b4bc8a34a8
+intro x0_out x0_at x0_width x0_value t8_0 t9_0 t10_0 t11_0 t12_0 t10_1 t10_2 t13_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+subst h18
+subst h5
+dsimp only
+rw [cap2]
+grind
+
+-- @goal payload::write_signed#s24.overflow.1 sha256:81bdd2511e794358b521fad869af9ef9687eed8fed67c195c56e4233a0650cf3
+intros
+omega
+
+-- @goal payload::write_signed#s25.overflow.1 sha256:828c59dcce88d65c63c8ca647b897c1b3b340a477f7b3fc66c50fb9bdc8f60c8
+intros
+omega
+
+-- @goal payload::write_signed#s29.overflow.1 sha256:9baf8c72f082dca4473887afc44700db436c0c33c8d913c00c359bca2ac58b92
+intros
+omega
+
+-- @goal payload::write_signed#s34.postcondition.1 sha256:38a8d5b5278a432b4f2364b555f7faaa4631191099586f94e78bbf8ae5a1f79f
+intro x0_out x0_at x0_width x0_value t15_0 t16_0 t17_0 t18_0 t19_0 t17_1 t17_2 t20_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+subst h18
+subst h5
+dsimp only
+rw [cap4]
+grind
+
+-- @goal payload::write_signed#s36.overflow.1 sha256:4a9b7671cefb549dbfcab3f0eefd32c9a0203215f541c6a6a81bb7e473b1c6db
+intros
+omega
+
+-- @goal payload::write_signed#s39.postcondition.1 sha256:7ad723691f6d8d69fba45b6e0053f64ece9347fc48fd9858e35aa5405674f8a0
+intro x0_out x0_at x0_width x0_value t22_0 h1 h2 h3 h4 h5 h6 h7
+subst h6
+dsimp only
+unfold MakotoPkg.m_payload.sf_word_width
+grind
+
+-- @goal payload::write_signed#s42.postcondition.1 sha256:f92d9103fda670f6d4af4fb12bba20fb86606b38442605678a516f738225f6f9
+intro x0_out x0_at x0_width x0_value t1_0 t2_0 t3_0 t4_0 t5_0 t3_1 t3_2 t7_0 t0_0 t8_0 t9_0 t10_0 t11_0 t12_0 t10_1 t10_2 t14_0 t0_1 t15_0 t16_0 t17_0 t18_0 t19_0 t17_1 t17_2 t21_0 t0_2 t0_3 t0_4 x0_bits cr41 cw41_0 x1_out t23_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67
+have cap1 : MakotoPkg.m_payload.sf_capacity 256 1 = 256 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap2 : MakotoPkg.m_payload.sf_capacity 256 2 = 65536 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have cap8 : MakotoPkg.m_payload.sf_capacity 256 8 = 18446744073709551616 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+have pow1 : Makoto.pow2 8 = 256 := rfl
+have pow2 : Makoto.pow2 16 = 65536 := rfl
+have pow4 : Makoto.pow2 32 = 4294967296 := rfl
+have pow8 : Makoto.pow2 64 = 18446744073709551616 := rfl
+cases cr41 <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_word_width, MakotoPkg.m_payload.sf_signed_word]

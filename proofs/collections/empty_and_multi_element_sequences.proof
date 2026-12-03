@@ -1,0 +1,246 @@
+-- @goal collections::empty_and_multi_element_sequences#s5.unreachable.1 sha256:2f7f6cf0bfe1e95c79e55779d4d6df7a364bbb9a22263301846c5813bf340934
+intro data _ result _ bytes valid layout _ opened tag bad
+intros
+have one : ∀ (a stop byte : Int) (child : Bool),
+    0 ≤ a → a < stop → stop ≤ Makoto.Seq.len data →
+    Makoto.Seq.get data a = byte → 0 ≤ byte → byte < 128 →
+    (child = true → a + 1 + byte ≤ stop) →
+    MakotoPkg.m_payload.sf_candidate data a stop 1 true child = byte := by
+  intro a stop byte child ha hs he read lo hi fits
+  have wf : ∀ i, 0 ≤ i → i < Makoto.Seq.len data →
+      0 ≤ Makoto.Seq.get data i ∧ Makoto.Seq.get data i ≤ 255 := by
+    intro i nonneg bound
+    exact valid.2 i nonneg (by omega)
+  have low : MakotoPkg.m_payload.sf_low_groups data a 1 = byte := by
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_neg (by decide)]
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_pos (by decide)]
+    omega
+  unfold MakotoPkg.m_payload.sf_candidate
+  rw [if_pos]
+  · exact low
+  · refine ⟨by omega, ?_⟩
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp only [if_true, low]
+    refine ⟨⟨by omega, by cases child <;> grind⟩, by omega, ?_, by simp⟩
+    intro _
+    constructor
+    · rw [MakotoPkg.m_payload.sf_groups, dif_pos lo, dif_pos hi]
+    · rw [MakotoPkg.m_payload.sf_var_bytes, dif_pos ⟨wf, lo⟩,
+          dif_pos (by dsimp; split <;> omega), dif_pos hi]
+      exact read
+rw [tag] at bad
+cases result with
+| some _ => contradiction
+| none =>
+  rw [layout] at opened
+  apply opened
+  refine ⟨1, by omega, ?_⟩
+  have count := one 0 4 2 false (by decide) (by decide) (by omega)
+    (by rw [bytes]; rfl) (by decide) (by decide) (by simp)
+  simp only [Makoto.toBool, eq_self, decide_true]
+  rw [count]
+  unfold MakotoPkg.m_collections.sf_room
+  decide
+
+-- @goal collections::empty_and_multi_element_sequences#s13.assert.1 sha256:3ac052cadd628cb07f87744dbfc6eae055a068f85c006b5282440519386ae8be
+intro data _ _ _ _ _ it first _ nextIt _ _ second _
+intro _ _ _ _ _ _ _ _ bytes valid layout _ opened tag
+intro ok someIt _ cursor _ itEq _ _ _ next _ _ _ _
+intro _ _ again
+intros
+have small : ∀ a stop value byte : Int, Makoto.Seq.get data a = byte → byte < 128 →
+    MakotoPkg.m_payload.sf_prefix data a stop true value → stop = a + 1 ∧ value = byte := by
+  intro a stop value byte read low hp
+  obtain ⟨pos, chain⟩ := hp.2.1 rfl
+  rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+  split at chain <;> try contradiction
+  split at chain <;> try contradiction
+  split at chain
+  · rw [MakotoPkg.m_payload.sf_groups, dif_pos hp.1.2, dif_pos (by omega)] at pos
+    omega
+  · rw [dif_neg (by omega)] at chain
+    contradiction
+have one : ∀ (a stop byte : Int) (child : Bool),
+    0 ≤ a → a < stop → stop ≤ Makoto.Seq.len data →
+    Makoto.Seq.get data a = byte → 0 ≤ byte → byte < 128 →
+    (child = true → a + 1 + byte ≤ stop) →
+    MakotoPkg.m_payload.sf_candidate data a stop 1 true child = byte := by
+  intro a stop byte child ha hs he read lo hi fits
+  have wf : ∀ i, 0 ≤ i → i < Makoto.Seq.len data →
+      0 ≤ Makoto.Seq.get data i ∧ Makoto.Seq.get data i ≤ 255 := by
+    intro i nonneg bound
+    exact valid.2 i nonneg (by omega)
+  have low : MakotoPkg.m_payload.sf_low_groups data a 1 = byte := by
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_neg (by decide)]
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_pos (by decide)]
+    omega
+  unfold MakotoPkg.m_payload.sf_candidate
+  rw [if_pos]
+  · exact low
+  · refine ⟨by omega, ?_⟩
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp only [if_true, low]
+    refine ⟨⟨by omega, by cases child <;> grind⟩, by omega, ?_, by simp⟩
+    intro _
+    constructor
+    · rw [MakotoPkg.m_payload.sf_groups, dif_pos lo, dif_pos hi]
+    · rw [MakotoPkg.m_payload.sf_var_bytes, dif_pos ⟨wf, lo⟩,
+          dif_pos (by dsimp; split <;> omega), dif_pos hi]
+      exact read
+have at0 : ∀ stop value, MakotoPkg.m_payload.sf_prefix data 0 stop true value →
+    stop = 1 ∧ value = 2 := by
+  intro stop value hp
+  exact small 0 stop value 2 (by rw [bytes]; rfl) (by decide) hp
+have at1 : ∀ stop value, MakotoPkg.m_payload.sf_prefix data 1 stop true value →
+    stop = 2 ∧ value = 0 := by
+  intro stop value hp
+  exact small 1 stop value 0 (by rw [bytes]; rfl) (by decide) hp
+have at2 : ∀ stop value, MakotoPkg.m_payload.sf_prefix data 2 stop true value →
+    stop = 3 ∧ value = 1 := by
+  intro stop value hp
+  exact small 2 stop value 1 (by rw [bytes]; rfl) (by decide) hp
+have end1 : ∀ it : MakotoPkg.m_collections.T_Entries,
+    it.f_end = 4 → it.f_layout = MakotoPkg.m_payload.T_Layout.v_Dense →
+    MakotoPkg.m_collections.sf_child_end data it 1 1 = 2 := by
+  intro it he hl
+  have value := one 1 4 0 true (by decide) (by decide) (by omega)
+    (by rw [bytes]; rfl) (by decide) (by decide) (by decide)
+  unfold MakotoPkg.m_collections.sf_child_end
+  rw [he, hl]
+  simp [Makoto.toBool, value]
+have end2 : ∀ it : MakotoPkg.m_collections.T_Entries,
+    it.f_end = 4 → it.f_layout = MakotoPkg.m_payload.T_Layout.v_Dense →
+    MakotoPkg.m_collections.sf_child_end data it 2 1 = 4 := by
+  intro it he hl
+  have value := one 2 4 1 true (by decide) (by decide) (by omega)
+    (by rw [bytes]; rfl) (by decide) (by decide) (by decide)
+  unfold MakotoPkg.m_collections.sf_child_end
+  rw [he, hl]
+  simp [Makoto.toBool, value]
+rw [← tag, someIt ok, layout] at opened
+simp [MakotoPkg.m_collections.sf_opened, Makoto.toBool] at opened
+have cursorEq := itEq.trans (cursor ok)
+clear small one
+cases first with
+| none =>
+  have e := end1 it (by grind) (by grind)
+  have witness : ∃ n : Int, (1 ≤ n ∧ n < 11) ∧
+      MakotoPkg.m_collections.sf_final_position it
+        (MakotoPkg.m_collections.sf_child_end data it it.f_pos n) := by
+    refine ⟨1, by omega, ?_⟩
+    rw [show it.f_pos = 1 by grind, e]
+    grind [MakotoPkg.m_collections.sf_final_position]
+  grind
+| some field =>
+  rcases field with ⟨_, _⟩
+  cases second with
+  | none =>
+    have e := end2 nextIt (by grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool]) (by grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool])
+    have witness : ∃ n : Int, (1 ≤ n ∧ n < 11) ∧
+        MakotoPkg.m_collections.sf_final_position nextIt
+          (MakotoPkg.m_collections.sf_child_end data nextIt nextIt.f_pos n) := by
+      refine ⟨1, by omega, ?_⟩
+      rw [show nextIt.f_pos = 2 by grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool], e]
+      grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool]
+    grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool]
+  | some field =>
+    rcases field with ⟨_, _⟩
+    grind [MakotoPkg.m_collections.sf_advanced, MakotoPkg.m_collections.sf_child, MakotoPkg.m_collections.sf_final_position, Makoto.toBool]
+
+-- @goal collections::empty_and_multi_element_sequences#s14.assert.1 sha256:b7b549e3c04f1860a641818656f9d2a22c2238ea763db3ac14452868bf3aa9b2
+intro data _ _ _ _ _ _ first _ _ _ _ second _
+intro _ _ _ third _ _ _ _ bytes valid layout _ opened tag
+intro ok someIt _ cursor _ itEq _ _ _ next _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro previous
+intros
+have small : ∀ a stop value byte : Int, Makoto.Seq.get data a = byte → byte < 128 →
+    MakotoPkg.m_payload.sf_prefix data a stop true value → stop = a + 1 ∧ value = byte := by
+  intro a stop value byte read low hp
+  obtain ⟨pos, chain⟩ := hp.2.1 rfl
+  rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+  split at chain <;> try contradiction
+  split at chain <;> try contradiction
+  split at chain
+  · rw [MakotoPkg.m_payload.sf_groups, dif_pos hp.1.2, dif_pos (by omega)] at pos
+    omega
+  · rw [dif_neg (by omega)] at chain
+    contradiction
+have at0 : ∀ stop value, MakotoPkg.m_payload.sf_prefix data 0 stop true value →
+    stop = 1 ∧ value = 2 := by
+  intro stop value hp
+  exact small 0 stop value 2 (by rw [bytes]; rfl) (by decide) hp
+rw [← tag, someIt ok, layout] at opened
+simp [MakotoPkg.m_collections.sf_opened, Makoto.toBool] at opened
+have cursorEq := itEq.trans (cursor ok)
+clear small
+cases first <;> cases second <;> cases third <;>
+  grind [MakotoPkg.m_collections.sf_advanced]
+
+-- @goal collections::empty_and_multi_element_sequences#s22.assert.1 sha256:0375a66f11f52da0b8acfbf92cea5e68937d0a87b5eda055b816d67b9a184dcf
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ data _ exactResult _ _ _
+intro trailingResult _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intro _ _ _ _ _ _ _ _ _ _ _ bytes valid layout
+intro _ opened tag exactEq _ other _ trailing tag2 trailingEq
+intros
+have one : ∀ (a stop byte : Int) (child : Bool),
+    0 ≤ a → a < stop → stop ≤ Makoto.Seq.len data →
+    Makoto.Seq.get data a = byte → 0 ≤ byte → byte < 128 →
+    (child = true → a + 1 + byte ≤ stop) →
+    MakotoPkg.m_payload.sf_candidate data a stop 1 true child = byte := by
+  intro a stop byte child ha hs he read lo hi fits
+  have wf : ∀ i, 0 ≤ i → i < Makoto.Seq.len data →
+      0 ≤ Makoto.Seq.get data i ∧ Makoto.Seq.get data i ≤ 255 := by
+    intro i nonneg bound
+    exact valid.2 i nonneg (by omega)
+  have low : MakotoPkg.m_payload.sf_low_groups data a 1 = byte := by
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_neg (by decide)]
+    rw [MakotoPkg.m_payload.sf_low_groups, dif_pos ⟨wf, by omega⟩, dif_pos (by decide)]
+    omega
+  unfold MakotoPkg.m_payload.sf_candidate
+  rw [if_pos]
+  · exact low
+  · refine ⟨by omega, ?_⟩
+    unfold MakotoPkg.m_payload.sf_accepts_prefix
+    simp only [if_true, low]
+    refine ⟨⟨by omega, by cases child <;> grind⟩, by omega, ?_, by simp⟩
+    intro _
+    constructor
+    · rw [MakotoPkg.m_payload.sf_groups, dif_pos lo, dif_pos hi]
+    · rw [MakotoPkg.m_payload.sf_var_bytes, dif_pos ⟨wf, lo⟩,
+          dif_pos (by dsimp; split <;> omega), dif_pos hi]
+      exact read
+have small : ∀ a stop value byte : Int, Makoto.Seq.get data a = byte → byte < 128 →
+    MakotoPkg.m_payload.sf_prefix data a stop true value → stop = a + 1 ∧ value = byte := by
+  intro a stop value byte read low hp
+  obtain ⟨pos, chain⟩ := hp.2.1 rfl
+  rw [MakotoPkg.m_payload.sf_var_bytes] at chain
+  split at chain <;> try contradiction
+  split at chain <;> try contradiction
+  split at chain
+  · rw [MakotoPkg.m_payload.sf_groups, dif_pos hp.1.2, dif_pos (by omega)] at pos
+    omega
+  · rw [dif_neg (by omega)] at chain
+    contradiction
+rw [exactEq, tag, trailingEq, tag2]
+constructor
+· intro bad
+  rw [layout, bad] at opened
+  apply opened
+  refine ⟨1, by omega, ?_⟩
+  have count := one 0 1 0 false (by decide) (by decide) (by omega)
+    (by rw [bytes]; rfl) (by decide) (by decide) (by simp)
+  simp only [Makoto.toBool, eq_self, decide_true]
+  rw [count]
+  unfold MakotoPkg.m_collections.sf_room
+  decide
+· cases trailingResult with
+  | none => rfl
+  | some it =>
+    rw [other] at trailing
+    simp only [MakotoPkg.m_collections.sf_opened, Makoto.toBool, eq_self, decide_true] at trailing
+    have eq := small 0 it.f_pos it.f_left 0 (by rw [bytes]; rfl) (by decide) trailing.1.2
+    have room := trailing.2.2
+    omega

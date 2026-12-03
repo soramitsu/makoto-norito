@@ -1,0 +1,14 @@
+-- @goal frame::nibble#d.spec_wf.1 sha256:1c5c7d66c263f92f2209035cb97c88e6a0e79d1d918ce17d8c096297050aa89b
+intros
+omega
+
+-- @goal frame::nibble#d.spec_wf.2 sha256:79b8b45bd2466672c65460614de5b0f9699291ec74ab76c5e2d86042dab0a83f
+intros
+have mask : ∀ x : Int, Makoto.band 64 false x 15 = x % 16 :=
+  fun x => Makoto.Word.band_low_mask 64 4 x (by decide)
+simp only [mask, Makoto.Seq.len_cons, Makoto.Seq.len_nil]
+omega
+
+-- @goal frame::nibble#d.refinement.1 sha256:c8e8ac974a186b89f1bb9a3b7b7ffaa4d1ae3d6afeb9ece574ac1a4004183347
+intros
+exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩

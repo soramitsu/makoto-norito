@@ -1,0 +1,72 @@
+-- @goal frame::read_word#d.spec_wf.1 sha256:0ce4c64c4ffb740559e0cb9e3ab8b0d8291d81abacf3fc9425afbb7458797bee
+intros
+omega
+
+-- @goal frame::read_word#s2.invariant_entry.1 sha256:f7d3ad0e70b11d22c9cc58ea95c56cafb35a02156e681b9180841ab43c16f25d
+intros
+omega
+
+-- @goal frame::read_word#s2.spec_wf.1 sha256:b704454021ab4acee30f376587f7c79d98bb9e80be3f402358efe075fc426121
+intros
+omega
+
+-- @goal frame::read_word#s2.invariant_entry.2 sha256:f0196d4e0de82b25e6a9b469c673e1c477e3e530d7cfd3e0344c212b70d6f727
+intro x0_data x0_at x0_word x0_i h1 h2 h3 h4 h5 h6 h7 h8
+rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨h1.2.2, by omega⟩]
+split <;> omega
+
+-- @goal frame::read_word#s2.spec_wf.2 sha256:1c5d8a52d5d64e838c4b5d3513cd6d788720cd47504775f50370dc85e5b7123b
+intros
+omega
+
+-- @goal frame::read_word#s2.invariant_preserved.1 sha256:d18b8822ae8f3d37c99d4e6448109d8a66b59322ab02ebbac5fd11fce39ba56b
+intros
+grind
+
+-- @goal frame::read_word#s2.spec_wf.3 sha256:37c8311f4453aa09576c75793f3491474b9b11b6546c3419c4c7bf4fb84cfad7
+intros
+omega
+
+-- @goal frame::read_word#s2.invariant_preserved.2 sha256:6ec6a95e67754fd2e92545eca6323c724f607da32656a6a6050e16f46499d05e
+intro x0_data x0_at x0_word x0_i x1_word x1_i t0_0 t1_0 t2_0 t3_0 t4_0 t5_0 t6_0 t7_0 t8_0 t9_0 x2_word t10_0 t11_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41
+rw [MakotoPkg.m_frame.sf_word, dif_pos ⟨h1.2.2, by omega⟩, dif_neg (by omega)]
+dsimp only
+rw [show x2_i - 1 = x1_i by omega]
+subst_vars
+grind
+
+-- @goal frame::read_word#s2.termination.1 sha256:45294d2c592a08777a19ae8cf6a261171d050ea7c8deb03f34529bf83fa3e5b3
+intros
+omega
+
+-- @goal frame::read_word#s5.overflow.1 sha256:9adc0043f5639677d8228757e1f6fca01d704f3bdf09a74a87c9d07b12f13540
+intros
+omega
+
+-- @goal frame::read_word#s6.bounds.1 sha256:28bc7d27ca43affa0c725b1ad7c584059db18cf12fec8be38a05c510aab7c75f
+intros
+grind
+
+-- @goal frame::read_word#s8.overflow.1 sha256:0af7e05c692245e6928e5e2d166b0477482c064610fb4b0f454804cdea0aa535
+intros
+omega
+
+-- @goal frame::read_word#s9.overflow.1 sha256:728df7dc02dabc75973051a6f5827946263612a4ca26ea4d5a1db6303c6a0830
+intros
+omega
+
+-- @goal frame::read_word#s10.overflow.1 sha256:a925c94371083c3731844323e6e0baf84e480d1b564703e3c7411d76657cd89f
+intros
+omega
+
+-- @goal frame::read_word#s11.shift.1 sha256:737a62e456bb7e57418e0a5d685d8c54e2abc3cfe2f68caad9d1fb4a8f608073
+intros
+grind
+
+-- @goal frame::read_word#s15.overflow.1 sha256:e533f79b443c5fdb7bfebcc6bf6a9a8f6bbe1853db8c3a6a19eec602c070308e
+intros
+omega
+
+-- @goal frame::read_word#s17.postcondition.1 sha256:46a2cdce67e06158a9ed7984878de3fbd13114e628479ea076c366a3b3f6a58f
+intros
+grind

@@ -1,0 +1,7 @@
+-- @goal literal::hex_digit#d.spec_wf.1 sha256:625ada83ff460d4b177eb2bc9f6d4383ba80c25ab7e32d4236cd1db763c73a99
+intros
+first | omega | grind
+
+-- @goal literal::hex_digit#d.spec_wf.2 sha256:aa1520c02e676e1d70e36b4720005e95372dbd4ba978bbfe199812b8e09f6ccf
+intros
+first | omega | grind

@@ -1,0 +1,9 @@
+-- @goal payload::valid_utf8#s1.postcondition.1 sha256:57d421e5e3edd4e8fea4e93ff2c355341ffdf43320262d25afdbca22cd6a16fa
+intros
+subst_vars
+simp_all <;> omega
+
+-- @goal payload::valid_utf8#s1.postcondition.2 sha256:f29e2ecd504682c80f52e2184555eba9c44be56a8c7baa3c2791a138bd4021f2
+intros
+subst_vars
+omega

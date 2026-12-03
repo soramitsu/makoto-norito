@@ -1,0 +1,31 @@
+-- @goal payload::write_bool#d.spec_wf.1 sha256:065abaa689c03cea1c1290fb302f15aa7827fcfd36fe6b10bc117feee612d6fa
+intros
+grind [MakotoPkg.m_payload.sf_wrote]
+
+-- @goal payload::write_bool#s4.postcondition.1 sha256:4ebee166fd160db53eb048188b408f8bdf2943f5e8978e794261212fe82286cf
+intros
+subst_vars
+simp_all
+
+-- @goal payload::write_bool#s5.bounds.1 sha256:bcc24f1f500c80dc6c70398b9a7ed06df7e3d51e62551b68b1d41a2f22b2dc61
+intros
+subst_vars
+simp_all
+
+-- @goal payload::write_bool#s10.overflow.1 sha256:c63a681321a902c320461cefa05355d363eb1e7377b9040700cb6a98ec4bb49f
+intros
+omega
+
+-- @goal payload::write_bool#s12.postcondition.1 sha256:965bb5dea64b8a5fe9d8dd2faeaae5f74f97dd42eba3b2f5906fcf70454f3963
+intro x0_out x0_at x0_value t0_0 t1_0 t3_0 t4_0 t4_1 t4_2 x1_out t5_0 t6_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
+subst h21
+subst h19
+subst h17
+subst x0_at
+dsimp only
+refine ⟨⟨⟨?_,fun i hi outside => ?_⟩,rfl⟩,?_⟩
+· rw [Makoto.Seq.len_update]
+  omega
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+· rw [Makoto.Seq.get_update_hit _ _ (by omega) h9]
+  grind

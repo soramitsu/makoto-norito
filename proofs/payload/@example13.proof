@@ -1,0 +1,18 @@
+-- @goal payload::@example13#d.example.1 sha256:d3dd885eed26ffe07d88a6f12db1102cd33a39f048c0c9730bf7caf5dc404d25
+intros
+ukehi_compute
+
+-- @goal payload::@example13#d.example.2 sha256:c26f2b468ebdd87813dfb0cacc77dde99ccf098bde204d438efd9e89f2b7ae1d
+have read0 : MakotoPkg.m_payload.sf_le_value (List.replicate 16 0) 0 8 = 0 := by
+  iterate 8 rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_neg (by decide +kernel)]
+  rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_pos (by decide +kernel)]
+  decide +kernel
+have read8 : MakotoPkg.m_payload.sf_le_value (List.replicate 16 0) 8 8 = 0 := by
+  iterate 8 rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_neg (by decide +kernel)]
+  rw [MakotoPkg.m_payload.sf_le_value, dif_pos ⟨by ukehi_finite, by decide +kernel⟩, dif_pos (by decide +kernel)]
+  decide +kernel
+dsimp only
+rw [read0, show (0 : Int) + 8 = 8 by rfl, read8]
+unfold MakotoPkg.m_payload.sf_wrote
+simp only [Makoto.Seq.forall_cells_and]
+decide +kernel

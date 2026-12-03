@@ -1,0 +1,7 @@
+-- @goal payload::@example20#d.example.1 sha256:3bb179b65c4e53a5a6994c921a6bfe14656b5f3ba0f10f42b5e3102de82295a2
+intros
+ukehi_compute
+
+-- @goal payload::@example20#d.example.2 sha256:489cb838b168e82bb8526713dec03b0fd49df634d8af158cc3815909f183679a
+intros
+simp_all [Makoto.Seq.len_cons, Makoto.Seq.len_nil] <;> omega

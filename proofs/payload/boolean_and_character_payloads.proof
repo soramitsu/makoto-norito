@@ -1,0 +1,59 @@
+-- @goal payload::boolean_and_character_payloads#s9.assert.1 sha256:19b8ad6dd36bcd86a72b9f2501156e83bab2c2f7ff313ca1b781fe0ce1ec32e9
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_b cr3 cw3_0 x2_wire t1_0 x0_c cr5 t2_0 x0_read_b cr7 t3_0 x0_read_c h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28
+clear h20 h25
+cases cr1 <;> cases cr3 <;> subst_vars <;> grind [Makoto.Seq.len_replicate, Makoto.toBool]
+
+-- @goal payload::boolean_and_character_payloads#s10.assert.1 sha256:9ba7e577c5d7128caa47b6ddfb307f847c82e853df0e2f62274d082069afed10
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_b cr3 cw3_0 x2_wire t1_0 x0_c cr5 t2_0 x0_read_b cr7 t3_0 x0_read_c h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29
+have ok := h16.symm.trans (h17.symm.trans h29.2)
+subst ok
+dsimp only at h14
+have first := h8.symm.trans (h9.symm.trans h29.1)
+subst first
+dsimp only at h6
+have byte := h14.1.1.1.1.2 0 (by grind) (Or.inl (by decide))
+rw [h7,h6.2] at byte
+have length : 5 ≤ Makoto.Seq.len x2_wire := by grind
+rw [h22,h21]
+cases cr5 with
+| none =>
+  dsimp only at h20
+  rw [h15] at length h20
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h20
+  rw [h15] at h20
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::boolean_and_character_payloads#s11.assert.1 sha256:291cc4775069d6a3ea957ae44255eced0b91d9e1ffd97034d7a2f89caceb5f8b
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_b cr3 cw3_0 x2_wire t1_0 x0_c cr5 t2_0 x0_read_b cr7 t3_0 x0_read_c h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30
+have ok := h16.symm.trans (h17.symm.trans h29.2)
+subst ok
+dsimp only at h14
+have length : 5 ≤ Makoto.Seq.len x2_wire := by grind
+rw [h27,h26]
+cases cr7 with
+| none =>
+  dsimp only at h25
+  rw [h15] at length h25
+  grind [MakotoPkg.m_payload.sf_word_width]
+| some word =>
+  dsimp only at h25
+  rw [h15] at h25
+  cases word
+  congr 2 <;> grind
+
+-- @goal payload::boolean_and_character_payloads#s20.assert.1 sha256:6ad011fa6bfc8e857f97c9be52ddb4d79da9f981a9c5ee8191198d33aa41f256
+intro x0_wire cr1 cw1_0 x1_wire t0_0 x0_b cr3 cw3_0 x2_wire t1_0 x0_c cr5 t2_0 x0_read_b cr7 t3_0 x0_read_c x0_bad_bool x0_surrogate cr14 t4_0 x0_rejected_b cr16 t5_0 x0_rejected_c cr18 cw18_0 x3_wire t6_0 x0_invalid h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53
+clear h6 h14 h20 h25
+have read : MakotoPkg.m_payload.sf_le_value x0_surrogate 0 4 = 55296 := by
+  rw [h34]
+  iterate 4 rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨by ukehi_finite,by decide +kernel⟩,dif_neg (by decide)]
+  rw [MakotoPkg.m_payload.sf_le_value,dif_pos ⟨by ukehi_finite,by decide +kernel⟩,dif_pos (by decide)]
+  decide +kernel
+have bad : Makoto.Seq.get x0_bad_bool 0 = 2 := by rw [h32]; rfl
+refine ⟨⟨?_,?_⟩,?_⟩
+· cases cr14 <;> grind
+· cases cr16 <;> grind
+· cases cr18 <;> grind

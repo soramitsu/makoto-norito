@@ -1,0 +1,9 @@
+-- @goal payload::fits#s2.overflow.1 sha256:938484af11cd248ba72a18047d81a97052796ec6f3fb2a5f55277bb0414aee32
+intros
+subst_vars
+simp_all <;> omega
+
+-- @goal payload::fits#s6.postcondition.1 sha256:e4ed4555350f79a8be85fa68199f4d84a6a3e6ec4e28bf81e6886d9f42bdb7fc
+intros
+subst_vars
+grind

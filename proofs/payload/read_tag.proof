@@ -1,0 +1,80 @@
+-- @goal payload::read_tag#d.spec_wf.1 sha256:60b3c9908065cf10fc22ade734d38bca19a8ae06dbf1424e68e9c878f99f0ec9
+intros
+omega
+
+-- @goal payload::read_tag#s4.postcondition.1 sha256:9471a1e62dd8fa6087c4b6dbe6eb24c1601d75aedaf1c7795fbd5320fd7f3da0
+intro x0_data x0_at x0_end x0_layout t0_0 t1_0 cr3 t2_0 h1 h2 h3 h4 h5 h6 h7 h8 h9
+have cap4 : MakotoPkg.m_payload.sf_capacity 256 4 = 4294967296 := by
+  ukehi_fold MakotoPkg.m_payload.sf_capacity
+  decide +kernel
+cases cr3 <;> subst_vars <;> grind [MakotoPkg.m_payload.sf_word_width, MakotoPkg.m_payload.sf_wrote, MakotoPkg.m_payload.sf_bytes_after_prefix, Makoto.Seq.get_update_hit, Makoto.Seq.get_update_miss, Makoto.Seq.len_update]
+
+-- @goal payload::read_tag#s14.postcondition.1 sha256:c2f26491c20774a7b6992281d81857547692b90c1ee61853ec30237ec8b48bed
+intro x0_data x0_at x0_end x0_layout t0_0 t1_0 cr5 t3_0 x0_word t5_0 t6_0 t7_0 t7_1 t7_2 t4_0 t4_1 t4_2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28
+have dense : x0_layout = MakotoPkg.m_payload.T_Layout.v_Dense := by grind
+subst x0_layout
+subst t3_0
+cases cr5
+· have ret := (h28 rfl).trans (h25 rfl)
+  subst ret
+  refine ⟨?_,fun bad => False.elim (bad rfl)⟩
+  rintro _ ⟨bounds,n,hn,fit,⟨limit,child⟩,encoded⟩
+  exact h8 ⟨bounds,n,hn,fit,⟨by omega,child⟩,encoded⟩
+· have eq := Option.some.inj (h11 rfl)
+  subst x0_word
+  have mid := (h27 rfl).trans (h23 rfl)
+  rcases h16 rfl with yes | no
+  · have ret := mid.trans ((h21 rfl yes).trans (h17 rfl yes))
+    subst ret
+    dsimp only at h8 ⊢
+    have fits := h15 rfl
+    rw [yes,h13 rfl] at fits
+    simp at fits
+    exact ⟨by omega,fun _ => h8.2,fun bad => False.elim (bad rfl)⟩
+  · have ret := mid.trans ((h22 rfl no).trans (h19 rfl no))
+    subst ret
+    refine ⟨?_,fun bad => False.elim (bad rfl)⟩
+    have uniquePrefix : ∀ (data : List Int) (start a b v w : Int) (compact : Bool),
+        MakotoPkg.m_payload.sf_prefix data start a compact v →
+        MakotoPkg.m_payload.sf_prefix data start b compact w → a = b ∧ v = w := by
+      intro data start a b v w compact hp hq
+      unfold MakotoPkg.m_payload.sf_prefix at hp hq
+      by_cases c : compact = true
+      · have digit : ∀ i x, MakotoPkg.m_payload.sf_var_bytes data i x →
+            (x < 128 ∧ Makoto.Seq.get data i = x) ∨
+            (128 ≤ x ∧ Makoto.Seq.get data i = 128 + x % 128 ∧
+              MakotoPkg.m_payload.sf_var_bytes data (i + 1) (x / 128)) := by
+          intro i x h
+          rw [MakotoPkg.m_payload.sf_var_bytes] at h
+          split at h <;> try contradiction
+          split at h <;> try contradiction
+          split at h
+          · exact Or.inl ⟨by omega, h⟩
+          · split at h
+            · exact Or.inr ⟨by omega, by assumption, h⟩
+            · contradiction
+        have inject : ∀ (k : Nat) (i x y : Int), 0 ≤ x → x < k →
+            MakotoPkg.m_payload.sf_var_bytes data i x →
+            MakotoPkg.m_payload.sf_var_bytes data i y → x = y := by
+          intro k
+          induction k with
+          | zero => intros; omega
+          | succ k ih =>
+            intro i x y hx hk px py
+            rcases digit i x px with xs | ⟨xb, xe, xp⟩
+            · have := digit i y py
+              omega
+            rcases digit i y py with ys | ⟨yb, ye, yp⟩
+            · omega
+            have := ih (i + 1) (x / 128) (y / 128) (by omega) (by omega) xp yp
+            omega
+        have eq := inject (v.toNat + 1) start v w hp.1.2 (by omega)
+          (hp.2.1 c).2 (hq.2.1 c).2
+        exact ⟨by rw [(hp.2.1 c).1, (hq.2.1 c).1, eq], eq⟩
+      · exact ⟨(hp.2.2 c).1.trans (hq.2.2 c).1.symm, (hp.2.2 c).2.symm.trans (hq.2.2 c).2⟩
+    rintro _ ⟨_,n,_,_,⟨limit,_⟩,encoded⟩
+    have eq := uniquePrefix _ _ _ _ _ _ _ h8.2 encoded
+    have test := h15 rfl
+    rw [no,h13 rfl] at test
+    simp at test
+    omega

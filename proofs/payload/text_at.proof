@@ -1,0 +1,11 @@
+-- @goal payload::text_at#d.spec_wf.1 sha256:c9ef77af2b818390205eca71cbb56b9081167b1a428d1c5bb7d5df941643c5e3
+intros
+omega
+
+-- @goal payload::text_at#d.spec_wf.2 sha256:80686db5576a37437fb10e857d8393a501224717aab03cc0c1ee52fd2faa9801
+intros
+omega
+
+-- @goal payload::text_at#d.spec_wf.3 sha256:e978681effb0293598d9de0e77e196bdaed0cca52098d9014a8876c6958b7ba3
+intros
+omega

@@ -1,0 +1,129 @@
+-- @goal text::copy#d.spec_wf.1 sha256:8959c24090d56735171b68eada0e0a53b4fb4eef54f70a06d8f117590a1f2dc3
+intros
+first | omega | grind only
+
+-- @goal text::copy#d.spec_wf.2 sha256:7bbceb49d4f277735a17f2c5e9e4dae8322094689429684e1d3934b7145ffefd
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.invariant_entry.1 sha256:e4f9b83ab8b2f0d08f30b4c6da11afc1a7e3f6abe47f39c7e6d2c6be6c3c4ac8
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.1 sha256:800b53f1c9d627c2b72f40849a4eaf0c980c4b3a6b526c438d0c53ae9f1016c7
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.2 sha256:a9a06e8a77ebc6c6f261646fde629de64f03577eeeb14f00ae1a5797521330d9
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.invariant_entry.2 sha256:5123c837345fe3abc9fd8f76e9d9bf29524a88aee0fab445d76a81d51db724a2
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.3 sha256:1224ff8effbcdf63cc308cea27fa463dbfc651545c23c5f026adde655336836c
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.4 sha256:1224ff8effbcdf63cc308cea27fa463dbfc651545c23c5f026adde655336836c
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.invariant_entry.3 sha256:6246f5691cd394cac35486fa1fee0f6552b3c774b299428f9a38cf54b9a5ce84
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.5 sha256:d855dc8073224a4f7ecdccc76fd9f228db4067e84391becb9353e2ee99ad6e51
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.6 sha256:3c9ca7f12a8519c26d8f03c62f225373d35182969124ba7c20a00e03c04b2764
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.7 sha256:95aa2a325ced5fb5180f2631870a2998e288f200dc13223439d162c0c461ce09
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.8 sha256:3d2669e41efc8e2ab9d945f4ea8221e997a6c073ac828a26a70437b35d892909
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.invariant_preserved.1 sha256:5eefda990c6678969e11237e7bf1e85e630c1c2855642e14bec1c3c6281e657d
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.9 sha256:3a700fcea81211db643d8d62be74eb6e3f1bb77932b1e4e87c3e61dcc692623d
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 x2_out t5_0 t6_0 x2_i b0_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+rw [h26, Makoto.Seq.len_update]
+omega
+
+-- @goal text::copy#s1.spec_wf.10 sha256:9ae9dcca0cffc13a7ae1887a3f2aa1f210c98925ea4f332a9574d2150247b354
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.invariant_preserved.2 sha256:deb3bd3924cef9db946648a24bb4622f10c84490648fddea623d2d3296f7777f
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 x2_out t5_0 t6_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34
+intro j hj
+rw [h26]
+by_cases last : j = x1_i
+· rw [show x0_at + j = t2_0 by omega, Makoto.Seq.get_update_hit _ _ (by omega) (by omega), h24, show t3_0 = j by omega]
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h12 j (by omega)
+
+-- @goal text::copy#s1.spec_wf.11 sha256:61500c4c348f6d9b9723634993faba90fa22a97f52962004e45b163a27304b07
+intros
+first | omega | grind only
+
+-- @goal text::copy#s1.spec_wf.12 sha256:bd6a2e07bc3a57ac3de3fffabb1baddba05e830d99dd0bc7fac263344c726e34
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 x2_out t5_0 t6_0 x2_i b1_j h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37
+rw [h26, Makoto.Seq.len_update] at h36
+omega
+
+-- @goal text::copy#s1.invariant_preserved.3 sha256:e29797f858e8ffe88581b2d69d428e7897e97b5d46b38406e871e3f0c17ce533
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 t1_0 t2_0 t3_0 t4_0 x2_out t5_0 t6_0 x2_i h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35
+intro j hj outside
+rw [h26, Makoto.Seq.get_update_miss _ _ (by omega)]
+apply h13
+· rw [h26, Makoto.Seq.len_update] at hj
+  omega
+· omega
+
+-- @goal text::copy#s1.termination.1 sha256:9194d929acebc3e7b876a553fd09b812956287c06c182af5c3d308ab66fb3a05
+intros
+first | omega | grind only
+
+-- @goal text::copy#s3.overflow.1 sha256:5005cb8076bd1378e8c2b98a0cc3c49a7c8957dfbbe782fc9d243c9774ef29af
+intros
+first | omega | grind only
+
+-- @goal text::copy#s4.bounds.1 sha256:783f40458a1c88593125da4452d6411bc7ad841a9f14fa28b6edce09b8094625
+intros
+first | omega | grind only
+
+-- @goal text::copy#s5.bounds.1 sha256:f8c41a3c93e65dc1b69b41aed15052cd4c9452fe23acff75144833086df19066
+intros
+first | omega | grind only
+
+-- @goal text::copy#s9.overflow.1 sha256:10017dac7bf5e1ac6db61044f69c034887c96fcdb77cf24ab23d53d55ddb94cf
+intros
+first | omega | grind only
+
+-- @goal text::copy#s11.postcondition.1 sha256:c5203b1500c7c5efcc35ee563486a5ec891a0f8d94f49c48ed7b423f5e2d099f
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+have done : x0_count ≤ x1_i := by grind
+apply Makoto.Seq.ext
+· rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega), Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+  omega
+· intro i hi hi'
+  rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi'
+  rw [Makoto.Seq.get_subrange _ (by omega) hi (by omega), Makoto.Seq.get_subrange _ (by omega) hi (by omega), Int.zero_add]
+  exact h12 i (by omega)
+
+-- @goal text::copy#s11.postcondition.2 sha256:c83d99e8cc94eb6e282855bf66ff478cf03ae94922359837772addb78f8c9e65
+intro x0_out x0_at x0_input x0_count x0_i x1_out x1_i t0_0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+have done : x0_count = x1_i := by grind
+unfold MakotoPkg.m_payload.sf_wrote
+simp only [done]
+grind
