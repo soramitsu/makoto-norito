@@ -209,7 +209,7 @@ have enough := of_decide_eq_false ((h39 notFull).symm.trans ((h40 notFull).symm.
 rw [h37 notFull] at enough
 have start := h53.2.1
 subst_vars
-try simp only [Makoto.Seq.len_update] at *
+simp only at *
 omega
 
 -- @goal frame::write_frame#s33.spec_wf.19 sha256:8176addd4909293d2a3e5a98bd9c0be7cd947669829b83c1f169df65efd45b14

@@ -137,7 +137,7 @@ cases x0_magic with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.1.1.2.1.1.1.1.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, h12] at wrong
 
 -- @goal frame::rejects_malformed_frames#s28.bounds.1 sha256:744e089edce470b2000e6f79cdb5da705d49599ddd5ee1c6fb2186f85ac3d9d1
 intros
@@ -165,7 +165,7 @@ cases x0_major with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.1.1.2.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at wrong
 
 -- @goal frame::rejects_malformed_frames#s35.bounds.1 sha256:054634ec399a9dae287dfe7997b78f7b0e958db4a121ade619f67af0abdbef60
 intros
@@ -193,7 +193,7 @@ cases x0_minor with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at wrong
 
 -- @goal frame::rejects_malformed_frames#s42.bounds.1 sha256:deb2ea3630e19e3193997653304e61dc82b765aaa19f60d5113cc82566940279
 intros
@@ -215,7 +215,7 @@ cases x0_dense_flags with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at wrong
   dsimp only at h13
   have original := h13.1.1.1.1.1.2
   have layout := h13.1.1.1.1.2
@@ -248,7 +248,7 @@ cases x0_unknown_flags with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at wrong
 
 -- @goal frame::rejects_malformed_frames#s54.bounds.1 sha256:895206d21929295c5622101909d5a6a1abe12f9fc3f32e2281185a17aff9d3bf
 intros
@@ -276,7 +276,7 @@ cases x0_compressed with
     unfold MakotoPkg.m_frame.sf_valid at v
     exact Classical.byContradiction (fun missing => v.1 (.inr missing))
   have wrong := (getMeta rejected).1.1.1.2
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at wrong
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at wrong
 
 -- @goal frame::rejects_malformed_frames#s61.bounds.1 sha256:23d3725ee5369b4c495dfbf0d6431d2120dd94b48d11aad5de35fcfed47400a1
 intros
@@ -350,9 +350,9 @@ cases x0_padding with
   unfold MakotoPkg.m_frame.sf_valid at rejected
   have pad := (rejected.2 rejected.1).1.2
   unfold MakotoPkg.m_frame.sf_declared at pad
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at pad
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at pad
   have bad := pad.2 47 (by decide +kernel)
-  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12, Makoto.Seq.len_replicate] at bad
+  simp +decide [Makoto.Seq.get_update, Makoto.Seq.len_update, h12] at bad
 
 -- @goal frame::rejects_malformed_frames#s75.bounds.1 sha256:74fb192e3839d19bc3a163b410c64c46c145b87c26db9855b1558e8c2beae067
 intros

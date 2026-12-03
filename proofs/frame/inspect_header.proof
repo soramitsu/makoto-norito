@@ -142,7 +142,7 @@ intros
 expose_names
 have lt := of_decide_eq_true (h137.symm.trans h138)
 subst_vars
-try simp only [Makoto.Seq.len_update] at *
+simp only at *
 omega
 
 -- @goal frame::inspect_header#s87.bounds.1 sha256:e757b949fc847d4e4da67c93e146fd58aabd2d1ea50a7f7d4e9668b3992480c1
@@ -150,7 +150,7 @@ intros
 expose_names
 have lt := of_decide_eq_true (h137.symm.trans h138)
 subst_vars
-try simp only [Makoto.Seq.len_update] at *
+simp only at *
 omega
 
 -- @goal frame::inspect_header#s89.bounds.1 sha256:2030a1b2e6f0f65bd494cbbd1a24bd04c8dce3de099c79cea344bc2fe65b1a83
@@ -159,7 +159,7 @@ expose_names
 have lt := of_decide_eq_true (h137.symm.trans h138)
 have size : Makoto.Seq.len x0_schema = 16 := by grind
 subst_vars
-try simp only [Makoto.Seq.len_update] at *
+simp only at *
 omega
 
 -- @goal frame::inspect_header#s94.postcondition.1 sha256:924ee43a52b26bf3912ede0a2a3e6b450b085fe95de4cad836eed5b97fd1c38c

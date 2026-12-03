@@ -4,7 +4,9 @@ The library implements the uncompressed binary codec and checksummed text litera
 
 ## Scope
 
-Kamotsu generates the obligations from the entire library and both local dependencies. The current source generates 2,747 obligations, including tests and examples. The counts describe the requested checks. The release gate and independent replay determine whether they pass.
+The December 3, 2026 source release proved all **2,747 obligations** across the library, both local dependencies, tests and examples. No obligations were assumed or left open. The proof terms use only Lean’s standard `Classical.choice`, `Quot.sound` and `propext` axioms.
+
+Independent `kamotsu verify` regenerated all 2,747 goals, accepted every proof without search or cached verdicts, and reproduced the canonical Core artifact byte for byte. All three verification policies passed at stage S0.
 
 | Source modules | Obligations | What to inspect |
 | --- | ---: | --- |
@@ -15,14 +17,21 @@ Kamotsu generates the obligations from the entire library and both local depende
 | [literal](src/literal.spec.mkt) | 264 | Formatting and parsing, body offsets and CRC-16 |
 | [text](src/text.spec.mkt) | 77 | Owned validated bytes, assignment and writes |
 | [sha256](src/sha256.spec.mkt) | 25 | Domain-separated root type identity |
-| [sha2 and sha512](https://github.com/soramitsu/makoto-sha2/tree/main/src) | 638 | Hash state, blocks, padding and digest output |
-| [simdutf8](https://github.com/soramitsu/makoto-simdutf8/tree/main/src) | 305 | Word-based UTF-8 acceptance predicate |
+| [sha2 and sha512](https://github.com/soramitsu/makoto-sha2/tree/c73c4b95582a65b002f4da47168ea0c6725b7fe8/src) | 638 | Hash state, blocks, padding and digest output |
+| [simdutf8](https://github.com/soramitsu/makoto-simdutf8/tree/09845600b07faa44e04d6ef9d793fef046bf02f1/src) | 305 | Word-based UTF-8 acceptance predicate |
 
 The statements in the source contracts define functional correctness. In particular, SHA and UTF-8 checks refer to the included algorithm models. Rust interoperability is tested separately. Source verification bounds each slice at 65,535 bytes. The package disallows unproved assumptions and requires verified dependencies.
 
 ## Reproduce
 
-Run from the Makoto repository root with the pinned Lean toolchain installed.
+Run from the Makoto repository root with the three sibling packages under `libraries/` and Lean 4.30.0 installed. The links in the table pin the dependency revisions used for this check.
+
+| Identity | Digest |
+| --- | --- |
+| Ofuda certificate | `sha256:b314a040ad03483a5c86c60d7ef5a00d1af2ff139e386a989b19ed50aede4cf6` |
+| Makoto toolchain build | `sha256:5ae9d599fa036b96146a7d094688df84341fb24e53550fcb4502ab8831f29fc8` |
+| Source tree including dependencies | `sha256:96f72271f72daf68df85f85274468884a716c06266a41fbafa200ba87a462f23` |
+| Canonical Core | `sha256:c4c98a9336d27b6b71d94e35dfc861864cf3534996db67dce8f5e918b8212620` |
 
 ```sh
 cargo build --release --locked -p kamotsu
@@ -43,7 +52,9 @@ This [Makoto](https://github.com/soramitsu/makoto) source library uses the packa
 
 ```sh
 git clone https://github.com/soramitsu/makoto-sha2.git sha2
+git -C sha2 checkout --detach c73c4b95582a65b002f4da47168ea0c6725b7fe8
 git clone https://github.com/soramitsu/makoto-simdutf8.git simdutf8
+git -C simdutf8 checkout --detach 09845600b07faa44e04d6ef9d793fef046bf02f1
 git clone https://github.com/soramitsu/makoto-norito.git norito
 kamotsu --package norito check
 kamotsu --package norito test
