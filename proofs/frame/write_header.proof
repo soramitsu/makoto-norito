@@ -335,7 +335,7 @@ subst_vars
 try simp only [Makoto.Seq.len_update] at *
 omega
 
--- @goal frame::write_header#s40.invariant_entry.2 sha256:04fe82f2485c7db7c01cf8d3c06004542e5915d6ed2477826672f2677005b6cb
+-- @goal frame::write_header#s40.invariant_entry.2 sha256:85dd670f4db36f361107985ab06071508dc092a5a804861645f81523094d93e9
 intros
 expose_names
 subst_vars
@@ -381,7 +381,7 @@ have schemaEq : ∀ i : Int, 0 ≤ i ∧ i < 16 →
   simp at h57
   exact h54 i (by omega)
 obtain ⟨⟨⟨⟨⟨_,m0⟩,m1⟩,m2⟩,m3⟩,m4⟩ := h53.1
-unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
+unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_bounded_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
 rw [cells 0 (by decide) (by decide), cells 1 (by decide) (by decide),
     cells 2 (by decide) (by decide), cells 3 (by decide) (by decide),
     cells 4 (by decide) (by decide), cells 5 (by decide) (by decide),
@@ -529,7 +529,7 @@ subst_vars
 try simp only [Makoto.Seq.len_update] at *
 omega
 
--- @goal frame::write_header#s40.invariant_preserved.2 sha256:dfe85ae3ec0273f8a35c8618e2232a46d5d319e4d1a7633875769aae5e8a6fbc
+-- @goal frame::write_header#s40.invariant_preserved.2 sha256:abc51384d552125e1cbb91bc01fae1a8bf0f6c8c0df4145ac6b24e8568b36455
 intros
 expose_names
 subst_vars
@@ -562,8 +562,8 @@ have sameHeader {a b schema : List Int}
     (hdr : MakotoPkg.m_frame.sf_metadata a schema) :
     (MakotoPkg.m_frame.sf_metadata b schema ∧ MakotoPkg.m_frame.sf_declared b = MakotoPkg.m_frame.sf_declared a) ∧ MakotoPkg.m_frame.sf_word b 23 8 = MakotoPkg.m_frame.sf_word a 23 8 := by
   have packed := sameWord ha hb la lb (fun j lo hi => cells j (by omega) (by omega))
-  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic at hdr
-  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_bounded_metadata MakotoPkg.m_frame.sf_magic at hdr
+  unfold MakotoPkg.m_frame.sf_metadata MakotoPkg.m_frame.sf_bounded_metadata MakotoPkg.m_frame.sf_magic MakotoPkg.m_frame.sf_declared
   have schemaEq : ∀ i : Int, 0 ≤ i ∧ i < 16 → Makoto.Seq.get b (6 + i) = Makoto.Seq.get schema i := by
     intro i hi
     rw [← cells (6 + i) (by omega) (by omega)]

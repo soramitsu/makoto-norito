@@ -41,3 +41,15 @@ first | omega | grind
 -- @goal frame::inspect_header#d.spec_wf.11 sha256:24da7687c6768d60bee34c6f37dd4512f767574929e414fc87266a7f26bd06e3
 intros
 first | omega | grind
+
+-- @goal frame::inspect_header#s1.postcondition.1 sha256:90cd59482b7023f68b4d8c00d65a09faab1a82984f0a99d7a27c1c785a00941e
+intro x0_input x0_schema cr0 t0_0 h1 h2 h3 h4 h5
+subst t0_0
+cases cr0 with
+| none => exact h4
+| some header =>
+  obtain ⟨⟨⟨⟨metadata,size⟩,layout⟩,word⟩,crc⟩ := h4
+  have admitted := metadata
+  obtain ⟨⟨⟨⟨⟨⟨data,schema⟩,magic⟩,zero⟩,_⟩,bytes⟩,_⟩ := metadata
+  obtain ⟨⟨⟨⟨⟨_,first⟩,second⟩,third⟩,fourth⟩,last⟩ := magic
+  exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨data,schema⟩,size⟩,first⟩,second⟩,third⟩,fourth⟩,last⟩,zero⟩,bytes⟩,admitted⟩,layout⟩,word⟩,crc⟩

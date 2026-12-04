@@ -1,0 +1,11 @@
+-- @goal frame::continued#d.refinement.1 sha256:be87fa9f9c42b799bd63df71e2814a9df549c2d823a1ec46970755d6bdb9e9d1
+intro x0_previous x0_data x0_start x0_end h1 h2 h3
+split
+· exact h1
+· unfold MakotoPkg.m_frame.sf_step
+  have last : ∀ x : Int, 0 ≤ MakotoPkg.m_frame.sf_nibble x ∧ MakotoPkg.m_frame.sf_nibble x ≤ 18446744073709551615 := by
+    intro x
+    unfold MakotoPkg.m_frame.sf_nibble
+    exact ⟨Makoto.Word.le_bxor (by decide), Makoto.Word.bxor_le (by decide)⟩
+  have ⟨lo,hi⟩ := last (MakotoPkg.m_frame.sf_nibble (Makoto.bxor 64 false (18446744073709551615 - MakotoPkg.m_frame.sf_continued x0_previous x0_data x0_start (x0_end-1)) (Makoto.Seq.get x0_data (x0_end-1))))
+  constructor <;> omega
