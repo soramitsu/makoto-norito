@@ -1,0 +1,42 @@
+-- @goal frame::segmented_checksum_has_identical_crc_across_each_join#s12.assert.1 sha256:a1ecc274005e58c06a5640ecb83978ce9a259321f56c65306002af89fc5bba3a
+have merge {d : List Int} (wf : ∀ i : Int, 0 ≤ i → i < Makoto.Seq.len d → 0 ≤ Makoto.Seq.get d i ∧ Makoto.Seq.get d i ≤ 255)
+    {p r a b : Int} (hp : 0 ≤ p ∧ p ≤ 18446744073709551615)
+    (hr : 0 ≤ r ∧ r ≤ 18446744073709551615) (ha : 0 ≤ a) (hab : a ≤ b)
+    (hrun : r = MakotoPkg.m_frame.sf_continued p d a b) :
+    ∀ k : Nat, b + (k : Int) ≤ Makoto.Seq.len d →
+      MakotoPkg.m_frame.sf_continued r d b (b+k) = MakotoPkg.m_frame.sf_continued p d a (b+k) := by
+  intro k
+  induction k with
+  | zero =>
+    intro bound
+    simp at bound ⊢
+    rw [MakotoPkg.m_frame.sf_continued.eq_1 r d b b, dif_pos ⟨⟨hr,wf⟩,by omega⟩, dif_pos rfl]
+    exact hrun
+  | succ k ih =>
+    intro bound
+    have prv := ih (by omega)
+    have back : b + (↑(k+1) : Int) - 1 = b + k := by omega
+    rw [MakotoPkg.m_frame.sf_continued.eq_1 r d b (b+↑(k+1)), dif_pos ⟨⟨hr,wf⟩,by omega⟩, dif_neg (by omega)]
+    rw [MakotoPkg.m_frame.sf_continued.eq_1 p d a (b+↑(k+1)), dif_pos ⟨⟨hp,wf⟩,by omega⟩, dif_neg (by omega),back,prv]
+intros
+expose_names
+have ok := of_decide_eq_true (h6.symm.trans h7)
+rw [h12 h11] at h10
+subst cr4
+dsimp only at h9
+have first := h16.trans ((h14 h11).trans h9.2)
+have wf : ∀ i : Int, 0 ≤ i → i < Makoto.Seq.len x0_wire → 0 ≤ Makoto.Seq.get x0_wire i ∧ Makoto.Seq.get x0_wire i ≤ 255 := by
+  rw [h2.1]; exact h2.2
+have joined := merge wf (by decide : 0 ≤ (0 : Int) ∧ (0 : Int) ≤ 18446744073709551615) h17 (by decide : (0 : Int) ≤ 0) h5.1 first (9-x1_join).toNat (by omega)
+rw [show x1_join + ((9-x1_join).toNat : Int) = 9 by omega] at joined
+rw [h21,h20]
+cases cr10 with
+| none => dsimp only at h19; omega
+| some v =>
+  dsimp only at h19
+  rw [h19.2,joined]
+  rw [h1] at wf ⊢
+  iterate 9
+    rw [MakotoPkg.m_frame.sf_continued, dif_pos ⟨⟨by decide,wf⟩,by decide⟩, dif_neg (by decide)]
+  rw [MakotoPkg.m_frame.sf_continued, dif_pos ⟨⟨by decide,wf⟩,by decide⟩, dif_pos (by decide)]
+  decide +kernel

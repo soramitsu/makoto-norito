@@ -1,0 +1,5 @@
+-- @goal frame::@example14#d.example.1 sha256:860975946b8bd1db26c71a3b5ea87550849db23cda5f700fba197323342dc530
+decide +kernel
+
+-- @goal frame::@example14#d.example.2 sha256:04c88fe9090ee57a55c728ddcba219f066b06d8e032b1ec7d475fd1beed6f31e
+decide +kernel

@@ -1,0 +1,35 @@
+-- @goal frame::bounded_metadata#d.spec_wf.1 sha256:0e64991d03242756fd25ea1cd0e93c9c9e68218d7fca698a7190dcc07dd209cf
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.2 sha256:38e66bd312b44def7b4824a3dbb67b7581913f7c995715489a26c9a02c19d025
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.3 sha256:a9f83e2b5c20aa92e9a325d51997b68350e97cdf60667cb16921c4565acc74e9
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.4 sha256:86bb8f32fd97375e239badae4ca8e4ffdcf60d7ac7bc95693e6a9f690a5af614
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.5 sha256:adea618a71953bbc8e09a885f82a5e7bd0d3c3cb22bb0e959c37fcfe4d69318a
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.6 sha256:ad9b8c28f237945b485dee5535100900c5a57a157430d9bebf53f356c8360722
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.7 sha256:a21a6dcfc5409878c60527042d827aa2466f881b66ae8ff2103af532255c5568
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.8 sha256:32dd80543002b622f4315cd883fb7f832b0a6b57eda167b42fdad8a7e2ad785a
+intros
+first | omega | grind
+
+-- @goal frame::bounded_metadata#d.spec_wf.9 sha256:891c9ec3273ec3d76cd5d949e2ff366ed1a19123ffc407e6a276e03b4ef93ae6
+intros
+first | omega | grind

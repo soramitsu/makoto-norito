@@ -276,6 +276,16 @@ pub fn extend_crc_range(previous: u64, data: &[u8], start: usize, end: usize) ->
         None => end < start || end > data.len(),
     };
 
+const STREAMED_HEADER: [u8; 40] = [
+    78, 82, 84, 48, 0, 1,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+    3, 0, 0, 0, 0, 0, 0, 0,
+    7, 0, 0, 0, 0, 0, 0, 0,
+    0,
+];
+const STREAMED_METADATA: Header = Header { layout: Layout::Dense, size: 3, checksum: 7 };
+
 example payload_start(Layout::Fixed, 16) == 48;
 example payload_start(Layout::Dense, 16) != 48;
 example seal_frame([1] => [1], [], Layout::Fixed, 1, 1) == None;
@@ -286,5 +296,9 @@ example open_frame([], 0, [], 1) == None;
 example open_frame([], 0, [], 1) != Some(Frame { start: 40, layout: Layout::Fixed });
 example inspect_header([], []) == None;
 example inspect_header([], []) != Some(Header { layout: Layout::Compact, size: 0, checksum: 0 });
+example inspect_header_bounded(STREAMED_HEADER, [0u8; 16], 3) == Some(STREAMED_METADATA);
+example inspect_header_bounded(STREAMED_HEADER, [0u8; 16], 2) != Some(STREAMED_METADATA);
 example extend_crc(u64::MAX, 0) == u64::MAX;
 example extend_crc(u64::MAX, 0) != 0;
+example extend_crc_range(u64::MAX, [153, 0, 85], 1, 2) == Some(u64::MAX);
+example extend_crc_range(u64::MAX, [153, 0, 85], 1, 2) != Some(0);

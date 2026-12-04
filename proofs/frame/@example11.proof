@@ -1,5 +1,7 @@
--- @goal frame::@example11#d.example.1 sha256:aa171c927d7e2cae221c8343e16e426ae409ddb5ccf3482c9f7fb5e2f38000db
-decide +kernel
+-- @goal frame::@example11#d.example.1 sha256:2d01673bb3c7faff72f7b131debaf79500325efac9443ebc366f9907735c1d24
+first | decide +kernel | ukehi_finite
 
--- @goal frame::@example11#d.example.2 sha256:cc63fc0f1439407aef6209307a8d1d350aa08d2659c538b60cfaab7189411ac7
-decide +kernel
+-- @goal frame::@example11#d.example.2 sha256:106f9773db08c3594ab4214ad721cf3a441bb7b003bfd8b1a626e421f5195779
+simp only [MakotoPkg.m_frame.sf_bounded_metadata,MakotoPkg.m_frame.sf_declared,MakotoPkg.m_frame.sf_magic]
+repeat' (rw [MakotoPkg.m_frame.sf_word]; simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos,dif_neg])
+first | ukehi_finite | decide +kernel

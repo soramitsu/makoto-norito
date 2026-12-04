@@ -1,0 +1,259 @@
+-- @goal frame::inspect_header_bounded#d.spec_wf.1 sha256:3f4e541bc134ed070005b3f9f11cec4e363b20b9a8b3d3701db2eef1e4fbcae8
+intros
+expose_names
+have header := h8.1
+have enough := header.1.1.1.1.1.1
+omega
+
+-- @goal frame::inspect_header_bounded#d.spec_wf.2 sha256:b3c0a3d3cdab51a7f456f5b81c7eb6c7666c0151f142ab23523fcf64b117af84
+intros
+expose_names
+have header := h8.1.1
+have enough := header.1.1.1.1.1.1
+omega
+
+-- @goal frame::inspect_header_bounded#d.spec_wf.3 sha256:c353511038d23beeef6bb4d435c4bc9ed7a9e48f7e6577beb4310de72e4d2f38
+intros
+expose_names
+have header := h8.1.1.1
+have enough := header.1.1.1.1.1.1
+omega
+
+-- @goal frame::inspect_header_bounded#s9.postcondition.1 sha256:a61d40d2d8212653bf183f2f05b3a52d5a34de0b26230528f500ef02f5c19a75
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s10.bounds.1 sha256:0c23e3bd5ec35205440a7e71a1e59692c63290b76c6797a26ecf6a4c07f52a6d
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s15.bounds.1 sha256:3bf6d4130305784cf751337957c7b487ad9c67f45fc24ee3c8e8d452f6c67778
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s21.bounds.1 sha256:32cfd84ecbb814e1e506f39f5a4ab08b29190b7684babe74a212011a715e0c71
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s27.bounds.1 sha256:ff298ba42c4a0feada6fd0bbedc95468f47f1667e065a88f976701052c8b66ef
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s33.bounds.1 sha256:0507a6d9835ab3c125fe3971e2e516bc3c31a99c14a707952f0a4f854b6300d3
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s39.bounds.1 sha256:f9cc63bc5447017d328ead6b96652a8cbb0d70e7371d36a4c51c348d8e68d053
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s45.postcondition.1 sha256:2a04db30aa325c771041343e6cef95635f21defbcc01e6103e63135e1803332a
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s46.bounds.1 sha256:7458f4a025b1264b4c8e0d3efd0065415d0305bc2b6f72d173169606b5c011fa
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s48.bounds.1 sha256:b0a4f2d11597a37ebf5f3ebc483f3d09517541a7eb2a551802b3912917766d99
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s73.postcondition.1 sha256:ec089b9c78b6eefc919f9e78e6024b2d3c228cf876d9ae02572c0bd60cebad86
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s84.invariant_entry.1 sha256:2f789dba5e533ac20eff4389d6e50807a840f451327a0bee1bd042ca6fddf88e
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.1 sha256:3b289b1d07d31707a95e5bc1d6488eaee1f5c975edc8e8323db70adaf21cfbe4
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.2 sha256:2210cc3fba0f0c4daf3a112f721cccb2677c7d4c28714ed5f68be97cb2896e5d
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.invariant_entry.2 sha256:ee8d3939ba0a0b2f5f205ef78f06c515694a077697ac92b7de010a532d42ba1c
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.3 sha256:ce2274d25df56cdba11c3142001cb1ae322ebf6df4a94d2f65a5d0856887f1c4
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.4 sha256:750bf5359c9e20eb63d8f711e8068c65628f094b6d1bc4bc7799d051474d39ee
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.invariant_preserved.1 sha256:ab2a9b3ca507e7e70c723b358115929e4ea71e9d7ccc33bd95e1e7b4f96f4b0c
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.5 sha256:4c3ef4d5c3a6ec45991704f31246b2713c22e85779f19192231e793d47e0eb40
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.spec_wf.6 sha256:8cbaad9c09cb4c0e581b686e49235c089b70c0ac6e1e1e2ceb3651a1f16263b4
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s84.invariant_preserved.2 sha256:4838257302ee60ebcd4a457ff5c73c026c5f5c28b8ced7423e52c1ac34fd38da
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s84.termination.1 sha256:2eef3dcfa701fa70bdd33980e071bff55a34ac1a38aee475693cf1266fabae4a
+intros
+first | omega | grind
+
+-- @goal frame::inspect_header_bounded#s86.overflow.1 sha256:f006fb8a09d192312afed3db159a2f850dcf7af290e9a9e10e78b23b2f9ddef1
+intros
+expose_names
+have lt := of_decide_eq_true (h138.symm.trans h139)
+subst_vars
+simp only at *
+omega
+
+-- @goal frame::inspect_header_bounded#s87.bounds.1 sha256:8e61b2864a3da120e29447301fd98cb329bea902e7e06132da9bef3a9efff61c
+intros
+expose_names
+have lt := of_decide_eq_true (h138.symm.trans h139)
+subst_vars
+simp only at *
+omega
+
+-- @goal frame::inspect_header_bounded#s89.bounds.1 sha256:8ac9c93a71d10a5046afe61908ff5c9fd3daffee7d1dbbb5690d413e5da00c56
+intros
+expose_names
+have lt := of_decide_eq_true (h138.symm.trans h139)
+have size : Makoto.Seq.len x0_schema = 16 := by grind
+subst_vars
+simp only at *
+omega
+
+-- @goal frame::inspect_header_bounded#s94.postcondition.1 sha256:8147a0a74f955888cc3ba0a8281e907fa3a81013b90cfb6aa93916d3d44e8aaf
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s96.overflow.1 sha256:33178ee431bb9ba7d04f79af3031365bcdff79eafff0bf41f2367ad63febc051
+intros
+expose_names
+have lt := of_decide_eq_true (h138.symm.trans h139)
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::inspect_header_bounded#s98.precondition.1 sha256:0bc25a9376b0569039ef321ac26ba06c64d492534d8972f76fab5637a270848b
+intros
+expose_names
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::inspect_header_bounded#s100.overflow.1 sha256:60b573d0cdd6cf335cf23b12610698ca8150fe42636e2906d0e3c073029ae78d
+intros
+assumption
+
+-- @goal frame::inspect_header_bounded#s104.postcondition.1 sha256:aeff6fc63e945469eafbe6d691d0a7774e0eb969f5890b9692722b5f0134e726
+intros
+subst_vars
+grind [MakotoPkg.m_frame.sf_bounded_metadata, MakotoPkg.m_frame.sf_magic, MakotoPkg.m_frame.sf_declared]
+
+-- @goal frame::inspect_header_bounded#s105.overflow.1 sha256:e032f93ec605e1dc5efca7d8b64cd50ef0f4d1b90b1badc56832c253998aaf9b
+intros
+first | assumption | omega
+
+-- @goal frame::inspect_header_bounded#s106.precondition.1 sha256:a0d5bc995e4ac180d5446536bf223c58a83df10b7e75b5f85e71f349bb62e018
+intros
+expose_names
+subst_vars
+try simp only [Makoto.Seq.len_update] at *
+omega
+
+-- @goal frame::inspect_header_bounded#s109.postcondition.1 sha256:1e894c5898a5a8381b4a3deb95db053b1cb6bdb435425b90fe56d5b9c1d58c66
+have shortCircuit {p l r z : Bool} (a : p = true → l = true)
+    (b : p = true → z = l) (c : p = false → z = r) (ok : z = false) :
+    p = false ∧ r = false := by grind
+intros
+expose_names
+subst_vars
+dsimp only
+have finished := of_decide_eq_false h139
+have sch : ∀ j : Int, 0 ≤ j ∧ j < 16 → Makoto.Seq.get x0_input (6+j) = Makoto.Seq.get x0_schema j :=
+  fun j hj => h137 j (by omega)
+have limit : MakotoPkg.m_frame.sf_word x0_input 23 8 ≤ t59_0 := by
+  have := of_decide_eq_false h147.symm
+  omega
+obtain ⟨enough,schemaOK⟩ := shortCircuit h8 h13 h14 rfl
+rw [h12 enough,h11 enough,h9 enough] at schemaOK
+have size := Classical.byContradiction (of_decide_eq_false schemaOK)
+obtain ⟨p4,e4⟩ := shortCircuit h67 h75 h76 rfl
+rw [h74 p4,h73 p4,h71 p4,h68 p4] at e4
+have m5 := Classical.byContradiction (of_decide_eq_false e4)
+obtain ⟨p3,e3⟩ := shortCircuit h56 h64 h65 p4
+rw [h63 p3,h62 p3,h60 p3,h57 p3] at e3
+have m4 := Classical.byContradiction (of_decide_eq_false e3)
+obtain ⟨p2,e2⟩ := shortCircuit h45 h53 h54 p3
+rw [h52 p2,h51 p2,h49 p2,h46 p2] at e2
+have m3 := Classical.byContradiction (of_decide_eq_false e2)
+obtain ⟨p1,e1⟩ := shortCircuit h34 h42 h43 p2
+rw [h41 p1,h40 p1,h38 p1,h35 p1] at e1
+have m2 := Classical.byContradiction (of_decide_eq_false e1)
+obtain ⟨p0,e0⟩ := shortCircuit h23 h31 h32 p1
+rw [h30 p0,h29 p0,h27 p0,h24 p0] at e0
+have m1 := Classical.byContradiction (of_decide_eq_false e0)
+have m0 := Classical.byContradiction (of_decide_eq_false p0)
+have n : Makoto.Seq.len x0_input ≥ 40 := by omega
+have mg : MakotoPkg.m_frame.sf_magic x0_input := ⟨⟨⟨⟨⟨n,m0⟩,m1⟩,m2⟩,m3⟩,m4⟩
+obtain ⟨legal,minorOK⟩ := shortCircuit h114 h117 h118 rfl
+rw [h116 legal,h115 legal] at minorOK
+have minor := of_decide_eq_false minorOK
+obtain ⟨basic,packed⟩ := shortCircuit h102 h111 h112 legal
+rw [h110 basic] at packed
+have flags : (Makoto.Seq.get x0_input 5 = 0 ∧ (Makoto.Seq.get x0_input 39 = 0 ∨ Makoto.Seq.get x0_input 39 = 2)) ∨
+    (Makoto.Seq.get x0_input 5 = 1 ∧ Makoto.Seq.get x0_input 39 = 0) := by
+  by_cases isZero : Makoto.Seq.get x0_input 5 = 0
+  · left
+    refine ⟨isZero,?_⟩
+    by_cases noFlags : Makoto.Seq.get x0_input 39 = 0
+    · exact .inl noFlags
+    have z := decide_eq_true isZero
+    have nz := decide_eq_true noFlags
+    have test := h93 z
+    rw [h91 z,h90 z,nz] at test
+    rw [h99 test,h97 test,h96 test] at basic
+    exact .inr (Classical.byContradiction (of_decide_eq_false basic))
+  · right
+    have one : Makoto.Seq.get x0_input 5 = 1 := by omega
+    have test := h103 basic
+    rw [decide_eq_true one] at test
+    rw [h108 basic test,h106 basic test,h105 basic test] at packed
+    exact ⟨one,Classical.byContradiction (of_decide_eq_false packed)⟩
+have layout : x0_layout = MakotoPkg.m_frame.sf_declared x0_input := by
+  unfold MakotoPkg.m_frame.sf_declared
+  split
+  · rename_i h
+    have test := decide_eq_true h
+    exact (h130 test).trans (h122 test)
+  · rename_i h
+    have test := decide_eq_false h
+    rw [h131 test,h129 test]
+    split
+    · rename_i compact
+      have flag := (h123 test).trans (decide_eq_true compact)
+      exact (h127 test flag).trans (h125 test flag)
+    · rename_i fixed
+      have flag := (h123 test).trans (decide_eq_false fixed)
+      exact (h128 test flag).trans (h126 test flag)
+have hdr : MakotoPkg.m_frame.sf_bounded_metadata x0_input x0_schema t59_0 :=
+  ⟨⟨⟨⟨⟨⟨n,size⟩,mg⟩,m5⟩,flags⟩,sch⟩,limit⟩
+exact ⟨⟨⟨⟨hdr,limit⟩,layout⟩,rfl⟩,rfl⟩

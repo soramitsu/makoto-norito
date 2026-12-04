@@ -1,0 +1,9 @@
+-- @goal frame::@example16#d.example.1 sha256:9a1caec2634dc83c31989c7855d4dc15afda76248e6e314c3bd0aebcd871dc30
+first | decide +kernel | ukehi_finite
+
+-- @goal frame::@example16#d.example.2 sha256:ae3ed27b0d38edbaf3af9938c0e564cb8e5c3766a9bdbb5c4d831439ea785216
+dsimp only
+iterate 2
+  rw [MakotoPkg.m_frame.sf_continued]
+  simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos,dif_neg]
+decide +kernel

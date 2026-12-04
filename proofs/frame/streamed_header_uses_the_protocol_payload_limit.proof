@@ -1,0 +1,63 @@
+-- @goal frame::streamed_header_uses_the_protocol_payload_limit#s10.assert.1 sha256:df327b0bc9eac6928c9176c27700ca6ef003f95f6377499c47630bf152a59441
+have preserve {before after schema : List Int} (original : MakotoPkg.m_frame.sf_metadata before schema)
+    (wrote : MakotoPkg.m_payload.sf_wrote before after 23 31)
+    (word : MakotoPkg.m_frame.sf_word after 23 8 = 134217688) :
+    MakotoPkg.m_frame.sf_bounded_metadata after schema 134217688 := by
+  obtain ⟨⟨⟨⟨⟨⟨n,sz⟩,mg⟩,zero⟩,flags⟩,ident⟩,_⟩ := original
+  have l := wrote.1.2
+  have keep := wrote.2
+  have magic : MakotoPkg.m_frame.sf_magic after := by
+    unfold MakotoPkg.m_frame.sf_magic at *
+    rw [keep 0 (by omega) (by decide), keep 1 (by omega) (by decide),
+      keep 2 (by omega) (by decide), keep 3 (by omega) (by decide),
+      keep 4 (by omega) (by decide), ← l]
+    exact mg
+  refine ⟨⟨⟨⟨⟨⟨by omega,sz⟩,magic⟩,?_⟩,?_⟩,?_⟩,by omega⟩
+  · rw [keep 22 (by omega) (by decide)]; exact zero
+  · rw [keep 5 (by omega) (by decide), keep 39 (by omega) (by decide)]; exact flags
+  · intro i hi
+    rw [keep (6+i) (by omega) (by omega)]
+    exact ident i hi
+intros
+expose_names
+subst_vars
+dsimp only at h9
+have valid := h9.1.1.2
+have sealedHeader : MakotoPkg.m_frame.sf_metadata x1_data (List.replicate 16 7) :=
+  Classical.byContradiction (fun missing => valid.1 (.inr missing))
+have parsed := preserve sealedHeader h18 h19
+cases t2_0 with
+| some h => cases h25
+| none => exact h23 parsed
+
+-- @goal frame::streamed_header_uses_the_protocol_payload_limit#s21.assert.1 sha256:b0de1bc7f390e0699fde13156a4781bff9b7310e790e79704dcd278db58609c1
+intros
+expose_names
+subst_vars
+have parsed : x0_parsed.f_size = 134217688 := by
+  specialize h26 h25
+  subst t2_0
+  rw [h28 rfl]
+  exact h23.1.2.trans h19
+refine ⟨⟨⟨parsed,?_⟩,?_⟩,?_⟩
+· cases x0_too_large with
+  | none => rfl
+  | some h =>
+    dsimp only at h33
+    have n := h33.1.1.1.2
+    have eq := h33.1.2
+    omega
+· cases x0_default_bound with
+  | none => rfl
+  | some h =>
+    dsimp only at h38
+    have n := h38.1.1.1.1.1.1.1.1.1.1.2
+    have eq := h38.1.2
+    omega
+· cases x0_bad_flags with
+  | none => rfl
+  | some h =>
+    dsimp only at h48
+    have flags := h48.1.1.1.1.1.1.2
+    have byte : Makoto.Seq.get (Makoto.Seq.update x2_data 39 255) 39 = 255 := Makoto.Seq.get_update_hit _ _ (by decide) h44
+    rcases flags with ⟨_,bad|bad⟩ | ⟨_,bad⟩ <;> omega
