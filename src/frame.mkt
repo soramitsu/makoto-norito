@@ -338,6 +338,10 @@ fn rejects_malformed_frames() {
 }
 
 pub fn inspect_header(input: &[u8], schema: &[u8]) -> Option<Header> {
+    inspect_header_bounded(&input, &schema, MAX_PAYLOAD)
+}
+
+pub fn inspect_header_bounded(input: &[u8], schema: &[u8], maximum: usize) -> Option<Header> {
     if input.len() < HEADER_SIZE || schema.len() != 16 {
         return None;
     }
@@ -373,7 +377,7 @@ pub fn inspect_header(input: &[u8], schema: &[u8]) -> Option<Header> {
         i += 1;
     }
     let size = read_word(&input, 23);
-    if size > MAX_PAYLOAD as u64 {
+    if size > maximum as u64 {
         return None;
     }
     Some(Header { layout: layout, size: size as usize, checksum: read_word(&input, 31) })
@@ -402,4 +406,68 @@ fn streamed_header_and_checksum() {
     data[30] = 255;
     let huge = inspect_header(&data, &schema);
     assert huge == None;
+}
+
+#[test]
+fn streamed_header_uses_the_protocol_payload_limit() {
+    let schema = [7u8; 16];
+    let mut data = [0u8; 40];
+    let sealed = seal_frame(&mut data, &schema, Layout::Compact, 8, 40);
+    assert sealed == Some(40usize);
+    write_word(&mut data, 23, 134217688);
+    let parsed = match inspect_header_bounded(&data, &schema, 134217688) {
+        Some(v) => v,
+        None => {
+            assert false;
+            return;
+        }
+    };
+    let too_large = inspect_header_bounded(&data, &schema, 134217687);
+    let default_bound = inspect_header(&data, &schema);
+    data[39] = 255;
+    let bad_flags = inspect_header_bounded(&data, &schema, 134217688);
+    assert parsed.size == 134217688
+        && too_large == None
+        && default_bound == None
+        && bad_flags == None;
+}
+
+pub fn extend_crc_range(previous: u64, data: &[u8], start: usize, end: usize) -> Option<u64> {
+    if start > end || end > data.len() {
+        return None;
+    }
+    let mut crc = previous;
+    let mut i = start;
+    while i < end
+        invariant start <= i <= end
+        invariant crc == continued(previous, data, start as int, i as int)
+        decreases end - i
+    {
+        crc = extend_crc(crc, data[i]);
+        i += 1;
+    }
+    Some(crc)
+}
+
+#[test]
+fn segmented_checksum_has_identical_crc_across_each_join() {
+    let wire = b"123456789";
+    let mut join: usize = 0;
+    while join <= 9
+        decreases 10 - join
+    {
+        let first = match extend_crc_range(0, &wire, 0, join) {
+            Some(v) => v,
+            None => {
+                assert false;
+                return;
+            }
+        };
+        let rest = extend_crc_range(first, &wire, join, 9);
+        assert rest == Some(0x995dc9bbdf1939fau64);
+        join += 1;
+    }
+    let bad = extend_crc_range(11, &wire, 9, 8);
+    let over = extend_crc_range(9, &wire, 8, 10);
+    assert bad == None && over == None;
 }

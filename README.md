@@ -2,6 +2,8 @@
 
 The library implements the uncompressed binary codec and checksummed text literals. See the codec example in the Makoto checkout (`examples/norito/README.md`) for wire coverage, the Rust comparison and the known difference in accepted checksum spellings.
 
+A protocol with an explicit archive limit can use `frame::inspect_header_bounded` to validate its typed header and `frame::extend_crc_range` to check the CRC across consecutive buffers. The default frame reader still enforces its 64 MiB payload ceiling.
+
 ## Scope
 
 The December 3, 2026 source release proved all **2,747 obligations** across the library, both local dependencies, tests and examples. No obligations were assumed or left open. The proof terms use only Lean’s standard `Classical.choice`, `Quot.sound` and `propext` axioms.
