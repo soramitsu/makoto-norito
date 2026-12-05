@@ -8,7 +8,7 @@ Writers take borrowed byte ranges, so a caller never copies a value into an inte
 
 ## Scope
 
-The strict source release covers **2,804 obligations** from the library, both source dependencies, tests and examples. It requires a Lean proof for every obligation. These counts were taken before the borrowed-range writers and embedded frame readers were added. Those functions, the rewritten `text` module and their examples do not have Lean proofs yet, so the strict release fails until they are proved and the counts are regenerated. The independent verifier regenerates the goals, checks the bundled proof terms and reproduces the canonical Core artifact. This is the source-level S0 verification stage.
+The strict source release covers **2,804 obligations** from the library, both source dependencies, tests and examples. It requires a Lean proof for every obligation. These counts were taken before the borrowed-range writers and embedded frame readers were added. Those functions, the rewritten `text` module and their examples, and the frame header reader that now compares whole words (`frame::header_at`, with `read_word`, `inspect_header_bounded` and `inspect_header_at` delegating to it), do not have current Lean proofs, so the strict release fails until they are proved and the counts are regenerated. The independent verifier regenerates the goals, checks the bundled proof terms and reproduces the canonical Core artifact. This is the source-level S0 verification stage.
 
 | Source modules | Obligations | What to inspect |
 | --- | ---: | --- |

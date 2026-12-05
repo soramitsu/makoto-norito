@@ -40,21 +40,23 @@ fn write_word(out: &mut [u8], at: usize, value: u64)
     }
 }
 
+// The executable body is the shared little-endian byte loop that the native back
+// end lowers to one unaligned load; keep it in this exact shape.
 fn read_word(data: &[u8], at: usize) -> u64
     requires at + 8 <= data.len()
     ensures result == word(data, at as int, 8)
 {
-    let mut word: u64 = 0;
+    let mut x: u64 = 0;
     let mut i: usize = 0;
     while i < 8
         invariant i <= 8
-        invariant word == frame::word(data, at as int, i as int)
+        invariant x == frame::word(data, at as int, i as int)
         decreases 8 - i
     {
-        word |= (data[at + i] as u64) <<% ((i as u32) * 8);
+        x |= (data[at + i] as u64) << (8 * i) as u32;
         i += 1;
     }
-    word
+    x
 }
 
 // Zero marks an invalid alignment. Dense frames are always unpadded.
@@ -342,56 +344,35 @@ pub fn inspect_header(input: &[u8], schema: &[u8]) -> Option<Header> {
 }
 
 pub fn inspect_header_bounded(input: &[u8], schema: &[u8], maximum: usize) -> Option<Header> {
-    if input.len() < HEADER_SIZE || schema.len() != 16 {
-        return None;
-    }
-    if input[0] != 78
-        || input[1] != 82
-        || input[2] != 84
-        || input[3] != 48
-        || input[4] != 0
-        || input[22] != 0 {
-        return None;
-    }
-    let minor = input[5];
-    let flags = input[39];
-    if (minor == 0 && flags != 0 && flags != 2) || (minor == 1 && flags != 0) || minor > 1 {
-        return None;
-    }
-    let layout = if minor == 1 {
-        Layout::Dense
-    } else if flags == 2 {
-        Layout::Compact
-    } else {
-        Layout::Fixed
-    };
-    let mut i: usize = 0;
-    while i < 16
-        invariant i <= 16
-        invariant forall |j in 0..i| input[6 + j] == schema[j]
-        decreases 16 - i
-    {
-        if input[6 + i] != schema[i] {
-            return None;
-        }
-        i += 1;
-    }
-    let size = read_word(&input, 23);
-    if size > maximum as u64 {
-        return None;
-    }
-    Some(Header { layout: layout, size: size as usize, checksum: read_word(&input, 31) })
+    header_at(&input, 0, &schema, maximum)
 }
 
 pub fn inspect_header_at(input: &[u8], at: usize, schema: &[u8]) -> Option<Header> {
+    header_at(&input, at, &schema, MAX_PAYLOAD)
+}
+
+// The header checks of every reader. Fixed bytes and the schema hash are compared
+// as whole words: the low 40 bits of word 0 hold "NRT0" and major version 0, and
+// bytes 6..22 hold the schema hash.
+fn header_at(input: &[u8], at: usize, schema: &[u8], maximum: usize) -> Option<Header>
+    ensures match result {
+        Some(h) => at <= input.len()
+            && input.len() - at >= 40
+            && h.size <= maximum
+            && bounded_metadata(input.subrange(at as int, input.len() as int), schema, maximum)
+            && h.layout == declared(input.subrange(at as int, input.len() as int))
+            && h.size == word(input.subrange(at as int, input.len() as int), 23, 8)
+            && h.checksum == word(input.subrange(at as int, input.len() as int), 31, 8),
+        None => at > input.len()
+            || !bounded_metadata(input.subrange(at as int, input.len() as int), schema, maximum),
+    }
+{
     if at > input.len() || input.len() - at < HEADER_SIZE || schema.len() != 16 {
         return None;
     }
-    if input[at] != 78
-        || input[at + 1] != 82
-        || input[at + 2] != 84
-        || input[at + 3] != 48
-        || input[at + 4] != 0
+    if (read_word(&input, at) & 0xffffffffff) != 0x3054524e
+        || read_word(&input, at + 6) != read_word(&schema, 0)
+        || read_word(&input, at + 14) != read_word(&schema, 8)
         || input[at + 22] != 0 {
         return None;
     }
@@ -407,19 +388,8 @@ pub fn inspect_header_at(input: &[u8], at: usize, schema: &[u8]) -> Option<Heade
     } else {
         Layout::Fixed
     };
-    let mut i: usize = 0;
-    while i < 16
-        invariant i <= 16
-        invariant forall |j in 0..i| input[at + 6 + j] == schema[j]
-        decreases 16 - i
-    {
-        if input[at + 6 + i] != schema[i] {
-            return None;
-        }
-        i += 1;
-    }
     let size = read_word(&input, at + 23);
-    if size > MAX_PAYLOAD as u64 {
+    if size > maximum as u64 {
         return None;
     }
     Some(Header { layout: layout, size: size as usize, checksum: read_word(&input, at + 31) })
