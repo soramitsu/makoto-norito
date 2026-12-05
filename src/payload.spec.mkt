@@ -540,6 +540,84 @@ pub fn read_string(data: &[u8], at: usize, end: usize, layout: Layout) -> Option
                 at + n <= end && text_at(data, at as int, end as int, n, layout != Layout::Fixed)),
     };
 
+/// write_field for the borrowed bytes `src[start..end]`, which are not copied
+/// before the write. A reversed or out-of-bounds range is refused.
+pub fn write_field_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize>
+    ensures match result {
+        Some(n) => start <= end <= src.len()
+            && wrote(old(out), out, at as int, n as int)
+            && bytes_after_prefix(
+                out,
+                at as int,
+                n as int,
+                layout != Layout::Fixed,
+                src.subrange(start, end),
+            ),
+        None => out == old(out)
+            && (start > end
+                || end > src.len()
+                || at + field_size(layout != Layout::Fixed, end as int - start as int) > out.len()),
+    };
+
+/// write_bytes for the borrowed bytes `src[start..end]`.
+pub fn write_bytes_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize>
+    ensures match result {
+        Some(n) => start <= end <= src.len()
+            && wrote(old(out), out, at as int, n as int)
+            && bytes_after_prefix(
+                out,
+                at as int,
+                n as int,
+                layout == Layout::Dense,
+                src.subrange(start, end),
+            ),
+        None => out == old(out)
+            && (start > end
+                || end > src.len()
+                || at + field_size(layout == Layout::Dense, end as int - start as int) > out.len()),
+    };
+
+/// write_string for the borrowed bytes `src[start..end]`, validated on every call.
+pub fn write_string_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize>
+    ensures match result {
+        Some(n) => start <= end <= src.len()
+            && simdutf8::accepts(src, start as int, end as int)
+            && wrote(old(out), out, at as int, n as int)
+            && bytes_after_prefix(
+                out,
+                at as int,
+                n as int,
+                layout != Layout::Fixed,
+                src.subrange(start, end),
+            ),
+        None => out == old(out)
+            && (start > end
+                || end > src.len()
+                || !simdutf8::accepts(src, start as int, end as int)
+                || at + field_size(layout != Layout::Fixed, end as int - start as int) > out.len()),
+    };
+
 /// Standalone fixed-size byte arrays have individually framed bytes in minor
 /// zero and contiguous bytes in dense mode. Direct record fields use write_field.
 pub fn write_array(out: &mut [u8], at: usize, layout: Layout, bytes: &[u8]) -> Option<usize>
@@ -782,3 +860,9 @@ example begin_field([9] => [9], 0, Layout::Compact) == Some(1);
 example begin_field([9] => [0], 0, Layout::Compact) != Some(1);
 example finish_field([0, 9] => [1, 9], 0, 2, Layout::Compact) == Some(2);
 example finish_field([0, 9] => [1, 9], 0, 2, Layout::Compact) != Some(3);
+example write_field_range([0, 0] => [1, 9], 0, Layout::Compact, [8, 9], 1, 2) == Some(2);
+example write_field_range([0, 0] => [1, 8], 0, Layout::Compact, [8, 9], 1, 2) != Some(2);
+example write_bytes_range([0, 0] => [1, 255], 0, Layout::Dense, [255, 7], 0, 1) == Some(2);
+example write_bytes_range([0, 0] => [0, 0], 0, Layout::Dense, [255], 1, 0) != Some(1);
+example write_string_range([0, 0] => [1, 66], 0, Layout::Compact, [65, 66], 1, 2) == Some(2);
+example write_string_range([0, 0] => [0, 0], 0, Layout::Compact, [65, 255], 1, 2) != Some(2);

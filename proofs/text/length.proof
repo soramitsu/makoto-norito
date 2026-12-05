@@ -1,3 +1,0 @@
--- @goal text::length#s1.postcondition.1 sha256:72d5623215b664a3c526a6f87d1a2de8fb55254900cc1168976386ac079a0c55
-intros
-omega

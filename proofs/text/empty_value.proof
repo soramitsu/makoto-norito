@@ -1,5 +1,0 @@
--- @goal text::empty_value#d.refinement.1 sha256:bdd1657b457a933cc2bfa8a1c4f7fb0153d2e5ccbe55430a8a460ad11f637d02
-refine ⟨⟨Makoto.Seq.len_replicate 65535 (0 : Int), ?_⟩, by decide, by decide⟩
-intro i hi lt
-rw [Makoto.Seq.get_replicate _ _ hi lt]
-omega

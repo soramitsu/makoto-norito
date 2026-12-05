@@ -4,9 +4,11 @@ The library implements the uncompressed binary codec and checksummed text litera
 
 A protocol with an explicit archive limit can use `frame::inspect_header_bounded` to validate its typed header and `frame::extend_crc_range` to check the CRC across consecutive buffers. The default frame reader still enforces its 64 MiB payload ceiling.
 
+Writers take borrowed byte ranges, so a caller never copies a value into an intermediate buffer before encoding it. `payload::write_field_range`, `write_bytes_range` and `write_string_range` and the matching `encoder::*_range` functions write `src[start..end)` exactly as the whole-slice writers write a slice holding those bytes. `write_string_range` validates UTF-8; `text::write_range` and `encoder::write_text_range` require the caller to have validated the range. `frame::inspect_header_at` and `frame::open_frame_at` read a frame embedded at `[at, end)` of a larger buffer and return the absolute payload start.
+
 ## Scope
 
-The strict source release covers **2,804 obligations** from the library, both source dependencies, tests and examples. It requires a Lean proof for every obligation. The independent verifier regenerates the goals, checks the bundled proof terms and reproduces the canonical Core artifact. This is the source-level S0 verification stage.
+The strict source release covers **2,804 obligations** from the library, both source dependencies, tests and examples. It requires a Lean proof for every obligation. These counts were taken before the borrowed-range writers and embedded frame readers were added. Those functions, the rewritten `text` module and their examples do not have Lean proofs yet, so the strict release fails until they are proved and the counts are regenerated. The independent verifier regenerates the goals, checks the bundled proof terms and reproduces the canonical Core artifact. This is the source-level S0 verification stage.
 
 | Source modules | Obligations | What to inspect |
 | --- | ---: | --- |
@@ -15,12 +17,12 @@ The strict source release covers **2,804 obligations** from the library, both so
 | [encoder](src/encoder.spec.mkt) | 153 | Writer state, field nesting and sealing |
 | [frame](src/frame.spec.mkt) | 491 | Header bytes, padding, CRC64-XZ, successful writes and failure preservation |
 | [literal](src/literal.spec.mkt) | 264 | Formatting and parsing, body offsets and CRC-16 |
-| [text](src/text.spec.mkt) | 77 | Owned validated bytes, assignment and writes |
+| [text](src/text.spec.mkt) | 77 | Writes of a validated borrowed UTF-8 range |
 | [sha256](src/sha256.spec.mkt) | 25 | Domain-separated root type identity |
 | [sha2 and sha512](https://github.com/soramitsu/makoto-sha2) | 655 | Hash state, bounded prefix updates, blocks, padding and digest output |
 | [simdutf8](https://github.com/soramitsu/makoto-simdutf8/tree/09845600b07faa44e04d6ef9d793fef046bf02f1/src) | 305 | Word-based UTF-8 acceptance predicate |
 
-The statements in the source contracts define functional correctness. In particular, SHA and UTF-8 checks refer to the included algorithm models. Rust interoperability is tested separately. The source model bounds byte slices at 64 MiB and other slices at 65,535 elements. A validated `text::Text` owns up to 65,535 UTF-8 bytes. The package disallows unproved assumptions and requires verified dependencies.
+The statements in the source contracts define functional correctness. In particular, SHA and UTF-8 checks refer to the included algorithm models. Rust interoperability is tested separately. The source model bounds byte slices at 64 MiB and other slices at 65,535 elements. The package disallows unproved assumptions and requires verified dependencies.
 
 ## Reproduce
 

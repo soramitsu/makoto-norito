@@ -196,9 +196,30 @@ example finish_field(
 example seal(failed_writer(), [0] => [0], [0]) == None;
 example seal(failed_writer(), [0] => [1], [0]) != None;
 
-/// Encode a string whose owned bytes were validated by text::assign.
-pub fn write_text(w: &mut Writer, out: &mut [u8], value: &text::Text)
+/// Encode the borrowed, already validated UTF-8 range `src[start..end]` as a
+/// string without copying or validating it again (see text::write_range).
+/// A reversed or out-of-bounds range fails the writer.
+pub fn write_text_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize)
+    requires start <= end && end <= src.len() ==> simdutf8::accepts(src, start as int, end as int)
     ensures write_state(old(w), w, old(out), out, true);
 
-example write_text(failed_writer() => failed_writer(), [0] => [0], text::empty_value());
-example write_text(failed_writer() => failed_writer(), [0] => [1], text::empty_value()) != ();
+/// Encode the borrowed range `src[start..end]` as a string, validating it first.
+pub fn write_string_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize)
+    ensures write_state(old(w), w, old(out), out, true);
+
+/// Encode the borrowed range `src[start..end]` as an already-encoded field.
+pub fn write_field_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize)
+    ensures write_state(old(w), w, old(out), out, true);
+
+/// Encode the borrowed range `src[start..end]` as a byte vector.
+pub fn write_bytes_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize)
+    ensures write_state(old(w), w, old(out), out, false);
+
+example write_text_range(failed_writer() => failed_writer(), [0] => [0], [65], 0, 1);
+example write_text_range(failed_writer() => failed_writer(), [0] => [1], [65], 0, 1) != ();
+example write_string_range(failed_writer() => failed_writer(), [0] => [0], [65], 0, 1);
+example write_string_range(failed_writer() => failed_writer(), [0] => [1], [65], 0, 1) != ();
+example write_field_range(failed_writer() => failed_writer(), [0] => [0], [7], 0, 1);
+example write_field_range(failed_writer() => failed_writer(), [0] => [1], [7], 0, 1) != ();
+example write_bytes_range(failed_writer() => failed_writer(), [0] => [0], [7], 0, 1);
+example write_bytes_range(failed_writer() => failed_writer(), [0] => [1], [7], 0, 1) != ();

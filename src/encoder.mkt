@@ -217,24 +217,77 @@ fn unfinished_fields_and_failed_writes_cannot_seal() {
     assert unset == None && archive == before_failed;
 }
 
-pub fn write_text(w: &mut Writer, out: &mut [u8], value: &text::Text) {
+pub fn write_text_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize) {
     if w.failed {
         return;
     }
-    let written = text::write(&mut out, w.pos, w.layout, &value);
+    let written = text::write_range(&mut out, w.pos, w.layout, &src, start, end);
     advance(&mut w, written, true);
+}
+
+pub fn write_string_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize) {
+    if w.failed {
+        return;
+    }
+    let written = payload::write_string_range(&mut out, w.pos, w.layout, &src, start, end);
+    advance(&mut w, written, true);
+}
+
+pub fn write_field_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize) {
+    if w.failed {
+        return;
+    }
+    let written = payload::write_field_range(&mut out, w.pos, w.layout, &src, start, end);
+    advance(&mut w, written, true);
+}
+
+pub fn write_bytes_range(w: &mut Writer, out: &mut [u8], src: &[u8], start: usize, end: usize) {
+    if w.failed {
+        return;
+    }
+    let written = payload::write_bytes_range(&mut out, w.pos, w.layout, &src, start, end);
+    advance(&mut w, written, false);
+}
+
+#[test]
+fn borrowed_ranges_write_the_same_frames() {
+    let source = [9u8, 65, 66, 67, 0xff];
+    let whole = [65u8, 66, 67];
+    let schema = [3u8; 16];
+    let mut expected = [0u8; 55];
+    let mut actual = [0u8; 55];
+    let mut a = start(Layout::Compact, 8);
+    write_string(&mut a, &mut expected, &whole);
+    write_bytes(&mut a, &mut expected, &whole);
+    let mut b = start(Layout::Compact, 8);
+    write_text_range(&mut b, &mut actual, &source, 1, 4);
+    write_bytes_range(&mut b, &mut actual, &source, 1, 4);
+    let left = seal(&a, &mut expected, &schema);
+    let right = seal(&b, &mut actual, &schema);
+    assert left == Some(55usize) && right == left && actual == expected;
+    let mut c = start(Layout::Compact, 8);
+    write_field_range(&mut c, &mut actual, &source, 1, 4);
+    write_string_range(&mut c, &mut actual, &source, 1, 4);
+    let mut d = start(Layout::Compact, 8);
+    write_field(&mut d, &mut expected, &whole);
+    write_string(&mut d, &mut expected, &whole);
+    assert c.pos == 48 && c.pos == d.pos && !c.failed && !d.failed && actual == expected;
+    let before = actual;
+    write_string_range(&mut c, &mut actual, &source, 3, 5);
+    assert c.failed && actual == before;
+    let mut e = start(Layout::Compact, 8);
+    write_bytes_range(&mut e, &mut actual, &source, 4, 3);
+    write_field_range(&mut e, &mut actual, &source, 0, 1);
+    assert e.failed && e.pos == 40 && actual == before;
 }
 
 #[test]
 fn sealing_checksums_the_current_payload() {
     let bytes = [65u8; 4];
-    let mut value = text::empty();
-    let prepared = text::assign(&mut value, &bytes);
-    assert prepared;
     let schema = [0u8; 16];
     let mut original = [0u8; 45];
     let mut writer = start(Layout::Compact, 8);
-    write_text(&mut writer, &mut original, &value);
+    write_text_range(&mut writer, &mut original, &bytes, 0, 4);
     let mut replacement = original;
     original[41] = 90;
     replacement[44] = 90;

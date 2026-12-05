@@ -431,6 +431,96 @@ pub fn read_string(data: &[u8], at: usize, end: usize, layout: Layout) -> Option
     }
 }
 
+fn copy_range(out: &mut [u8], at: usize, src: &[u8], from: usize, count: usize)
+    requires at <= out.len() && count <= out.len() - at
+    requires from <= src.len() && count <= src.len() - from
+    ensures wrote(old(out), out, at as int, at as int + count)
+    ensures out.subrange(at, at + count) == src.subrange(from, from + count)
+{
+    let mut i: usize = 0;
+    while i < count
+        invariant i <= count
+        invariant wrote(old(out), out, at as int, at as int + i)
+        invariant forall |j in 0..i| out[at + j] == src[from + j]
+        decreases count - i
+    {
+        out[at + i] = src[from + i];
+        i += 1;
+    }
+}
+
+fn put_range(
+    out: &mut [u8],
+    at: usize,
+    varint: bool,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize>
+    ensures match result {
+        Some(n) => start <= end <= src.len()
+            && wrote(old(out), out, at as int, n as int)
+            && bytes_after_prefix(out, at as int, n as int, varint, src.subrange(start, end)),
+        None => out == old(out)
+            && (start > end
+                || end > src.len()
+                || at + field_size(varint, end as int - start as int) > out.len()),
+    }
+{
+    if start > end || end > src.len() {
+        return None;
+    }
+    let size = end - start;
+    let prefix = prefix_width(varint, size as u64);
+    if !fits(at, prefix, out.len()) || !fits(at + prefix, size, out.len()) {
+        return None;
+    }
+    let header = put_prefix(&mut out, at, varint, size as u64);
+    match header {
+        Some(next) => {
+            copy_range(&mut out, next, &src, start, size);
+            Some(next + size)
+        }
+        None => None,
+    }
+}
+
+pub fn write_field_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize> {
+    put_range(&mut out, at, layout != Layout::Fixed, &src, start, end)
+}
+
+pub fn write_bytes_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize> {
+    put_range(&mut out, at, layout == Layout::Dense, &src, start, end)
+}
+
+pub fn write_string_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize> {
+    if start > end || end > src.len() || !simdutf8::valid_utf8(&src, start, end) {
+        return None;
+    }
+    put_range(&mut out, at, layout != Layout::Fixed, &src, start, end)
+}
+
 // A standalone [u8; N] has individually framed bytes in minor 0. In a
 // derived record's direct byte-array field, use write_field instead.
 fn array_stride(layout: Layout) -> usize
@@ -764,6 +854,35 @@ fn byte_and_string_payloads() {
     let two_ok = valid_utf8(&two, 0, 2);
     let three_ok = valid_utf8(&three, 0, 3);
     assert !high_ok && two_ok && three_ok;
+}
+
+#[test]
+fn borrowed_ranges_match_whole_slice_writers() {
+    let source = [0x41u8, 0xf0, 0x9f, 0x98, 0x80, 0, 0xff];
+    let bytes = [0xf0u8, 0x9f, 0x98, 0x80, 0];
+    let mut whole = [0xeeu8; 16];
+    let mut range = [0xeeu8; 16];
+    let a = write_bytes(&mut whole, 1, Layout::Compact, &bytes);
+    let b = write_bytes_range(&mut range, 1, Layout::Compact, &source, 1, 6);
+    assert a == Some(14) && b == a && whole == range;
+    let c = write_field(&mut whole, 2, Layout::Dense, &bytes);
+    let d = write_field_range(&mut range, 2, Layout::Dense, &source, 1, 6);
+    assert c == Some(8) && d == c && whole == range;
+    let e = write_string(&mut whole, 0, Layout::Fixed, &bytes);
+    let f = write_string_range(&mut range, 0, Layout::Fixed, &source, 1, 6);
+    assert e == Some(13) && f == e && whole == range;
+    let before = range;
+    let invalid = write_string_range(&mut range, 0, Layout::Compact, &source, 5, 7);
+    let reversed = write_field_range(&mut range, 0, Layout::Compact, &source, 6, 5);
+    let beyond = write_bytes_range(&mut range, 0, Layout::Compact, &source, 0, 8);
+    let full = write_field_range(&mut range, 10, Layout::Compact, &source, 0, 6);
+    let tight = write_field_range(&mut range, 9, Layout::Compact, &source, 0, 6);
+    assert invalid == None && reversed == None && beyond == None && full == None;
+    assert tight == Some(16) && range[9] == 6 && range[10] == 0x41 && range[15] == 0;
+    assert range[0] == before[0] && range[8] == before[8];
+    let mut empty = [0xeeu8; 9];
+    let none = write_string_range(&mut empty, 0, Layout::Fixed, &source, 7, 7);
+    assert none == Some(8) && empty == [0u8, 0, 0, 0, 0, 0, 0, 0, 0xee];
 }
 
 #[test]

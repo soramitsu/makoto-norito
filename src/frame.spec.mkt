@@ -264,6 +264,42 @@ pub fn inspect_header_bounded(input: &[u8], schema: &[u8], maximum: usize) -> Op
         None => !bounded_metadata(input, schema, maximum),
     };
 
+/// inspect_header for a frame that starts at `at` inside a larger buffer, so the
+/// caller does not copy the 40 header bytes. Enforces the default 64 MiB limit.
+pub fn inspect_header_at(input: &[u8], at: usize, schema: &[u8]) -> Option<Header>
+    ensures match result {
+        Some(h) => at <= input.len()
+            && input.len() - at >= 40
+            && h.size <= 67108864
+            && metadata(input.subrange(at as int, input.len() as int), schema)
+            && h.layout == declared(input.subrange(at as int, input.len() as int))
+            && h.size == word(input.subrange(at as int, input.len() as int), 23, 8)
+            && h.checksum == word(input.subrange(at as int, input.len() as int), 31, 8),
+        None => at > input.len()
+            || !metadata(input.subrange(at as int, input.len() as int), schema),
+    };
+
+/// open_frame for the frame occupying exactly `input[at..end]` inside a larger
+/// buffer, so the caller does not copy it. The returned start is an index into
+/// `input`; the verified payload runs from `start` to `end`.
+pub fn open_frame_at(
+    input: &[u8],
+    at: usize,
+    end: usize,
+    schema: &[u8],
+    alignment: usize,
+) -> Option<Frame>
+    ensures match result {
+        Some(f) => at + 40 <= f.start <= end <= input.len()
+            && end - f.start <= 67108864
+            && valid(input.subrange(at as int, end as int), end - at, schema, alignment)
+            && f.layout == declared(input.subrange(at as int, end as int))
+            && f.start == at + offset(f.layout, alignment),
+        None => at > end
+            || end > input.len()
+            || !valid(input.subrange(at as int, end as int), end - at, schema, alignment),
+    };
+
 /// Update a finalized CRC64-XZ with one byte. Start with zero.
 pub fn extend_crc(previous: u64, byte: u8) -> u64
     ensures result == step(previous, byte);
@@ -336,3 +372,7 @@ example extend_crc(u64::MAX, 0) == u64::MAX;
 example extend_crc(u64::MAX, 0) != 0;
 example extend_crc_range(u64::MAX, [153, 0, 85], 1, 2) == Some(u64::MAX);
 example extend_crc_range(u64::MAX, [153, 0, 85], 1, 2) != Some(0);
+example inspect_header_at(STREAMED_HEADER, 0, [0u8; 16]) == Some(STREAMED_METADATA);
+example inspect_header_at(STREAMED_HEADER, 1, [0u8; 16]) != Some(STREAMED_METADATA);
+example open_frame_at([], 0, 0, [], 1) == None;
+example open_frame_at([], 0, 0, [], 1) != Some(Frame { start: 40, layout: Layout::Fixed });

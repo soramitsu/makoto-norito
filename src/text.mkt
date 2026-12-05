@@ -1,69 +1,60 @@
-pub fn empty() -> Text {
-    Text { bytes: [0u8; 65535], used: 0 }
-}
-
-fn copy(out: &mut [u8], at: usize, input: &[u8], count: usize)
-    requires at <= out.len() && count <= out.len() - at && count <= input.len()
-    ensures out.subrange(at, at + count) == input.subrange(0, count)
+fn copy(out: &mut [u8], at: usize, input: &[u8], from: usize, count: usize)
+    requires at <= out.len() && count <= out.len() - at
+    requires from <= input.len() && count <= input.len() - from
+    ensures out.subrange(at, at + count) == input.subrange(from, from + count)
     ensures payload::wrote(old(out), out, at as int, at + count)
 {
     let mut i: usize = 0;
     while i < count
         invariant i <= count
-        invariant forall |j in 0..i| out[at + j] == input[j]
+        invariant forall |j in 0..i| out[at + j] == input[from + j]
         invariant forall |j in 0..out.len()| (j < at || j >= at + i) ==> out[j] == old(out)[j]
         decreases count - i
     {
-        out[at + i] = input[i];
+        out[at + i] = input[from + i];
         i += 1;
     }
 }
 
-pub fn assign(value: &mut Text, input: &[u8]) -> bool {
-    if input.len() > value.bytes.len() || !simdutf8::valid_utf8(&input, 0, input.len()) {
-        return false;
+pub fn write_range(
+    out: &mut [u8],
+    at: usize,
+    layout: Layout,
+    src: &[u8],
+    start: usize,
+    end: usize,
+) -> Option<usize> {
+    if start > end || end > src.len() {
+        return None;
     }
-    copy(&mut value.bytes, 0, &input, input.len());
-    value.used = input.len();
-    true
-}
-
-pub fn length(value: &Text) -> usize {
-    value.used
-}
-
-pub fn write(out: &mut [u8], at: usize, layout: Layout, value: &Text) -> Option<usize> {
-    let size = value.used;
+    let size = end - start;
     let width = payload::length_size(layout, size as u64);
-    if size > value.bytes.len()
-        || at > out.len()
-        || width > out.len() - at
-        || size > out.len() - at - width {
+    if at > out.len() || width > out.len() - at || size > out.len() - at - width {
         return None;
     }
     let written = payload::write_length(&mut out, at, layout, size as u64);
     match written {
-        Some(start) => {
-            copy(&mut out, start, &value.bytes, size);
-            Some(start + size)
+        Some(next) => {
+            copy(&mut out, next, &src, start, size);
+            Some(next + size)
         }
         None => None,
     }
 }
 
 #[test]
-fn owns_validated_bytes_and_preserves_failures() {
-    let mut value = empty();
-    let initial = length(&value);
-    let mut input = [0xc3u8, 0xa9];
-    let accepted = assign(&mut value, &input);
-    input[1] = 0;
-    let rejected = assign(&mut value, &input);
-    let size = length(&value);
-    assert initial == 0 && accepted && !rejected && size == 2;
+fn writes_borrowed_ranges_and_preserves_failures() {
+    let input = [120u8, 0xc3, 0xa9, 121];
     let mut out = [99u8; 4];
-    let short = write(&mut out, 2, Layout::Compact, &value);
-    assert short == None && out == [99u8; 4];
-    let written = write(&mut out, 1, Layout::Compact, &value);
+    let short = write_range(&mut out, 2, Layout::Compact, &input, 1, 3);
+    let reversed = write_range(&mut out, 0, Layout::Compact, &input, 3, 1);
+    let beyond = write_range(&mut out, 0, Layout::Compact, &input, 2, 5);
+    assert short == None && reversed == None && beyond == None && out == [99u8; 4];
+    let written = write_range(&mut out, 1, Layout::Compact, &input, 1, 3);
     assert written == Some(4) && out == [99u8, 2, 0xc3, 0xa9];
+    let mut fixed = [7u8; 11];
+    let empty = write_range(&mut fixed, 1, Layout::Fixed, &input, 4, 4);
+    let whole = write_range(&mut fixed, 1, Layout::Fixed, &input, 3, 4);
+    assert empty == Some(9) && whole == Some(10);
+    assert fixed == [7u8, 1, 0, 0, 0, 0, 0, 0, 0, 121, 7];
 }
