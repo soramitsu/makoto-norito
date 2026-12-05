@@ -224,3 +224,32 @@ pub fn write_text(w: &mut Writer, out: &mut [u8], value: &text::Text) {
     let written = text::write(&mut out, w.pos, w.layout, &value);
     advance(&mut w, written, true);
 }
+
+#[test]
+fn sealing_checksums_the_current_payload() {
+    let bytes = [65u8; 4];
+    let mut value = text::empty();
+    let prepared = text::assign(&mut value, &bytes);
+    assert prepared;
+    let schema = [0u8; 16];
+    let mut original = [0u8; 45];
+    let mut writer = start(Layout::Compact, 8);
+    write_text(&mut writer, &mut original, &value);
+    let mut replacement = original;
+    original[41] = 90;
+    replacement[44] = 90;
+    let first = seal(&writer, &mut original, &schema);
+    let last = seal(&writer, &mut replacement, &schema);
+    assert first == Some(45usize) && last == first;
+    // Rust Norito String frames for four 'A' bytes with the indicated byte set to 'Z'.
+    let left = frame::inspect_header(&original, &schema);
+    let right = frame::inspect_header(&replacement, &schema);
+    assert match left {
+        Some(h) => h.checksum == 6912758861594067606u64,
+        None => false,
+    };
+    assert match right {
+        Some(h) => h.checksum == 1659743098091161676u64,
+        None => false,
+    };
+}

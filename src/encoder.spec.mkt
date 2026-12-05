@@ -1,6 +1,6 @@
 use payload::Layout;
 
-/// Encoding state for a single root. Supply the same frame buffer to every operation.
+/// Encoding state for a single root. The caller owns the frame bytes.
 pub struct Writer {
     layout: Layout,
     alignment: usize,
@@ -131,6 +131,8 @@ pub fn finish_field(w: &mut Writer, out: &mut [u8], mark: Mark)
     ensures !w.failed ==> w.open == mark.parent;
 
 /// Write the frame after a successful encoding with every nested field closed.
+/// The checksum covers the payload currently in `out`. Edits made after a write
+/// are included. A replacement buffer must hold the payload at the same offsets.
 /// A minor-0 header records the lengths actually emitted throughout this root.
 pub fn seal(w: &Writer, out: &mut [u8], schema: &[u8]) -> Option<usize>
     ensures w.failed || w.open != usize::MAX ==> result == None
